@@ -27,14 +27,22 @@ export function initMail({ sb, character, hud, state }) {
   }
   const okunmamis = () => liste.filter((m) => !m.okundu).length;
   const ikonGuncelle = () => hud.mailIkon?.(okunmamis());
-  async function yukle() {
-    const d = await rpc('mail_listem');
-    liste = Array.isArray(d) ? d : [];
-    await esyalar(liste.map((m) => m.esya));
-    ikonGuncelle(); if (el && !el.hidden) ciz(); if (K && !K.el.hidden) koCiz();
-    }
   
-
+  async function yukle() {
+    try {
+      const d = await rpc('mail_listem');
+      liste = Array.isArray(d) ? d : [];
+      const esyaIdleri = liste.map((m) => m?.esya).filter(Boolean);
+      await esyalar(esyaIdleri);
+      ikonGuncelle();
+      if (el && !el.hidden) ciz();
+      if (K && !K.el.hidden) koCiz();
+    } catch (err) {
+      console.warn('[mail] yukle hatasi:', err);
+      liste = [];
+    }
+  }
+  
   // ---- ipucu
   let tip = null;
   const ipKapat = () => tip?.remove();
