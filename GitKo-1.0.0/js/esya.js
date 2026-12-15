@@ -211,10 +211,11 @@ if (typeof addEventListener === 'function') {
 export function tooltipHtml(it, { count = 0, sure = null, satisGizle = !dukkanAcik(), yer = '', kiyas = null, kiyasNot = false, fiyatSatir = null } = {}) {
   if (!it || typeof it !== 'object') return '';
   const v = (k) => Number(it[k]) || 0;
-  
-  // KO (co_iteminfo) düzeni: ikon + ad | sağda "<derece> eşya." + tip + derece çubuğu | dayanıklılık ─ temel değerler, bonuslar (sarı-yeşil),
-  // element hasarları (açık yeşil), dirençler (camgöbeği) ─ ağırlık + gereksinimler ─ derece adı (altın) + açıklama (ortalı)
-  const koSatis = () => (v('SellPrice') === 1 ? v('BuyPrice') : Math.floor(v('BuyPrice') / 6));   // KO NPC'ye satış: SellPrice 1 = alış fiyatı, diğerleri alış/6
+
+  // KO (co_iteminfo) düzeni...
+  // (217. satırdaki ikinci const v = ... satırı burada olmamalı)
+  const koSatis = () => (v('SellPrice') === 1 ? v('BuyPrice') : Math.floor(v('BuyPrice') / 6));
+ // KO NPC'ye satış: SellPrice 1 = alış fiyatı, diğerleri alış/6
   const line = (t, cls = '') => `<div class="ti-s ${cls}">${t}</div>`;
   const deg = (ad, d) => `${ad} : ${d}`;
   const rar = RARITY[it.ItemType], rarAd = rar && it.ItemType !== 5 ? rar[0] : '';
