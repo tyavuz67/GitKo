@@ -83,7 +83,13 @@ function adTemizle(o) {
   if (typeof o.strName === 'string' && /\(\+0\)\s*$/.test(o.strName) && (Number(o.Countable) > 0 || ARTISIZ.has(Number(o.Kind)))) o.strName = o.strName.replace(/\s*\(\+0\)\s*$/, '').replace(/\s{2,}/g, ' ').trim();
   return o;
 }
-export function fromDb(row) { const o = {}; for (const [k, v] of Object.entries(row)) if (DB2F[k]) o[DB2F[k]] = typeof v === 'boolean' ? (v ? 1 : 0) : v; return adTemizle(o); }
+export function fromDb(row) {
+  if (!row || typeof row !== 'object') return adTemizle({});
+  const o = {};
+  for (const [k, v] of Object.entries(row)) if (DB2F[k]) o[DB2F[k]] = typeof v === 'boolean' ? (v ? 1 : 0) : v;
+  return adTemizle(o);
+}
+
 export function fromTsv(r, F) { const o = {}; F.forEach((k, i) => (o[k] = r[i])); return adTemizle(o); }
 
 /** KO envanter yuvası gibi siyah çerçeveli ikon; boyut = yuvanın dış ölçüsü */
