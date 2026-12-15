@@ -137,16 +137,17 @@ export async function initInventory({ sb, character, hud, onStats, onEquip, onUs
     }
   }
   async function load() {
-    const ilk = onceden; onceden = null;   // oyuna girişte önceden çekilen satırlar (bir kez)
+    const ilk = onceden; onceden = null;
     let yan = ilk ? await ilk : null;
     if (!yan || yan.error) yan = await sb.from('inventory').select('slot,item_num,count,durability,sure_sn,bitis,kiralik,kilit:kilit_hash,items(*)').eq('char_id', character.id);
     const { data, error } = yan;
     if (error) { console.warn('envanter', error.message); return; }
-    items = new Map((data || []).filter((r) => r.slot >= 0).map((r) => [r.slot, { row: r, it: fromDb(r.items || {}) }]));
-    // (2.11) kuşanılanlar değişmediyse karakter modeli yeniden giydirilmez (depo / ticaret işlemlerinde takılma olmasın)
-    const imza = [...items].filter(([sl]) => kusanili(sl)).map(([sl, e]) => `${sl}:${e.row.item_num}:${e.row.durability > 0 ? 1 : 0}`).sort().join('|');
+    const satirlar = Array.isArray(data) ? data.filter((r) => r && Number(r.slot) >= 0) : [];
+    items = new Map(satirlar.map((r) => [Number(r.slot), { row: r, it: fromDb(r.items || {}) }]));
+    const imza = [...items].filter(([sl]) => kusanili(sl)).map(([sl, e]) => `${sl}:${e.row?.item_num}:${Number(e.row?.durability) > 0 ? 1 : 0}`).sort().join('|');
     render(); if (imza !== giyimImza) { giyimImza = imza; equip(); }
   }
+
   let giyimImza = null;
   // kuşanılanlar (yuva 0-13) → karakter modeli
   const equip = () => onEquip?.([...items].filter(([s]) => kusanili(s)).map(([slot, e]) => girisOf(slot, e.row, e.it)));
