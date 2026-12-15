@@ -28,10 +28,12 @@ export function initMail({ sb, character, hud, state }) {
   const okunmamis = () => liste.filter((m) => !m.okundu).length;
   const ikonGuncelle = () => hud.mailIkon?.(okunmamis());
   async function yukle() {
-    const d = await rpc('mail_listem'); if (!d) return;
-    liste = d; await esyalar(liste.map((m) => m.esya));
+    const d = await rpc('mail_listem');
+    liste = Array.isArray(d) ? d : [];
+    await esyalar(liste.map((m) => m.esya));
     ikonGuncelle(); if (el && !el.hidden) ciz(); if (K && !K.el.hidden) koCiz();
-  }
+    }
+  
 
   // ---- ipucu
   let tip = null;
