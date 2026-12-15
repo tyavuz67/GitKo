@@ -208,7 +208,10 @@ if (typeof addEventListener === 'function') {
   addEventListener('keyup', (e) => { if (e.key === 'Control') deg(false); });
   addEventListener('blur', () => deg(false));
 }
-export function tooltipHtml(it, { count = 0, sure = null, satisGizle = !dukkanAcik(), yer = '', kiyas = null, kiyasNot = false, fiyatSatir = null } = {}) {   // kiyas: karşılaştırılan (kuşanılmış) eşya — Ctrl ile   // yer: KO başlığı 'Equipment' (kuşanılmış) / 'Inventory' (çanta)
+export function tooltipHtml(it, { count = 0, sure = null, satisGizle = !dukkanAcik(), yer = '', kiyas = null, kiyasNot = false, fiyatSatir = null } = {}) {
+  if (!it || typeof it !== 'object') return '';
+  const v = (k) => Number(it[k]) || 0;
+  
   // KO (co_iteminfo) düzeni: ikon + ad | sağda "<derece> eşya." + tip + derece çubuğu | dayanıklılık ─ temel değerler, bonuslar (sarı-yeşil),
   // element hasarları (açık yeşil), dirençler (camgöbeği) ─ ağırlık + gereksinimler ─ derece adı (altın) + açıklama (ortalı)
   const v = (k) => Number(it[k]) || 0;
