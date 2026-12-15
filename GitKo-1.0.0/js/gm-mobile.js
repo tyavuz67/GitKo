@@ -146,4 +146,22 @@
   document.body.appendChild(btn);
   document.body.appendChild(drawer);
 })();
-                                                        
+
+(() => {
+  const yerlestir = () => {
+    const btns = [...document.querySelectorAll('button, div, a, span')].filter((el) => {
+      const t = (el.textContent || '').trim().toUpperCase();
+      return t === 'GM PANEL' || t === 'GM';
+    });
+    btns.forEach((b, i) => {
+      b.style.position = 'fixed';
+      b.style.top = '12px';
+      b.style.right = i === 0 ? '140px' : '12px';
+      b.style.left = 'auto';
+      b.style.zIndex = '99999';
+    });
+  };
+  yerlestir();
+  new MutationObserver(yerlestir).observe(document.body, { childList: true, subtree: true });
+})();
+
