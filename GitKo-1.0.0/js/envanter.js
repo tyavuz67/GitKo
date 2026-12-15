@@ -132,7 +132,8 @@ export async function initInventory({ sb, character, hud, onStats, onEquip, onUs
     for (const [slot, a] of areas) {
       const e = items.get(slot);
       const sz = Math.max(30, Math.floor(Math.min(parseFloat(a.style.width) || a.clientWidth || 45, parseFloat(a.style.height) || a.clientHeight || 45)) - 1);
-      a.innerHTML = e ? `<div class="inv-esya" data-slot="${slot}">${iconHtml(e.it, sz)}${e.row.kilit ? '<i class="inv-kilit" title="[Locked]"></i>' : ''}${(() => { const n = hakli(e.it) ? Number(e.row.durability ?? e.it.Duration) : e.row.count; return n > 1 ? `<b class="inv-adet">${n}</b>` : ''; })()}</div>` : '';
+      const n = e?.it && e?.row ? (hakli(e.it) ? Number(e.row.durability ?? e.it.Duration) : Number(e.row.count)) : 0;
+      a.innerHTML = e?.it ? `<div class="inv-esya" data-slot="${slot}">${iconHtml(e.it, sz)}${e.row?.kilit ? '<i class="inv-kilit" title="[Locked]"></i>' : ''}${n > 1 ? `<b class="inv-adet">${n}</b>` : ''}</div>` : '';
       a.classList.toggle('inv-bulundu', !!arama && slot >= 14 && aramaUyar(e)); a.classList.toggle('inv-soluk', !!arama && slot >= 14 && !!e && !aramaUyar(e));
     }
   }
