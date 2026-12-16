@@ -834,8 +834,11 @@ export async function runLobby({ sb, session, chrBase = './assets/chr' }) {
       cur = savedIdx >= 0 ? savedIdx : Math.max(0, chars.findIndex(Boolean));
       lastDir = 0;
       kamUlus(nation); kamKo = true; kamAci = kamHedef = KAM.aci[cur]; kyDurak = cur; kyol = null;
-      camera.fov = KAM.fov; camera.updateProjectionMatrix();
-      camTarget = { pos: new THREE.Vector3(KAM.pivot.x + Math.sin(kamAci) * KAM.r, KAM.pivot.y + KAM.h, KAM.pivot.z + Math.cos(kamAci) * KAM.r), look: KAM.pivot.clone() };   // iki kat aralıklı üç karakter kadraja sığar (soldaki seçim penceresinin arkasında kalmaz)
+     const dikey = innerHeight > innerWidth;
+     camera.fov = dikey ? Math.max(KAM.fov, 62) : KAM.fov;
+     camera.updateProjectionMatrix();
+     camTarget = { pos: new THREE.Vector3(KAM.pivot.x + Math.sin(kamAci) * KAM.r, KAM.pivot.y + KAM.h, KAM.pivot.z + Math.cos(kamAci) * KAM.r), look: KAM.pivot.clone() };
+      // iki kat aralıklı üç karakter kadraja sığar (soldaki seçim penceresinin arkasında kalmaz)
       if (fly) startFly();
       // KO 2369 (deadsoft co_characterselect): altta tek şerit — Seviye / Ad / Sınıf, ◀ ▶, Karakter Oluştur · Oyuna Başla · Karakter Sil · Geri · Çıkış
       const yeni = hasLayout('co_characterselect');
