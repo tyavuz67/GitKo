@@ -3,13 +3,127 @@
 //  - Oyun ekranı: dokun = tıkla, tek parmak sürükle = kamera, basılı tut = sağ tık, iki parmak = yakınlaş / döndür; sol altta joystick, sağ altta Z / R
 //  - <html class="ko-tablet">: büyük dokunma hedefleri, sayfa yakınlaştırma / kaydırma kapalı (client.css)
 const ANAHTAR = 'ko-gm-tablet';
+const PAD_DEPO_ANAHTAR = 'ko-mobile-skill-pad-v1';
+
+const SKILL_HAVUZU = [
+  { name: 'Skill 1', key: '1' },
+  { name: 'Skill 2', key: '2' },
+  { name: 'Skill 3', key: '3' },
+  { name: 'Skill 4', key: '4' },
+  { name: 'Skill 5', key: '5' },
+  { name: 'Skill 6', key: '6' },
+  { name: 'Skill 7', key: '7' },
+  { name: 'Skill 8', key: '8' },
+  { name: 'Skill 9', key: '9' },
+  { name: 'Skill 0', key: '0' },
+  { name: 'HP Pot', key: 'F1' },
+  { name: 'MP Pot', key: 'F2' },
+  { name: 'Sprint', key: 'Shift' },
+  { name: 'Town', key: '/town' },
+  { name: 'Loot', key: 'F4' },
+];
+
+const VARSAYILAN_PAD = {
+  locked: true,
+  pickMode: false,
+  ezhOpen: false,
+  activePage: 1,
+  pos: { right: 12, top: 92 },
+  pages: {
+    1: [
+      { name: 'Skill 1', key: '1' },
+      { name: 'Skill 2', key: '2' },
+      { name: 'Skill 3', key: '3' },
+      { name: 'Skill 4', key: '4' },
+      { name: 'Skill 5', key: '5' },
+      { name: 'Skill 6', key: '6' },
+    ],
+    2: [
+      { name: 'Skill 7', key: '7' },
+      { name: 'Skill 8', key: '8' },
+      { name: 'Skill 9', key: '9' },
+      { name: 'Skill 0', key: '0' },
+      { name: 'HP Pot', key: 'F1' },
+      { name: 'MP Pot', key: 'F2' },
+    ],
+    3: [
+      { name: 'Sprint', key: 'Shift' },
+      { name: 'Town', key: '/town' },
+      { name: 'Loot', key: 'F4' },
+      { name: 'Skill 1', key: '1' },
+      { name: 'Skill 2', key: '2' },
+      { name: 'Skill 3', key: '3' },
+    ],
+  },
+};
+
+function padDurumOku() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PAD_DEPO_ANAHTAR) || 'null');
+    if (!raw) return structuredClone(VARSAYILAN_PAD);
+    return {
+      ...VARSAYILAN_PAD,
+      ...raw,
+      pos: { ...VARSAYILAN_PAD.pos, ...(raw.pos || {}) },
+      pages: { ...VARSAYILAN_PAD.pages, ...(raw.pages || {}) },
+    };
+  } catch {
+    return structuredClone(VARSAYILAN_PAD);
+  }
+}
+
+function padDurumYaz() {
+  try {
+    localStorage.setItem(PAD_DEPO_ANAHTAR, JSON.stringify(padState));
+  } catch {}
+}
+
+const padState = padDurumOku();
+let secilenSlotIdx = null;
+let aktifStateRef = null;
+
 export const tabletAcik = () => { try { return localStorage.getItem(ANAHTAR) === '1'; } catch { return false; } };
-let serit = null, jest = null, kumanda = null, hover = null, joyApi = null;
+let serit = null, jest = null, kumanda = null, hover = null, joyApi = null, mobilPanelTemizle = null;
+
+function oyunIcindeMi() {
+  if (document.getElementById('lobi')) return false;
+  const bodyText = document.body ? document.body.innerText || '' : '';
+  const lobiMetinleri = [
+    'Select Server',
+    'Select Character',
+    'Create Character',
+    'Select Nation',
+    'Solo Offline Mode',
+  ];
+  if (lobiMetinleri.some((m) => bodyText.includes(m))) return false;
+
+  return (
+    bodyText.includes('EXP:') ||
+    bodyText.includes('Moradon') ||
+    Boolean(
+      document.querySelector(
+        '[id*="minimap" i], [class*="minimap" i], [id*="exp" i], [class*="exp" i], [id*="hp" i]'
+      )
+    )
+  );
+}
 
 function tus(code, key) {
   const ev = { code, key, bubbles: true, cancelable: true };
   document.activeElement?.blur?.();
   document.dispatchEvent(new KeyboardEvent('keydown', ev)); document.dispatchEvent(new KeyboardEvent('keyup', ev));
+}
+
+function komutVeyaTusGonder(deger) {
+  if (!deger) return;
+  if (deger.startsWith('/')) {
+    window.dispatchEvent(new CustomEvent('gitko:command', { detail: { command: deger } }));
+    return;
+  }
+  if (deger === 'Shift') return tus('ShiftLeft', 'Shift');
+  if (/^[0-9]$/.test(deger)) return tus(`Digit${deger}`, deger);
+  if (/^[a-zA-Z]$/.test(deger)) return tus(`Key${deger.toUpperCase()}`, deger.toLowerCase());
+  return tus(deger, deger);
 }
 
 // tam ekran (iPad Safari: webkit önekli)
@@ -25,11 +139,25 @@ export function tamEkranDegis() {
 
 // state verilmezse (lobi / sunucu listesi) yalnız görünüm sınıfı; oyunda (GM) düğme şeridi ve iki parmak kamera jesti de kurulur
 export function tabletUygula({ state, acik = tabletAcik() } = {}) {
+  if (state) aktifStateRef = state;
   try { localStorage.setItem(ANAHTAR, acik ? '1' : '0'); } catch {}
   document.documentElement.classList.toggle('ko-tablet', acik);
   const vp = document.querySelector('meta[name=viewport]');
   if (vp) vp.content = acik ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover' : 'width=device-width,initial-scale=1';
-  if (acik && state) { seritKur(state); jestKur(state); kumandaKur(state); hoverKur(); } else if (!acik) { serit?.remove(); serit = null; jest?.(); jest = null; kumanda?.(); kumanda = null; hover?.(); hover = null; if (state) state.joy = null; }
+  if (acik && state) {
+    seritKur(state);
+    jestKur(state);
+    kumandaKur(state);
+    hoverKur();
+    mobilKontrollerKur();
+  } else if (!acik) {
+    serit?.remove(); serit = null;
+    jest?.(); jest = null;
+    kumanda?.(); kumanda = null;
+    hover?.(); hover = null;
+    mobilPanelTemizle?.(); mobilPanelTemizle = null;
+    if (state) state.joy = null;
+  }
   dispatchEvent(new CustomEvent('ko-tablet', { detail: acik }));
 }
 
@@ -162,7 +290,7 @@ function hoverKur() {
     const b = bas; bas = null; if (Math.hypot(e.clientX - b.x, e.clientY - b.y) > 10) return;
     setTimeout(() => {
       const el = document.elementFromPoint(e.clientX, e.clientY); if (!el || el.id === 'sahne') return;
-      if (el.closest('.inv-esya') && !el.closest('.ko-drop') || el.closest('#ko-tablet-serit, #ko-joy, #ko-atak')) return;
+      if (el.closest('.inv-esya') && !el.closest('.ko-drop') || el.closest('#ko-tablet-serit, #ko-joy, #ko-atak, #ko-mobil-skill-kutu, #ko-ezh-tetik, #ko-ezh-kutu')) return;
       const o = { pointerId: 9072, pointerType: 'mouse', isPrimary: true, clientX: e.clientX, clientY: e.clientY, bubbles: true, cancelable: true, buttons: 0 };
       el.dispatchEvent(new PointerEvent('pointerover', o)); el.dispatchEvent(new PointerEvent('pointermove', o));
       el.dispatchEvent(new MouseEvent('mouseover', o)); el.dispatchEvent(new MouseEvent('mousemove', o));
@@ -170,4 +298,440 @@ function hoverKur() {
   };
   addEventListener('pointerdown', indir, true); addEventListener('pointerup', kaldir, true);
   hover = () => { removeEventListener('pointerdown', indir, true); removeEventListener('pointerup', kaldir, true); };
+}
+
+// Sağ üstte tek aç/kapa tuşu ile Göz (👁), Büyütme (⛶) ve H grubunu yönetir
+function ezhGrubuSenkron(goster) {
+  let tetik = document.getElementById('ko-ezh-tetik');
+  let kutu = document.getElementById('ko-ezh-kutu');
+
+  if (!tetik) {
+    tetik = document.createElement('button');
+    tetik.id = 'ko-ezh-tetik';
+    tetik.type = 'button';
+    tetik.textContent = '👁/H';
+    tetik.title = 'Göz, Büyütme ve H tuşlarını aç/kapat';
+    tetik.style.cssText = `
+      position: fixed;
+      right: 12px;
+      top: 52px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid #d4af37;
+      background: rgba(16, 20, 28, 0.9);
+      color: #ffd54f;
+      font-size: 11px;
+      font-weight: 700;
+      z-index: 9999;
+      display: none;
+      touch-action: manipulation;
+    `;
+    tetik.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      padState.ezhOpen = !padState.ezhOpen;
+      padDurumYaz();
+      ezhGrubuSenkron(oyunIcindeMi() && tabletAcik());
+    });
+    document.body.append(tetik);
+  }
+
+  if (!kutu) {
+    kutu = document.createElement('div');
+    kutu.id = 'ko-ezh-kutu';
+    kutu.style.cssText = `
+      position: fixed;
+      right: 60px;
+      top: 49px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      z-index: 9998;
+    `;
+
+    const yuvarlakBtn = (etiket, baslik, onBas) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = etiket;
+      b.title = baslik;
+      b.style.cssText = `
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1.5px solid #d4af37;
+        background: rgba(16, 20, 28, 0.92);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        touch-action: manipulation;
+      `;
+      b.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        onBas();
+      });
+      return b;
+    };
+
+    // Göz: arayüz gizle/göster
+    kutu.append(
+      yuvarlakBtn('👁', 'Arayüzü gizle / göster', () => {
+        document.documentElement.classList.toggle('ko-tablet-ui-gizli');
+      })
+    );
+    // Büyütme: tam ekran
+    kutu.append(
+      yuvarlakBtn('⛶', 'Tam ekran', () => {
+        tamEkranDegis();
+      })
+    );
+    // H tuşu
+    kutu.append(
+      yuvarlakBtn('H', 'H menüsü', () => {
+        tus('KeyH', 'h');
+      })
+    );
+
+    document.body.append(kutu);
+  }
+
+  tetik.style.display = goster ? 'block' : 'none';
+  tetik.style.background = padState.ezhOpen ? '#d4af37' : 'rgba(16, 20, 28, 0.9)';
+  tetik.style.color = padState.ezhOpen ? '#111' : '#ffd54f';
+  kutu.style.display = goster && padState.ezhOpen ? 'flex' : 'none';
+}
+
+// Skill seçme penceresi
+function skillSeciciSenkron() {
+  let modal = document.getElementById('ko-skill-secici-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'ko-skill-secici-modal';
+    modal.style.cssText = `
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 14px;
+    `;
+
+    const kart = document.createElement('div');
+    kart.style.cssText = `
+      width: 100%;
+      max-width: 320px;
+      max-height: 75vh;
+      overflow-y: auto;
+      background: #161a24;
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      padding: 12px;
+      color: #fff;
+    `;
+
+    const baslik = document.createElement('div');
+    baslik.id = 'ko-skill-secici-baslik';
+    baslik.style.cssText = 'font-size:13px;font-weight:700;color:#ffd54f;margin-bottom:8px;';
+    kart.append(baslik);
+
+    const liste = document.createElement('div');
+    liste.id = 'ko-skill-secici-liste';
+    liste.style.cssText = 'display:grid;grid-template-columns:repeat(2,1fr);gap:6px;';
+    kart.append(liste);
+
+    const kapat = document.createElement('button');
+    kapat.type = 'button';
+    kapat.textContent = 'Kapat';
+    kapat.style.cssText = `
+      margin-top: 10px;
+      width: 100%;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #666;
+      background: #252b39;
+      color: #fff;
+      font-weight: 700;
+    `;
+    kapat.addEventListener('click', () => {
+      secilenSlotIdx = null;
+      modal.style.display = 'none';
+    });
+    kart.append(kapat);
+
+    modal.append(kart);
+    document.body.append(modal);
+  }
+
+  if (secilenSlotIdx === null) {
+    modal.style.display = 'none';
+    return;
+  }
+
+  const baslik = document.getElementById('ko-skill-secici-baslik');
+  const liste = document.getElementById('ko-skill-secici-liste');
+  baslik.textContent = `Sayfa ${padState.activePage} - Slot ${secilenSlotIdx + 1} İçin Skill Seç`;
+  liste.innerHTML = '';
+
+    SKILL_HAVUZU.forEach((sk) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerHTML = `<div style="font-size:11px;">${sk.name}</div><div style="font-size:9px;opacity:.75;">[${sk.key}]</div>`;
+    btn.style.cssText = `
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(212,175,55,0.45);
+      background: #222837;
+      color: #fff;
+      font-weight: 600;
+    `;
+    btn.addEventListener('click', () => {
+      padState.pages[padState.activePage][secilenSlotIdx] = { ...sk };
+      padDurumYaz();
+      secilenSlotIdx = null;
+      modal.style.display = 'none';
+      skillSlotlariCiz();
+    });
+    liste.append(btn);
+  });
+
+  modal.style.display = 'flex';
+}
+
+function skillSlotlariCiz() {
+  const kutu = document.getElementById('ko-mobil-skill-kutu');
+  const grid = document.getElementById('ko-mobil-skill-grid');
+  if (!kutu || !grid) return;
+
+  [1, 2, 3].forEach((p) => {
+    const b = kutu.querySelector(`[data-sayfa="${p}"]`);
+    if (!b) return;
+    const aktif = padState.activePage === p;
+    b.style.background = aktif ? '#d4af37' : '#212633';
+    b.style.color = aktif ? '#111' : '#ddd';
+  });
+
+  grid.innerHTML = '';
+  const slots = padState.pages[padState.activePage] || [];
+  slots.forEach((slot, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.innerHTML = `
+      <div style="font-size:10px;line-height:1.15;">${slot.name}</div>
+      <div style="font-size:9px;opacity:.75;">[${slot.key}] ${padState.pickMode ? '✎' : ''}</div>
+    `;
+    btn.style.cssText = `
+      height: 36px;
+      border-radius: 7px;
+      border: 1px solid ${padState.pickMode ? '#ffd54f' : 'rgba(255,255,255,0.22)'};
+      background: rgba(36, 42, 56, 0.92);
+      color: #fff;
+      font-weight: 600;
+      touch-action: manipulation;
+    `;
+    btn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      if (!padState.locked) return;
+      e.preventDefault();
+      if (padState.pickMode) {
+        secilenSlotIdx = idx;
+        skillSeciciSenkron();
+        return;
+      }
+      komutVeyaTusGonder(slot.key);
+    });
+    grid.append(btn);
+  });
+}
+
+function padUstBilgiSenkron() {
+  const kutu = document.getElementById('ko-mobil-skill-kutu');
+  const kilitBtn = document.getElementById('ko-pad-kilit-btn');
+  const secBtn = document.getElementById('ko-pad-sec-btn');
+  if (!kutu || !kilitBtn || !secBtn) return;
+
+  kilitBtn.textContent = padState.locked ? 'Kilitli' : 'Oynat';
+  kilitBtn.style.background = padState.locked ? '#242a38' : '#d4af37';
+  kilitBtn.style.color = padState.locked ? '#ffd54f' : '#111';
+
+  secBtn.style.background = padState.pickMode ? '#ffd54f' : '#242a38';
+  secBtn.style.color = padState.pickMode ? '#111' : '#ffd54f';
+
+  kutu.style.outline = padState.locked ? 'none' : '2px dashed #ffd54f';
+}
+
+// Sağ tarafta 1-2-3 sayfa, Kilitli/Oynat, Seç, Skill slotları ve altında Z / R
+function sagMobilKutuSenkron(goster) {
+  let kutu = document.getElementById('ko-mobil-skill-kutu');
+  if (!kutu) {
+    kutu = document.createElement('div');
+    kutu.id = 'ko-mobil-skill-kutu';
+    kutu.style.cssText = `
+      position: fixed;
+      right: ${padState.pos.right}px;
+      top: ${padState.pos.top}px;
+      width: 176px;
+      padding: 7px;
+      border-radius: 12px;
+      background: rgba(14, 17, 24, 0.86);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: #fff;
+      z-index: 9998;
+      user-select: none;
+      touch-action: none;
+      display: none;
+    `;
+
+    const ustSatir = document.createElement('div');
+    ustSatir.style.cssText =
+      'display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:6px;';
+
+    const sayfaKutu = document.createElement('div');
+    sayfaKutu.style.cssText = 'display:flex;gap:3px;';
+    [1, 2, 3].forEach((p) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.sayfa = String(p);
+      b.textContent = String(p);
+      b.style.cssText =
+        'width:24px;height:22px;border-radius:6px;border:1px solid #777;font-size:11px;font-weight:700;';
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        padState.activePage = p;
+        padDurumYaz();
+        skillSlotlariCiz();
+      });
+      sayfaKutu.append(b);
+    });
+
+    const modKutu = document.createElement('div');
+    modKutu.style.cssText = 'display:flex;gap:3px;';
+
+    const secBtn = document.createElement('button');
+    secBtn.type = 'button';
+    secBtn.id = 'ko-pad-sec-btn';
+    secBtn.textContent = 'Seç';
+    secBtn.style.cssText =
+      'padding:0 6px;height:22px;border-radius:6px;border:1px solid #ffd54f;font-size:10px;font-weight:700;';
+    secBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      padState.pickMode = !padState.pickMode;
+      padDurumYaz();
+      padUstBilgiSenkron();
+      skillSlotlariCiz();
+    });
+
+    const kilitBtn = document.createElement('button');
+    kilitBtn.type = 'button';
+    kilitBtn.id = 'ko-pad-kilit-btn';
+    kilitBtn.style.cssText =
+      'padding:0 6px;height:22px;border-radius:6px;border:1px solid #d4af37;font-size:10px;font-weight:700;';
+    kilitBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      padState.locked = !padState.locked;
+      padDurumYaz();
+      padUstBilgiSenkron();
+    });
+
+    modKutu.append(secBtn, kilitBtn);
+    ustSatir.append(sayfaKutu, modKutu);
+    kutu.append(ustSatir);
+
+    const grid = document.createElement('div');
+    grid.id = 'ko-mobil-skill-grid';
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(2,1fr);gap:5px;';
+    kutu.append(grid);
+
+    // Z ve R sağ mobil alanın altında yan yana
+    const zrSatir = document.createElement('div');
+    zrSatir.style.cssText =
+      'display:flex;justify-content:center;gap:12px;margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.14);';
+    [
+      ['Z', 'KeyZ', 'z'],
+      ['R', 'KeyR', 'r'],
+    ].forEach(([etiket, kod, kucuk]) => {
+      const zrBtn = document.createElement('button');
+      zrBtn.type = 'button';
+      zrBtn.textContent = etiket;
+      zrBtn.style.cssText = `
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 2px solid #d4af37;
+        background: rgba(20, 24, 34, 0.92);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        touch-action: manipulation;
+      `;
+      zrBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        if (!padState.locked) return;
+        e.preventDefault();
+        tus(kod, kucuk);
+        navigator.vibrate?.(8);
+      });
+      zrSatir.append(zrBtn);
+    });
+    kutu.append(zrSatir);
+
+    let surukleniyor = false, sx = 0, sy = 0, sr = padState.pos.right, st = padState.pos.top;
+    kutu.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      if (padState.locked || e.target.closest('button')) return;
+      surukleniyor = true;
+      sx = e.clientX;
+      sy = e.clientY;
+      sr = padState.pos.right;
+      st = padState.pos.top;
+      kutu.setPointerCapture(e.pointerId);
+    });
+    kutu.addEventListener('pointermove', (e) => {
+      if (!surukleniyor || padState.locked) return;
+      padState.pos.right = Math.max(4, Math.min(window.innerWidth - 184, sr - (e.clientX - sx)));
+      padState.pos.top = Math.max(4, Math.min(window.innerHeight - 230, st + (e.clientY - sy)));
+      kutu.style.right = `${padState.pos.right}px`;
+      kutu.style.top = `${padState.pos.top}px`;
+    });
+    kutu.addEventListener('pointerup', () => {
+      if (!surukleniyor) return;
+      surukleniyor = false;
+      padDurumYaz();
+    });
+
+    document.body.append(kutu);
+  }
+
+  kutu.style.display = goster ? 'block' : 'none';
+  padUstBilgiSenkron();
+  skillSlotlariCiz();
+}
+
+function mobilKontrollerKur() {
+  if (mobilPanelTemizle) return;
+  const guncelle = () => {
+    const aktifOyun = tabletAcik() && oyunIcindeMi();
+    ezhGrubuSenkron(aktifOyun);
+    sagMobilKutuSenkron(aktifOyun);
+    skillSeciciSenkron();
+    // Çakışma olmaması için sağ kontrol alanındaki Z/R aktifken alt/sağdaki eski #ko-atak grubunu gizle
+    const eskiAtak = document.getElementById('ko-atak');
+    if (eskiAtak) eskiAtak.style.display = aktifOyun ? 'none' : '';
+  };
+  guncelle();
+  const obs = new MutationObserver(guncelle);
+  obs.observe(document.body, { childList: true, subtree: true });
+  const iv = setInterval(guncelle, 750);
+  mobilPanelTemizle = () => {
+    obs.disconnect();
+    clearInterval(iv);
+    document.getElementById('ko-ezh-tetik')?.remove();
+    document.getElementById('ko-ezh-kutu')?.remove();
+    document.getElementById('ko-mobil-skill-kutu')?.remove();
+    document.getElementById('ko-skill-secici-modal')?.remove();
+    const eskiAtak = document.getElementById('ko-atak');
+    if (eskiAtak) eskiAtak.style.display = '';
+  };
 }
