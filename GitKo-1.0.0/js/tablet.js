@@ -59,18 +59,20 @@ const VARSAYILAN_PAD = {
 
 function padDurumOku() {
   try {
+    const kopya = JSON.parse(JSON.stringify(VARSAYILAN_PAD));
     const raw = JSON.parse(localStorage.getItem(PAD_DEPO_ANAHTAR) || 'null');
-    if (!raw) return structuredClone(VARSAYILAN_PAD);
+    if (!raw) return kopya;
     return {
-      ...VARSAYILAN_PAD,
+      ...kopya,
       ...raw,
-      pos: { ...VARSAYILAN_PAD.pos, ...(raw.pos || {}) },
-      pages: { ...VARSAYILAN_PAD.pages, ...(raw.pages || {}) },
+      pos: { ...kopya.pos, ...(raw.pos || {}) },
+      pages: { ...kopya.pages, ...(raw.pages || {}) },
     };
   } catch {
-    return structuredClone(VARSAYILAN_PAD);
+    return JSON.parse(JSON.stringify(VARSAYILAN_PAD));
   }
 }
+
 
 function padDurumYaz() {
   try {
