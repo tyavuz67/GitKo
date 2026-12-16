@@ -73,7 +73,6 @@ function padDurumOku() {
   }
 }
 
-
 function padDurumYaz() {
   try {
     localStorage.setItem(PAD_DEPO_ANAHTAR, JSON.stringify(padState));
@@ -713,22 +712,34 @@ function sagMobilKutuSenkron(goster) {
 
 function mobilKontrollerKur() {
   if (mobilPanelTemizle) return;
+  let guncellemeBekliyor = false;
+
   const guncelle = () => {
+    guncellemeBekliyor = false;
     const aktifOyun = tabletAcik() && oyunIcindeMi();
     ezhGrubuSenkron(aktifOyun);
     sagMobilKutuSenkron(aktifOyun);
     skillSeciciSenkron();
-    // Çakışma olmaması için sağ kontrol alanındaki Z/R aktifken alt/sağdaki eski #ko-atak grubunu gizle
     const eskiAtak = document.getElementById('ko-atak');
     if (eskiAtak) eskiAtak.style.display = aktifOyun ? 'none' : '';
   };
+
+  const zamanla = () => {
+    if (guncellemeBekliyor) return;
+    guncellemeBekliyor = true;
+    requestAnimationFrame(guncelle);
+  };
+
   guncelle();
-  const obs = new MutationObserver(guncelle);
-  obs.observe(document.body, { childList: true, subtree: true });
-  const iv = setInterval(guncelle, 750);
+  const iv = setInterval(guncelle, 1200);
+  const onHashOrPop = () => zamanla();
+  window.addEventListener('popstate', onHashOrPop);
+  window.addEventListener('hashchange', onHashOrPop);
+
   mobilPanelTemizle = () => {
-    obs.disconnect();
     clearInterval(iv);
+    window.removeEventListener('popstate', onHashOrPop);
+    window.removeEventListener('hashchange', onHashOrPop);
     document.getElementById('ko-ezh-tetik')?.remove();
     document.getElementById('ko-ezh-kutu')?.remove();
     document.getElementById('ko-mobil-skill-kutu')?.remove();
