@@ -150,7 +150,7 @@ export function tabletUygula({ state, acik = tabletAcik() } = {}) {
   const vp = document.querySelector('meta[name=viewport]');
   if (vp) vp.content = acik ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover' : 'width=device-width,initial-scale=1';
   if (acik && state) {
-    seritKur(state);
+    //seritKur(state);
     jestKur(state);
     kumandaKur(state);
     hoverKur();
