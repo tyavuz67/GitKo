@@ -3,127 +3,13 @@
 //  - Oyun ekranı: dokun = tıkla, tek parmak sürükle = kamera, basılı tut = sağ tık, iki parmak = yakınlaş / döndür; sol altta joystick, sağ altta Z / R
 //  - <html class="ko-tablet">: büyük dokunma hedefleri, sayfa yakınlaştırma / kaydırma kapalı (client.css)
 const ANAHTAR = 'ko-gm-tablet';
-const PAD_DEPO_ANAHTAR = 'ko-mobile-skill-pad-v1';
-
-const SKILL_HAVUZU = [
-  { name: 'Skill 1', key: '1' },
-  { name: 'Skill 2', key: '2' },
-  { name: 'Skill 3', key: '3' },
-  { name: 'Skill 4', key: '4' },
-  { name: 'Skill 5', key: '5' },
-  { name: 'Skill 6', key: '6' },
-  { name: 'Skill 7', key: '7' },
-  { name: 'Skill 8', key: '8' },
-  { name: 'Skill 9', key: '9' },
-  { name: 'Skill 0', key: '0' },
-  { name: 'HP Pot', key: 'F1' },
-  { name: 'MP Pot', key: 'F2' },
-  { name: 'Sprint', key: 'Shift' },
-  { name: 'Town', key: '/town' },
-  { name: 'Loot', key: 'F4' },
-];
-
-const VARSAYILAN_PAD = {
-  locked: true,
-  pickMode: false,
-  ezhOpen: false,
-  activePage: 1,
-  pos: { right: 12, top: 92 },
-  pages: {
-    1: [
-      { name: 'Skill 1', key: '1' },
-      { name: 'Skill 2', key: '2' },
-      { name: 'Skill 3', key: '3' },
-      { name: 'Skill 4', key: '4' },
-      { name: 'Skill 5', key: '5' },
-      { name: 'Skill 6', key: '6' },
-    ],
-    2: [
-      { name: 'Skill 7', key: '7' },
-      { name: 'Skill 8', key: '8' },
-      { name: 'Skill 9', key: '9' },
-      { name: 'Skill 0', key: '0' },
-      { name: 'HP Pot', key: 'F1' },
-      { name: 'MP Pot', key: 'F2' },
-    ],
-    3: [
-      { name: 'Sprint', key: 'Shift' },
-      { name: 'Town', key: '/town' },
-      { name: 'Loot', key: 'F4' },
-      { name: 'Skill 1', key: '1' },
-      { name: 'Skill 2', key: '2' },
-      { name: 'Skill 3', key: '3' },
-    ],
-  },
-};
-
-function padDurumOku() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(PAD_DEPO_ANAHTAR) || 'null');
-    if (!raw) return structuredClone(VARSAYILAN_PAD);
-    return {
-      ...VARSAYILAN_PAD,
-      ...raw,
-      pos: { ...VARSAYILAN_PAD.pos, ...(raw.pos || {}) },
-      pages: { ...VARSAYILAN_PAD.pages, ...(raw.pages || {}) },
-    };
-  } catch {
-    return structuredClone(VARSAYILAN_PAD);
-  }
-}
-
-function padDurumYaz() {
-  try {
-    localStorage.setItem(PAD_DEPO_ANAHTAR, JSON.stringify(padState));
-  } catch {}
-}
-
-const padState = padDurumOku();
-let secilenSlotIdx = null;
-let aktifStateRef = null;
-
 export const tabletAcik = () => { try { return localStorage.getItem(ANAHTAR) === '1'; } catch { return false; } };
-let serit = null, jest = null, kumanda = null, hover = null, joyApi = null, mobilPanelTemizle = null;
-
-function oyunIcindeMi() {
-  if (document.getElementById('lobi')) return false;
-  const bodyText = document.body ? document.body.innerText || '' : '';
-  const lobiMetinleri = [
-    'Select Server',
-    'Select Character',
-    'Create Character',
-    'Select Nation',
-    'Solo Offline Mode',
-  ];
-  if (lobiMetinleri.some((m) => bodyText.includes(m))) return false;
-
-  return (
-    bodyText.includes('EXP:') ||
-    bodyText.includes('Moradon') ||
-    Boolean(
-      document.querySelector(
-        '[id*="minimap" i], [class*="minimap" i], [id*="exp" i], [class*="exp" i], [id*="hp" i]'
-      )
-    )
-  );
-}
+let serit = null, jest = null, kumanda = null, hover = null, joyApi = null;
 
 function tus(code, key) {
   const ev = { code, key, bubbles: true, cancelable: true };
   document.activeElement?.blur?.();
   document.dispatchEvent(new KeyboardEvent('keydown', ev)); document.dispatchEvent(new KeyboardEvent('keyup', ev));
-}
-
-function komutVeyaTusGonder(deger) {
-  if (!deger) return;
-  if (deger.startsWith('/')) {
-    window.dispatchEvent(new CustomEvent('gitko:command', { detail: { command: deger } }));
-    return;
-  }
-  if (deger === 'Shift') return tus('ShiftLeft', 'Shift');
-  if (/^[0-9]$/.test(deger)) return tus(`Digit${deger}`, deger);
-  if (/^[a-zA-Z]$/.test(deger)) return tus(`Key${deger.toUpperCase()}`, deger.toLowerCase());
-  return tus(deger, deger);
 }
 
 // tam ekran (iPad Safari: webkit önekli)
@@ -139,25 +25,11 @@ export function tamEkranDegis() {
 
 // state verilmezse (lobi / sunucu listesi) yalnız görünüm sınıfı; oyunda (GM) düğme şeridi ve iki parmak kamera jesti de kurulur
 export function tabletUygula({ state, acik = tabletAcik() } = {}) {
-  if (state) aktifStateRef = state;
   try { localStorage.setItem(ANAHTAR, acik ? '1' : '0'); } catch {}
   document.documentElement.classList.toggle('ko-tablet', acik);
   const vp = document.querySelector('meta[name=viewport]');
   if (vp) vp.content = acik ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover' : 'width=device-width,initial-scale=1';
-  if (acik && state) {
-    seritKur(state);
-    jestKur(state);
-    kumandaKur(state);
-    hoverKur();
-    mobilKontrollerKur();
-  } else if (!acik) {
-    serit?.remove(); serit = null;
-    jest?.(); jest = null;
-    kumanda?.(); kumanda = null;
-    hover?.(); hover = null;
-    mobilPanelTemizle?.(); mobilPanelTemizle = null;
-    if (state) state.joy = null;
-  }
+  if (acik && state) { seritKur(state); jestKur(state); kumandaKur(state); hoverKur(); } else if (!acik) { serit?.remove(); serit = null; jest?.(); jest = null; kumanda?.(); kumanda = null; hover?.(); hover = null; if (state) state.joy = null; }
   dispatchEvent(new CustomEvent('ko-tablet', { detail: acik }));
 }
 
@@ -222,6 +94,84 @@ function jestKur(state) {
     if (mod === 'kamera') {   // tek parmak: kamera hem yatayda hem dikeyde (fare sağ tuş sürüklemesi gibi, biraz daha hızlı)
       state.camYaw += (p.x - p.lx) * 0.0065;
       state.camPitch = Math.max(0.05, Math.min(1.4, state.camPitch + (p.y - p.ly) * 0.0045));
+    }
+    p.lx = p.x; p.ly = p.y;
+  };
+  const kaldir = (e) => {
+    if (J && e.pointerId === J.id) {   // joystick parmağı kalktı: gizlenir; kıpırdamadıysa dokunuş (tıklama) sayılır
+      e.stopImmediatePropagation(); const j = J; J = null; joyApi?.birak();
+      if (!j.oyna && e.type === 'pointerup') tikla(0, j.x0, j.y0);
+      return;
+    }
+    const p = P.get(e.pointerId); if (!p) return;
+    e.stopImmediatePropagation(); P.delete(e.pointerId);
+    if (P.size === 1) { onceki = null; const q = [...P.values()][0]; q.lx = q.x; q.ly = q.y; return; }   // ikinci parmak kalktı: kalan parmak kamerayı çevirir
+    if (P.size) return;
+    uzunIptal(); onceki = null;
+    if (mod === null && e.type === 'pointerup') {   // dokunuş
+      const t = performance.now(), cift = sonTik && t - sonTik.t < 380 && Math.hypot(p.x0 - sonTik.x, p.y0 - sonTik.y) < 32;
+      tikla(0, p.x0, p.y0);
+      if (cift) { cv.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true, clientX: p.x0, clientY: p.y0, button: 0, detail: 2 })); sonTik = null; }
+      else sonTik = { t, x: p.x0, y: p.y0 };
+    }
+    mod = null;
+  };
+  const dbl = (e) => { if (e.isTrusted && performance.now() - sonDokunus < 800) e.stopImmediatePropagation(); };   // tarayıcının dokunuştan ürettiği çift tık: kendi çift dokunuşumuz yeter
+  const ac = [['pointerdown', indir], ['pointermove', oynat], ['pointerup', kaldir], ['pointercancel', kaldir], ['dblclick', dbl]];
+  for (const [t, f] of ac) cv.addEventListener(t, f, true);
+  jest = () => { uzunIptal(); J = null; joyApi?.birak(); for (const [t, f] of ac) cv.removeEventListener(t, f, true); };
+}
+
+// (7.11) sol altta joystick (kameraya göre yön: yukarı = kameradan ileri; main.js state.joy), sağ altta Z (en yakın hedef) ve R (vuruş)
+function kumandaKur(state) {
+  if (kumanda) return;
+  const joy = document.createElement('div'); joy.id = 'ko-joy'; joy.innerHTML = '<i></i>';
+  const tuslar = document.createElement('div'); tuslar.id = 'ko-atak';
+  tuslar.innerHTML = '<button data-k="KeyZ" title="Target (Z)">Z</button><button data-k="KeyR" class="r" title="Attack (R)">R</button>';
+  // (7.11) joystick yalnız ekranın sol bölümüne dokununca, dokunulan yerde görünür; parmak kalkınca gizlenir (jestKur yönetir)
+  const top = joy.firstChild; let mx = 0, my = 0;
+  const R = () => (joy.offsetWidth || 150) * 0.38;
+  const birak = () => { state.joy = null; top.style.transform = ''; joy.classList.remove('aktif'); };
+  joyApi = {
+    bas(x, y) { mx = x; my = y; joy.style.left = x + 'px'; joy.style.top = y + 'px'; top.style.transform = ''; joy.classList.add('aktif'); },
+    it(x, y) {
+      const dx = x - mx, dy = y - my, r = R(), L = Math.hypot(dx, dy), k = L > r ? r / L : 1;
+      top.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
+      state.joy = L < r * 0.18 ? null : { x: dx * k / r, y: -dy * k / r };
+    },
+    birak,
+  };
+  tuslar.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('[data-k]'); e.stopPropagation(); e.preventDefault(); if (!b) return;
+    b.classList.add('basili'); setTimeout(() => b.classList.remove('basili'), 140);
+    tus(b.dataset.k, b.dataset.k.slice(3).toLowerCase()); navigator.vibrate?.(8);
+  });
+  tuslar.addEventListener('click', (e) => e.stopPropagation());
+  document.body.append(joy, tuslar);
+  kumanda = () => { birak(); joyApi = null; joy.remove(); tuslar.remove(); };
+}
+
+// (7.11) dokunmatikte "üzerine gelince" ipuçları (dükkân, depo, takas, pazar, görev ödülü vb. eşya bilgileri): dokunulan yere
+//   fare hareketi gönderilir → ipucu açılır; başka yere dokununca kapanır. Çanta eşyaları envanter.js'te (dokun → bilgi).
+function hoverKur() {
+  if (hover) return;
+  let bas = null;
+  const indir = (e) => { if (e.pointerType === 'touch') bas = { x: e.clientX, y: e.clientY, id: e.pointerId }; };
+  const kaldir = (e) => {
+    if (e.pointerType !== 'touch' || !bas || bas.id !== e.pointerId) return;
+    const b = bas; bas = null; if (Math.hypot(e.clientX - b.x, e.clientY - b.y) > 10) return;
+    setTimeout(() => {
+      const el = document.elementFromPoint(e.clientX, e.clientY); if (!el || el.id === 'sahne') return;
+      if (el.closest('.inv-esya') && !el.closest('.ko-drop') || el.closest('#ko-tablet-serit, #ko-joy, #ko-atak')) return;
+      const o = { pointerId: 9072, pointerType: 'mouse', isPrimary: true, clientX: e.clientX, clientY: e.clientY, bubbles: true, cancelable: true, buttons: 0 };
+      el.dispatchEvent(new PointerEvent('pointerover', o)); el.dispatchEvent(new PointerEvent('pointermove', o));
+      el.dispatchEvent(new MouseEvent('mouseover', o)); el.dispatchEvent(new MouseEvent('mousemove', o));
+    }, 0);
+  };
+  addEventListener('pointerdown', indir, true); addEventListener('pointerup', kaldir, true);
+  hover = () => { removeEventListener('pointerdown', indir, true); removeEventListener('pointerup', kaldir, true); };
+}
+ 0.0045));
     }
     p.lx = p.x; p.ly = p.y;
   };
