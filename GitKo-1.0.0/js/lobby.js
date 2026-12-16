@@ -953,9 +953,20 @@ export async function runLobby({ sb, session, chrBase = './assets/chr' }) {
         actors.push({ api, slot: s, holder, hit });
       }
       // (7.11) karakterler donanımları (zırh, silah, efekt) takılmış olarak görünür: yükleme ekranı bunu bekler (en çok 15 sn)
-      await Promise.race([giydir().catch((e) => console.warn('seçim ekranı donanım', e)), new Promise((r) => setTimeout(r, 15000))]);
-      for (const a of actors) a.holder.visible = true;
-    }
+      // placeActors() sonunda: karakterlerin görünürlüğünü ve pozisyonunu garantiye al
+await Promise.race([
+  giydir().catch((e) => console.warn('seçim ekranı donanım', e)),
+  new Promise((r) => setTimeout(r, 3000)),
+]);
+arrange();
+for (const a of actors) {
+  a.holder.visible = true;
+  a.api.group.visible = true;
+  a.api.group.traverse((m) => {
+    if (m.isMesh) m.visible = true;
+  });
+}
+      
     // seçim ekranı: yalnızca zırh ve silahlar (yuva 0-13) — kostüm, kanat, pathos gösterilmez
     let donanimP = null, lobiFxP = null;
     const _elOk = (v, u) => (v = Number(v) || 0) >= 64 || (u && v > 0);
