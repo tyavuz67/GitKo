@@ -46,16 +46,6 @@ window.KO_V = function (u) { return window.KO_SURUM && window.KO_SURUM.indexOf('
     d.querySelector('pre').textContent = String(msg).slice(0, 600);
     (document.body || document.documentElement).appendChild(d);
   }
-
-  setTimeout(function () {
-    var yuk = document.getElementById('yukleniyor');
-    if (yuk && getComputedStyle(yuk).display !== 'none') {
-      var yazi = document.getElementById('yukleniyor-yazi')?.textContent || '';
-      var koDurum = window.__ko ? Object.keys(window.__ko) : 'yok';
-      show('Yükleme %80 civarında bekliyor.\nYazi: ' + yazi + '\n__ko: ' + JSON.stringify(koDurum));
-    }
-  }, 4000);
-
   addEventListener('error', function (e) { if (e.message) show(e.message + (e.filename ? '\n' + e.filename.split('/').pop() + ':' + e.lineno : '')); else if (e.target && /^(SCRIPT|LINK)$/.test(e.target.tagName)) show('Could not load file: ' + (e.target.src || e.target.href)); }, true);
   addEventListener('unhandledrejection', function (e) { var r = e.reason; show((r && (r.stack || r.message)) || r); });
   if (!window.supabase) addEventListener('DOMContentLoaded', function () { if (!window.supabase) show('Could not load the Supabase client (vendor/supabase.js).'); });
