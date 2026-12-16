@@ -1,44 +1,64 @@
 // (7.11) GM tablet modu: dokunmatik ekranda oyunu klavye / fare olmadan yönetmek için.
 const ANAHTAR = 'ko-gm-tablet';
-const PAD_DEPO_ANAHTAR = 'ko-mobile-skill-pad-v5';
+const PAD_DEPO_ANAHTAR = 'ko-mobile-skill-pad-v6';
 const TOPLAM_SAYFA = 8;
 
-const SKILL_HAVUZU = [
-  { name: 'Stroke', key: '1', badge: '1' },
-  { name: 'Slash', key: '2', badge: '2' },
-  { name: 'Crash', key: '3', badge: '3' },
-  { name: 'Dribble', key: '4', badge: '4' },
-  { name: 'Defense', key: '5', badge: '5' },
-  { name: 'Skill 6', key: '6', badge: '6' },
-  { name: 'Skill 7', key: '7', badge: '7' },
-  { name: 'Skill 8', key: '8', badge: '8' },
-  { name: 'Skill 9', key: '9', badge: '9' },
-  { name: 'Skill 0', key: '0', badge: '0' },
-  { name: 'F1', key: 'F1', badge: 'F1' },
-  { name: 'F2', key: 'F2', badge: 'F2' },
-  { name: 'F3', key: 'F3', badge: 'F3' },
-  { name: 'F4', key: 'F4', badge: 'F4' },
-  { name: 'F5', key: 'F5', badge: 'F5' },
-  { name: 'F6', key: 'F6', badge: 'F6' },
+// Soldaki dikey skill bar için olası seçiciler (gerekirse oyundaki gerçek id/class eklenebilir)
+const SOL_BAR_SECICILER = [
+  '#skill-bar',
+  '#skillbar',
+  '#sol-skill',
+  '#sol-skill-bar',
+  '#left-skill',
+  '#left-skillbar',
+  '#quickslot-left',
+  '.skill-bar',
+  '.skillbar',
+  '.sol-skill',
+  '[id*="skill" i][class*="left" i]',
+  '[id*="left" i][class*="skill" i]',
+  '[class*="skill-slot" i]',
+  '[class*="skillslot" i]',
+];
+
+const SKILL_VE_POT_HAVUZU = [
+  // Temel / Sınıf Skill tuşları
+  { name: 'Skill 1 (Stroke)', key: '1', badge: '1', tip: 'skill' },
+  { name: 'Skill 2 (Slash)', key: '2', badge: '2', tip: 'skill' },
+  { name: 'Skill 3 (Crash)', key: '3', badge: '3', tip: 'skill' },
+  { name: 'Skill 4 (Dribble)', key: '4', badge: '4', tip: 'skill' },
+  { name: 'Skill 5 (Defense)', key: '5', badge: '5', tip: 'skill' },
+  { name: 'Skill 6', key: '6', badge: '6', tip: 'skill' },
+  { name: 'Skill 7', key: '7', badge: '7', tip: 'skill' },
+  { name: 'Skill 8', key: '8', badge: '8', tip: 'skill' },
+  { name: 'Skill 9', key: '9', badge: '9', tip: 'skill' },
+  { name: 'Skill 0', key: '0', badge: '0', tip: 'skill' },
+  // F tuşları (pot / skill kısayolları)
+  { name: 'HP Pot (F1)', key: 'F1', badge: 'HP', tip: 'pot' },
+  { name: 'MP Pot (F2)', key: 'F2', badge: 'MP', tip: 'pot' },
+  { name: 'F3', key: 'F3', badge: 'F3', tip: 'skill' },
+  { name: 'F4', key: 'F4', badge: 'F4', tip: 'skill' },
+  { name: 'F5', key: 'F5', badge: 'F5', tip: 'skill' },
+  { name: 'F6', key: 'F6', badge: 'F6', tip: 'skill' },
 ];
 
 function sayfaVarsayilan(sayfaNo) {
   if (sayfaNo === 2) {
     return [
-      { name: 'Skill 1', key: '1', badge: '1' },
-      { name: 'Skill 2', key: '2', badge: '2' },
-      { name: 'Skill 3', key: '3', badge: '3' },
-      { name: 'Skill 4', key: '4', badge: '4' },
-      { name: 'Skill 5', key: '5', badge: '5' },
-      { name: 'Skill 6', key: '6', badge: '6' },
-      { name: 'Skill 7', key: '7', badge: '7' },
-      { name: 'Skill 8', key: '8', badge: '8' },
+      { name: 'Skill 1', key: '1', badge: '1', tip: 'skill' },
+      { name: 'Skill 2', key: '2', badge: '2', tip: 'skill' },
+      { name: 'Skill 3', key: '3', badge: '3', tip: 'skill' },
+      { name: 'Skill 4', key: '4', badge: '4', tip: 'skill' },
+      { name: 'Skill 5', key: '5', badge: '5', tip: 'skill' },
+      { name: 'HP Pot (F1)', key: 'F1', badge: 'HP', tip: 'pot' },
+      { name: 'MP Pot (F2)', key: 'F2', badge: 'MP', tip: 'pot' },
+      { name: 'Skill 6', key: '6', badge: '6', tip: 'skill' },
     ];
   }
   const start = ((sayfaNo - 1) * 2) % 10;
   return Array.from({ length: 8 }, (_, idx) => {
     const val = String((start + idx) % 10);
-    return { name: `Skill ${val}`, key: val, badge: val };
+    return { name: `Skill ${val}`, key: val, badge: val, tip: 'skill' };
   });
 }
 
@@ -47,9 +67,8 @@ function varsayilanDurum() {
   for (let p = 1; p <= TOPLAM_SAYFA; p++) pages[p] = sayfaVarsayilan(p);
   return {
     locked: true,
-    pickMode: false,
     kPanelOpen: false,
-    activeCategory: 'Basic Skill',
+    activeCategory: 'All',
     activePage: 2,
     scale: 1,
     clusterPos: { right: 16, top: 118 },
@@ -91,7 +110,7 @@ function padDurumYaz() {
 
 const padState = padDurumOku();
 let secilenSlotIdx = null;
-const gizlenenSolBarlar = new Set();
+const gizlenenSolBarlar = new Map();
 
 export const tabletAcik = () => {
   try {
@@ -150,38 +169,40 @@ export function tamEkranDegis() {
   } catch {}
 }
 
-// Mobilde soldaki dikey skill barı tamamen gizle / geri aç
+// Soldaki skill barı gizle / geri aç
 function solSkillBarSenkron(gizle) {
-  const seciciler = [
-    '#skill-bar',
-    '#skillbar',
-    '#sol-skill',
-    '#left-skillbar',
-    '.skill-bar',
-    '.skillbar',
-    '[id*="skill-bar" i]',
-    '[id*="skillbar" i]',
-    '[class*="skill-bar" i]',
-    '[class*="skillbar" i]',
-  ];
-
+  let styleTag = document.getElementById('ko-sol-skill-gizle-stil');
   if (gizle) {
-    document.querySelectorAll(seciciler.join(',')).forEach((el) => {
-      if (el.closest('#ko-dairesel-alan, #ko-k-skill-panel, #ko-ezh-grubu')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.width > 0 && rect.left < window.innerWidth * 0.25 && rect.height > 120) {
-        if (!gizlenenSolBarlar.has(el)) {
-          el.dataset.koOncekiDisplay = el.style.display || '';
-          gizlenenSolBarlar.add(el);
+    if (!styleTag) {
+      styleTag = document.createElement('style');
+      styleTag.id = 'ko-sol-skill-gizle-stil';
+      styleTag.textContent = `
+        html.ko-tablet ${SOL_BAR_SECICILER.join(', html.ko-tablet ')} {
+          display: none !important;
+          visibility: hidden !important;
+          pointer-events: none !important;
         }
-        el.style.display = 'none';
+      `;
+      document.head.append(styleTag);
+    }
+
+    document.querySelectorAll(SOL_BAR_SECICILER.join(',')).forEach((el) => {
+      if (el.closest('#ko-dairesel-alan, #ko-k-skill-panel, #ko-ezh-grubu')) return;
+      if (!gizlenenSolBarlar.has(el)) {
+        gizlenenSolBarlar.set(el, {
+          display: el.style.display || '',
+          visibility: el.style.visibility || '',
+        });
       }
+      el.style.setProperty('display', 'none', 'important');
+      el.style.setProperty('visibility', 'hidden', 'important');
     });
   } else {
-    gizlenenSolBarlar.forEach((el) => {
+    styleTag?.remove();
+    gizlenenSolBarlar.forEach((onceki, el) => {
       if (el && el.isConnected) {
-        el.style.display = el.dataset.koOncekiDisplay ?? '';
-        delete el.dataset.koOncekiDisplay;
+        el.style.display = onceki.display;
+        el.style.visibility = onceki.visibility;
       }
     });
     gizlenenSolBarlar.clear();
@@ -333,7 +354,7 @@ function olcekUygula() {
   }
 }
 
-// Sağ üst grup: Göz (👁), Tam Ekran (⛶), H ve Boyut kaydırıcısı (dokunulmadı)
+// Sağ üst grup: Göz (👁), Tam Ekran (⛶), H ve Boyut kaydırıcısı
 function ezhGrubuSenkron(goster) {
   let grup = document.getElementById('ko-ezh-grubu');
   if (!grup) {
@@ -431,7 +452,7 @@ function ezhGrubuSenkron(goster) {
   olcekUygula();
 }
 
-// K tuşu ile açılan Skill Seçici Penceresi (sağdaki dairesel skill barın solunda)
+// K tuşu ile açılan Skill & Pot Seçici Penceresi (sağdaki tuş alanının solunda)
 function kSkillPanelSenkron() {
   let panel = document.getElementById('ko-k-skill-panel');
   if (!panel) {
@@ -540,18 +561,22 @@ function kSkillPanelSenkron() {
     return;
   }
 
-   const baslik = document.getElementById('ko-k-panel-baslik');
+  const baslik = document.getElementById('ko-k-panel-baslik');
   const sekmeler = document.getElementById('ko-k-panel-sekmeler');
   const liste = document.getElementById('ko-k-panel-liste');
 
-  baslik.textContent = `K - SKILL SEÇİCİ • Sayfa ${padState.activePage}/${TOPLAM_SAYFA} • Yuva ${secilenSlotIdx + 1}`;
+  baslik.textContent = `K SEÇİCİ • Sayfa ${padState.activePage}/${TOPLAM_SAYFA} • Yuva ${secilenSlotIdx + 1}`;
   sekmeler.innerHTML = '';
 
-  ['Basic Skill', 'Attack', 'Defense'].forEach((kat) => {
-    const aktif = padState.activeCategory === kat;
+  [
+    { id: 'All', label: 'Tümü' },
+    { id: 'skill', label: 'Skill' },
+    { id: 'pot', label: 'Pot' },
+  ].forEach((sek) => {
+    const aktif = padState.activeCategory === sek.id;
     const sekBtn = document.createElement('button');
     sekBtn.type = 'button';
-    sekBtn.textContent = kat;
+    sekBtn.textContent = sek.label;
     sekBtn.style.cssText = `
       flex: 1;
       height: 22px;
@@ -565,14 +590,18 @@ function kSkillPanelSenkron() {
     sekBtn.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
       e.preventDefault();
-      padState.activeCategory = kat;
+      padState.activeCategory = sek.id;
       kSkillPanelSenkron();
     });
     sekmeler.append(sekBtn);
   });
 
   liste.innerHTML = '';
-  SKILL_HAVUZU.forEach((sk) => {
+  const filtrelenen = SKILL_VE_POT_HAVUZU.filter(
+    (item) => padState.activeCategory === 'All' || item.tip === padState.activeCategory
+  );
+
+  filtrelenen.forEach((sk) => {
     const satir = document.createElement('button');
     satir.type = 'button';
     satir.style.cssText = `
@@ -599,10 +628,10 @@ function kSkillPanelSenkron() {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid #ffd54f;
-      background: radial-gradient(circle at 30% 30%, #3a311e, #12151d);
-      color: #ffd54f;
-      font-size: 10px;
+      border: 1.5px solid ${sk.tip === 'pot' ? '#6be6a8' : '#ffd54f'};
+      background: radial-gradient(circle at 30% 30%, ${sk.tip === 'pot' ? '#1c3b2c' : '#3a311e'}, #12151d);
+      color: ${sk.tip === 'pot' ? '#a6ffd2' : '#ffd54f'};
+      font-size: 9px;
       font-weight: 800;
     `;
 
@@ -625,6 +654,7 @@ function kSkillPanelSenkron() {
       secilenSlotIdx = null;
       padState.kPanelOpen = false;
       panel.style.display = 'none';
+      tus('KeyK', 'k');
       daireselSlotlariCiz();
       navigator.vibrate?.(10);
     });
@@ -714,13 +744,15 @@ function daireselSlotlariCiz() {
   });
   halka.append(zBtn);
 
-  // 8 yuvarlak skill yuvası
+  // 8 skill/pot yuvası:
+  // Kısa basışta atanmış skill/pot tuşunu gönderir; uzun basışta (450ms) K açıp skill/pot koyar.
   const slots = padState.pages[padState.activePage] || sayfaVarsayilan(padState.activePage);
   slots.slice(0, 8).forEach((slot, idx) => {
     const pos = YAY_KOORD[idx] || { x: 20, y: 20 };
+    const isPot = slot.tip === 'pot';
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.title = `${slot.name} (${slot.key})`;
+    btn.title = `${slot.name} (${slot.key}) - Koymak için basılı tut`;
     btn.textContent = slot.badge || slot.key;
     btn.style.cssText = `
       position: absolute;
@@ -729,33 +761,63 @@ function daireselSlotlariCiz() {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1.5px solid ${padState.pickMode ? '#ffd54f' : 'rgba(212, 175, 55, 0.85)'};
-      background: radial-gradient(circle at 30% 30%, #2a3142, #12161f);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
+      border: 1.5px solid ${isPot ? '#6be6a8' : 'rgba(212, 175, 55, 0.88)'};
+      background: radial-gradient(circle at 30% 30%, ${isPot ? '#1c3b2c' : '#2a3142'}, #12161f);
+      color: ${isPot ? '#b8ffd9' : '#fff'};
+      font-size: 10px;
+      font-weight: 800;
       box-shadow: 0 3px 10px rgba(0,0,0,0.72);
       touch-action: manipulation;
     `;
+
+    let basiliTimer = null;
+    let uzunBasildi = false;
+
+    const temizleTimer = () => {
+      if (basiliTimer) {
+        clearTimeout(basiliTimer);
+        basiliTimer = null;
+      }
+    };
+
     btn.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
       if (!padState.locked) return;
       e.preventDefault();
-      if (padState.pickMode) {
+      uzunBasildi = false;
+      temizleTimer();
+
+      // Basılı tutunca K açılır ve bu yuvaya skill/pot koyma ekranı gelir
+      basiliTimer = setTimeout(() => {
+        basiliTimer = null;
+        uzunBasildi = true;
         secilenSlotIdx = idx;
         padState.kPanelOpen = true;
         tus('KeyK', 'k');
         kSkillPanelSenkron();
-        return;
-      }
-      skillTusuGonder(slot.key);
-      navigator.vibrate?.(6);
+        navigator.vibrate?.(12);
+      }, 420);
     });
+
+    btn.addEventListener('pointerup', (e) => {
+      e.stopPropagation();
+      if (!padState.locked) return;
+      e.preventDefault();
+      temizleTimer();
+      if (!uzunBasildi) {
+        skillTusuGonder(slot.key);
+        navigator.vibrate?.(6);
+      }
+    });
+
+    btn.addEventListener('pointercancel', temizleTimer);
+    btn.addEventListener('pointerleave', temizleTimer);
+
     halka.append(btn);
   });
 }
 
-// Karesiz şeffaf dairesel skill alanı
+// Karesiz şeffaf dairesel skill alanı (Seç butonu kaldırıldı)
 function daireselAlanSenkron(goster) {
   let alan = document.getElementById('ko-dairesel-alan');
   if (!alan) {
@@ -827,28 +889,7 @@ function daireselAlanSenkron(goster) {
       daireselAlanSenkron(goster);
     });
 
-    const secBtn = document.createElement('button');
-    secBtn.type = 'button';
-    secBtn.id = 'ko-dairesel-sec-btn';
-    secBtn.textContent = 'Seç';
-    secBtn.style.cssText = 'padding:3px 9px;border-radius:7px;border:1px solid #ffd54f;font-size:10px;font-weight:800;';
-    secBtn.addEventListener('pointerdown', (e) => {
-      e.stopPropagation();
-      padState.pickMode = !padState.pickMode;
-      if (padState.pickMode) {
-        if (secilenSlotIdx === null) secilenSlotIdx = 0;
-        padState.kPanelOpen = true;
-        tus('KeyK', 'k');
-      } else {
-        secilenSlotIdx = null;
-        padState.kPanelOpen = false;
-      }
-      padDurumYaz();
-      daireselAlanSenkron(goster);
-      kSkillPanelSenkron();
-    });
-
-    ust.append(sayfaGrubu, kilitBtn, secBtn);
+    ust.append(sayfaGrubu, kilitBtn);
     alan.append(ust);
 
     const halka = document.createElement('div');
@@ -887,16 +928,11 @@ function daireselAlanSenkron(goster) {
   alan.style.outline = padState.locked ? 'none' : '1.5px dashed rgba(255, 213, 79, 0.6)';
 
   const kilitBtn = document.getElementById('ko-dairesel-kilit-btn');
-  const secBtn = document.getElementById('ko-dairesel-sec-btn');
   if (kilitBtn) {
     kilitBtn.textContent = padState.locked ? '🔒' : '🔓';
     kilitBtn.title = padState.locked ? 'Konum kilitli' : 'Sürükleyerek taşı';
     kilitBtn.style.background = padState.locked ? 'rgba(20, 25, 36, 0.9)' : '#d4af37';
     kilitBtn.style.color = padState.locked ? '#ffd54f' : '#111';
-  }
-  if (secBtn) {
-    secBtn.style.background = padState.pickMode ? '#ffd54f' : 'rgba(20, 25, 36, 0.9)';
-    secBtn.style.color = padState.pickMode ? '#111' : '#ffd54f';
   }
 
   daireselSlotlariCiz();
