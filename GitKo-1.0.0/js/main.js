@@ -1162,12 +1162,12 @@ $('mini-dot').addEventListener('click', (e) => {
             { const T = await import('./tablet.js'); if (T.tabletAcik()) T.tabletUygula({ state }); }   // (7.11) GM tablet modu (sunucu listesi / GM paneli ayarlarından açılır)
           }
         }
-       /* import('./tablet.js')
+        import('./tablet.js')
         .then((T) => {
         if (T.tabletAcik?.()) T.tabletUygula?.({ state, acik: true });
         else T.tabletUygula?.({ state, acik: false });
         })
-        .catch((e) => console.warn('tablet yüklenemedi', e));*/
+        .catch((e) => console.warn('tablet yüklenemedi', e));
                                         
       }).catch((e) => console.warn('NPC', e));
     
