@@ -33,9 +33,9 @@ window.KO_V = function (u) { return window.KO_SURUM && window.KO_SURUM.indexOf('
     if (/(^|\/)assets\//.test(s) && (s.indexOf('://') < 0 || s.indexOf(location.host) >= 0)) o = Object.assign({ cache: 'no-cache' }, o);
     return of.call(this, u, o);
   };
-})();
+  //<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});   // oyun dosyaları önbellekten (launcher)</script>
+  })();
 </script>
-<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});   // oyun dosyaları önbellekten (launcher)</script>
 <script src="vendor/supabase.js"></script>
 <script src="js/bot-ai.js"></script>
 <script src="js/solo-sb.js"></script>
