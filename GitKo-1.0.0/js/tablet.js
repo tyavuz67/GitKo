@@ -188,10 +188,14 @@ export function tabletUygula({ state, acik = tabletAcik() } = {}) {
   if (donguId) { clearInterval(donguId); donguId = null; }
 
   const adim = () => {
-    gmKutusuGizle();
-    const iceride = oyunIcindeMi();
-    lobiAnahtariGuncelle(!iceride);
-    daireselPadGuncelle(Boolean(acik && iceride));
+    try {
+      gmKutusuGizle();
+      const iceride = oyunIcindeMi();
+      lobiAnahtariGuncelle(!iceride);
+      daireselPadGuncelle(Boolean(acik && iceride));
+    } catch (e) {
+      console.warn('tablet adim:', e);
+    }
   };
 
   adim();
