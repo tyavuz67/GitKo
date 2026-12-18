@@ -496,13 +496,12 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyM' && !e.repeat) state.haritaAc();
 });
 state.haritaAc = (npcId) => {
-  (state.dunyaHarita ||= import('./dunya-harita.js').then(({ initDunyaHarita }) => initDunyaHarita({
-    sb: BOOT?.sb, state, hud, player,
-    zoneBase: (z) => `${LOCAL_ZONES.has(z) ? './assets/zones' : REMOTE_ZONES}/${z}`, aktifZone: HARITA,
-    git: (x, z) => { state.target = new THREE.Vector3(x, state.heightAt(x, z), z); marker.position.copy(state.target).add(new THREE.Vector3(0, 0.08, 0)); marker.visible = true; },
+  (state.dunyaHarita ||= import('./dunya-harita.js').then(...
+    ...
   }))
-    .then((h) => (npcId ? (h.acik ? null : h.ac()) : h.toggle())).catch((err) => console.warn('dünya haritası', err));
+    .then((h) => (npcId ? (h.acik ? null : h.ac()) : h.toggle()));
 };
+
 addEventListener('keyup', (e) => state.keys.delete(e.code));
 addEventListener('blur', () => state.keys.clear());
 
