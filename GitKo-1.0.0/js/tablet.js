@@ -1,210 +1,201 @@
-// (7.11) GM tablet modu (GM paneli → Ayarlar → Tablet modu): dokunmatik ekranda oyunu klavye / fare olmadan yönetmek için.
-//  - Sağ kenarda yüzen düğme şeridi: GM paneli · Sohbet / komut (ekran klavyesi açılır) · H menüsü · Esc · Arayüzü gizle
-//  - Oyun ekranı: dokun = tıkla, tek parmak sürükle = kamera, basılı tut = sağ tık, iki parmak = yakınlaş / döndür; sol altta joystick, sağ altta Z / R
-//  - <html class="ko-tablet">: büyük dokunma hedefleri, sayfa yakınlaştırma / kaydırma kapalı (client.css)
 const ANAHTAR = 'ko-gm-tablet';
-export const tabletAcik = () => { try { return localStorage.getItem(ANAHTAR) === '1'; } catch { return false; } };
-let serit = null, jest = null, kumanda = null, hover = null, joyApi = null, aktifState = null;
+const PAD_DEPO = 'ko-mobile-skill-pad-v13';
+const YAY_KOORD = [
+  { x: 14, y: 120 }, { x: 24, y: 74 }, { x: 52, y: 36 }, { x: 96, y: 14 },
+  { x: 144, y: 18 }, { x: 64, y: 116 }, { x: 84, y: 74 }, { x: 128, y: 66 },
+];
 
-function tus(code, key) {
-  const ev = { code, key, bubbles: true, cancelable: true };
-  document.activeElement?.blur?.();
-  document.dispatchEvent(new KeyboardEvent('keydown', ev));
-  document.dispatchEvent(new KeyboardEvent('keyup', ev));
-}
-
-// tam ekran (iPad Safari: webkit önekli)
-export const tamEkranda = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
-export function tamEkranDegis() {
-  const d = document, e = d.documentElement;
+const padState = (() => {
+  const def = { locked: true, slotEsleme: [0, 1, 2, 3, 4, 5, 6, 7] };
   try {
+    const raw = JSON.parse(localStorage.getItem(PAD_DEPO) || 'null');
+    if (Array.isArray(raw?.slotEsleme) && raw.slotEsleme.length === 8) {
+      return { locked: raw.locked ?? true, slotEsleme: raw.slotEsleme };
+    }
+  } catch {}
+  return def;
+})();
+
+let aktifState = null;
+let donguId = null;
+let surukIdx = null;
+
+export const tabletAcik = () => {
+  try { return localStorage.getItem(ANAHTAR) === '1'; } catch { return false; }
+};
+
+export const tamEkranda = () =>
+  Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+
+export function tamEkranDegis() {
+  try {
+    const d = document, e = d.documentElement;
     if (tamEkranda()) return (d.exitFullscreen || d.webkitExitFullscreen)?.call(d);
-    const r = (e.requestFullscreen || e.webkitRequestFullscreen)?.call(e, { navigationUI: 'hide' });
-    r?.catch?.(() => {});
+    return (e.requestFullscreen || e.webkitRequestFullscreen)?.call(e, { navigationUI: 'hide' })?.catch?.(() => {});
   } catch {}
 }
 
-function tabletModuKapat(state) {
-  serit?.remove(); serit = null;
-  jest?.(); jest = null;
-  kumanda?.(); kumanda = null;
-  hover?.(); hover = null;
-  aktifState = null;
-  document.documentElement.classList.remove('ko-tablet-ui-gizli');
-  if (state) state.joy = null;
+function oyunIcindeMi() {
+  if (document.getElementById('lobi')) return false;
+  const txt = document.body?.innerText || '';
+  if (/Select Server|Select Character|Create Character|Start Game/i.test(txt)) return false;
+  const hudEl = document.getElementById('hud');
+  const sahne = document.getElementById('sahne');
+  return Boolean(sahne) && (!hudEl || !hudEl.hidden) && (txt.includes('EXP:') || txt.includes('Moradon') || Boolean(document.getElementById('kohud')));
 }
 
-// state verilmezse (lobi / sunucu listesi) yalnız görünüm sınıfı; oyunda (GM) düğme şeridi ve iki parmak kamera jesti de kurulur
+function gmKutusuGizle() {
+  document.querySelectorAll('label, div, span').forEach((el) => {
+    if (el.id === 'ko-lobi-tablet-btn' || el.closest('#ko-dairesel-alan, #ko-lobi-tablet-btn')) return;
+    const t = (el.textContent || '').trim();
+    if (t.length > 0 && t.length < 80 && /gm\s*modu\s*\(?opsiyonel\)?/i.test(t)) {
+      const hedef = el.closest('label') || el;
+      hedef.style.setProperty('display', 'none', 'important');
+    }
+  });
+}
+
+function lobiAnahtariGuncelle(goster) {
+  let btn = document.getElementById('ko-lobi-tablet-btn');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'ko-lobi-tablet-btn';
+    btn.type = 'button';
+    btn.style.cssText = 'position:fixed;left:14px;bottom:18px;z-index:10002;padding:8px 14px;border-radius:10px;border:1.5px solid #d4af37;font-size:12px;font-weight:800;';
+    btn.addEventListener('click', () => {
+      tabletUygula({ state: aktifState || undefined, acik: !tabletAcik() });
+    });
+    document.body.append(btn);
+  }
+  const acik = tabletAcik();
+  btn.style.display = goster ? 'inline-flex' : 'none';
+  btn.style.background = acik ? '#d4af37' : '#141821';
+  btn.style.color = acik ? '#111' : '#ffd54f';
+  btn.textContent = acik ? 'Tablet Modu: Açık' : 'Tablet Modu: Kapalı';
+}
+
+function kisayolSlotlariniAl() {
+  const list = [];
+  for (let i = 1; i <= 10; i++) {
+    const el = document.querySelector(`#kohud .slot[data-i="${i}"], #kisayol .slot[data-i="${i}"]`);
+    if (el) list.push(el);
+  }
+  return list;
+}
+
+function slotIkonSrc(slotEl) {
+  if (!slotEl) return '';
+  const img = slotEl.querySelector('.ikon img, img');
+  if (img?.src) return img.src;
+  const ikon = slotEl.querySelector('.ikon');
+  const bg = ikon ? getComputedStyle(ikon).backgroundImage : '';
+  const m = bg && bg !== 'none' ? /url\(["']?([^"')]+)["']?\)/.exec(bg) : null;
+  return m ? m[1] : '';
+}
+
+function tusGonder(key) {
+  const code = /^[0-9]$/.test(key) ? `Digit${key}` : key;
+  document.activeElement?.blur?.();
+  document.dispatchEvent(new KeyboardEvent('keydown', { code, key, bubbles: true, cancelable: true }));
+  document.dispatchEvent(new KeyboardEvent('keyup', { code, key, bubbles: true, cancelable: true }));
+}
+
+function slotTetikle(slotEl, tusEtiketi) {
+  const hedef = slotEl?.querySelector('button, .ikon') || slotEl;
+  if (hedef) {
+    hedef.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }));
+    hedef.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    hedef.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, cancelable: true }));
+  }
+  tusGonder(tusEtiketi);
+}
+
+function daireselPadGuncelle(goster) {
+  let alan = document.getElementById('ko-dairesel-alan');
+  if (!alan) {
+    alan = document.createElement('div');
+    alan.id = 'ko-dairesel-alan';
+    alan.style.cssText = 'position:fixed;right:16px;top:120px;width:204px;z-index:9998;user-select:none;touch-action:none;display:none;';
+    alan.innerHTML = '<div style="display:flex;justify-content:flex-end;margin-bottom:4px;"><button id="ko-pad-kilit" type="button" style="padding:3px 7px;border-radius:7px;border:1px solid #d4af37;font-size:10px;font-weight:700;"></button></div><div id="ko-pad-halka" style="position:relative;width:200px;height:172px;"></div>';
+    document.body.append(alan);
+    alan.querySelector('#ko-pad-kilit').addEventListener('click', () => {
+      padState.locked = !padState.locked;
+      try { localStorage.setItem(PAD_DEPO, JSON.stringify(padState)); } catch {}
+      daireselPadGuncelle(true);
+    });
+  }
+  alan.style.display = goster ? 'block' : 'none';
+  alan.querySelector('#ko-pad-kilit').textContent = padState.locked ? '🔒' : '🔓';
+  if (!goster) return;
+
+  const halka = alan.querySelector('#ko-pad-halka');
+  const slots = kisayolSlotlariniAl();
+  halka.innerHTML = '';
+
+  const rBtn = document.createElement('button');
+  rBtn.type = 'button';
+  rBtn.textContent = '⚔';
+  rBtn.style.cssText = 'position:absolute;left:102px;top:112px;width:52px;height:52px;border-radius:50%;border:2px solid #d4af37;background:#1a1e29;color:#ffd54f;font-size:20px;';
+  rBtn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (padState.locked) tusGonder('r');
+  });
+  halka.append(rBtn);
+
+  padState.slotEsleme.forEach((gercekIdx, idx) => {
+    const pos = YAY_KOORD[idx];
+    const hedef = slots[gercekIdx];
+    const label = gercekIdx === 9 ? '0' : String(gercekIdx + 1);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.idx = String(idx);
+    btn.style.cssText = `position:absolute;left:${pos.x}px;top:${pos.y}px;width:38px;height:38px;border-radius:50%;border:2px solid #d4af37;background:#151922;color:#fff;font-size:10px;font-weight:800;overflow:hidden;padding:0;`;
+
+    const src = slotIkonSrc(hedef);
+    if (src) {
+      const im = document.createElement('img');
+      im.src = src;
+      im.style.cssText = 'width:100%;height:100%;object-fit:cover;pointer-events:none;';
+      btn.append(im);
+    } else {
+      btn.textContent = label;
+    }
+
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (!padState.locked) { surukIdx = idx; return; }
+      slotTetikle(hedef, label);
+    });
+    btn.addEventListener('pointerup', (e) => {
+      if (padState.locked || surukIdx === null) return;
+      const tEl = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-idx]');
+      const tIdx = tEl ? Number(tEl.dataset.idx) : null;
+      if (tIdx !== null && tIdx !== surukIdx) {
+        [padState.slotEsleme[surukIdx], padState.slotEsleme[tIdx]] = [padState.slotEsleme[tIdx], padState.slotEsleme[surukIdx]];
+        try { localStorage.setItem(PAD_DEPO, JSON.stringify(padState)); } catch {}
+      }
+      surukIdx = null;
+      daireselPadGuncelle(true);
+    });
+    halka.append(btn);
+  });
+}
+
 export function tabletUygula({ state, acik = tabletAcik() } = {}) {
+  if (state) aktifState = state;
   try { localStorage.setItem(ANAHTAR, acik ? '1' : '0'); } catch {}
-  document.documentElement.classList.toggle('ko-tablet', acik);
-  const vp = document.querySelector('meta[name=viewport]');
-  if (vp) {
-    vp.content = acik
-      ? 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'
-      : 'width=device-width,initial-scale=1';
-  }
-  if (acik && state) {
-    if (aktifState && aktifState !== state) tabletModuKapat(aktifState);
-    aktifState = state;
-    seritKur(state);
-    jestKur(state);
-    kumandaKur(state);
-    hoverKur();
-  } else if (!acik) {
-    tabletModuKapat(state || aktifState);
-  }
-  dispatchEvent(new CustomEvent('ko-tablet', { detail: acik }));
-}
+  document.documentElement.classList.toggle('ko-tablet', Boolean(acik));
+  if (donguId) { clearInterval(donguId); donguId = null; }
 
-function seritKur(state) {
-  if (serit?.isConnected) return;
-  serit = document.createElement('div'); serit.id = 'ko-tablet-serit';
-  serit.innerHTML = [
-    ['gm', 'GM', 'GM paneli'],
-    ['sohbet', '💬', 'Sohbet / GM komutu'],
-    ['h', 'H', 'H menüsü (komutlar)'],
-    ['esc', 'Esc', 'Açık pencereyi kapat'],
-    ['tam', '⛶', 'Tam ekran'],
-    ['ui', '👁', 'Arayüzü gizle / göster'],
-  ].map(([k, t, ip]) => `<button data-k="${k}" title="${ip}">${t}</button>`).join('');
-  serit.addEventListener('pointerdown', (e) => e.stopPropagation());
-  serit.addEventListener('click', (e) => {
-    const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return;
-    if (k === 'gm') return aktifState?.gmWin?.toggle?.() || state?.gmWin?.toggle?.();
-    if (k === 'sohbet') { const i = document.getElementById('sohbet-giris'); if (i) { i.closest('[hidden]')?.removeAttribute('hidden'); i.focus(); } return; }
-    if (k === 'h') return tus('KeyH', 'h');
-    if (k === 'esc') return tus('Escape', 'Escape');
-    if (k === 'tam') return tamEkranDegis();
-    if (k === 'ui') document.documentElement.classList.toggle('ko-tablet-ui-gizli');
-  });
-  document.body.append(serit);
-}
+  const adim = () => {
+    gmKutusuGizle();
+    const iceride = oyunIcindeMi();
+    lobiAnahtariGuncelle(!iceride);
+    daireselPadGuncelle(Boolean(acik && iceride));
+  };
 
-function jestKur(state) {
-  if (jest) return;
-  const cv = document.getElementById('sahne'); if (!cv) return;
-  const P = new Map(); let onceki = null, uzun = null, mod = null, sonTik = null, sonDokunus = 0;
-  let J = null;
-  const ozet = () => { const [a, b] = [...P.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
-  const uzunIptal = () => { clearTimeout(uzun); uzun = null; };
-  const fare = (tip, button, x, y, extra = {}) => cv.dispatchEvent(new PointerEvent(tip, {
-    pointerId: 9071, pointerType: 'mouse', isPrimary: false, button,
-    buttons: tip === 'pointerdown' ? (button === 2 ? 2 : 1) : 0,
-    clientX: x, clientY: y, bubbles: true, cancelable: true, ...extra,
-  }));
-  const tikla = (button, x, y) => { fare('pointerdown', button, x, y); fare('pointerup', button, x, y); };
-  const indir = (e) => {
-    if (e.pointerType !== 'touch') return;
-    e.stopImmediatePropagation(); e.preventDefault(); sonDokunus = performance.now();
-    const st = aktifState || state;
-    if (!J && joyApi && (!P.size || mod === 'kamera') && e.clientX < innerWidth * 0.4) {
-      J = { id: e.pointerId, x0: e.clientX, y0: e.clientY, oyna: false }; joyApi.bas(e.clientX, e.clientY); return;
-    }
-    P.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY });
-    if (P.size === 1) {
-      mod = null; uzunIptal();
-      const id = e.pointerId, x = e.clientX, y = e.clientY;
-      uzun = setTimeout(() => { uzun = null; if (P.size === 1 && P.has(id) && !mod) { mod = 'sag'; tikla(2, x, y); navigator.vibrate?.(15); void st; } }, 550);
-    } else { uzunIptal(); mod = 'iki'; onceki = ozet(); }
-  };
-  const oynat = (e) => {
-    const st = aktifState || state;
-    if (J && e.pointerId === J.id) {
-      e.stopImmediatePropagation(); e.preventDefault();
-      if (!J.oyna && Math.hypot(e.clientX - J.x0, e.clientY - J.y0) > 8) J.oyna = true;
-      if (J.oyna) joyApi?.it(e.clientX, e.clientY);
-      return;
-    }
-    const p = P.get(e.pointerId); if (!p) return;
-    e.stopImmediatePropagation(); e.preventDefault();
-    p.x = e.clientX; p.y = e.clientY;
-    if (P.size >= 2 && onceki) {
-      const s = ozet();
-      if (onceki.d > 10 && s.d > 10) st.camDist = Math.max(3, Math.min(12, st.camDist * (onceki.d / s.d)));
-      st.camYaw += (s.x - onceki.x) * 0.006;
-      st.camPitch = Math.max(0.05, Math.min(1.4, st.camPitch + (s.y - onceki.y) * 0.004));
-      onceki = s; return;
-    }
-    if (!mod && Math.hypot(p.x - p.x0, p.y - p.y0) > 10) { mod = 'kamera'; uzunIptal(); }
-    if (mod === 'kamera') {
-      st.camYaw += (p.x - p.lx) * 0.0065;
-      st.camPitch = Math.max(0.05, Math.min(1.4, st.camPitch + (p.y - p.ly) * 0.0045));
-    }
-    p.lx = p.x; p.ly = p.y;
-  };
-  const kaldir = (e) => {
-    if (J && e.pointerId === J.id) {
-      e.stopImmediatePropagation(); const j = J; J = null; joyApi?.birak();
-      if (!j.oyna && e.type === 'pointerup') tikla(0, j.x0, j.y0);
-      return;
-    }
-    const p = P.get(e.pointerId); if (!p) return;
-    e.stopImmediatePropagation(); P.delete(e.pointerId);
-    if (P.size === 1) { onceki = null; const q = [...P.values()][0]; q.lx = q.x; q.ly = q.y; return; }
-    if (P.size) return;
-    uzunIptal(); onceki = null;
-    if (mod === null && e.type === 'pointerup') {
-      const t = performance.now(), cift = sonTik && t - sonTik.t < 380 && Math.hypot(p.x0 - sonTik.x, p.y0 - sonTik.y) < 32;
-      tikla(0, p.x0, p.y0);
-      if (cift) { cv.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, cancelable: true, clientX: p.x0, clientY: p.y0, button: 0, detail: 2 })); sonTik = null; }
-      else sonTik = { t, x: p.x0, y: p.y0 };
-    }
-    mod = null;
-  };
-  const dbl = (e) => { if (e.isTrusted && performance.now() - sonDokunus < 800) e.stopImmediatePropagation(); };
-  const ac = [['pointerdown', indir], ['pointermove', oynat], ['pointerup', kaldir], ['pointercancel', kaldir], ['dblclick', dbl]];
-  for (const [t, f] of ac) cv.addEventListener(t, f, true);
-  jest = () => { uzunIptal(); P.clear(); J = null; joyApi?.birak(); for (const [t, f] of ac) cv.removeEventListener(t, f, true); };
-}
-
-function kumandaKur(state) {
-  if (kumanda) return;
-  const joy = document.createElement('div'); joy.id = 'ko-joy'; joy.innerHTML = '<i></i>';
-  const tuslar = document.createElement('div'); tuslar.id = 'ko-atak';
-  tuslar.innerHTML = '<button data-k="KeyZ" title="Target (Z)">Z</button><button data-k="KeyR" class="r" title="Attack (R)">R</button>';
-  const top = joy.firstChild; let mx = 0, my = 0;
-  const R = () => (joy.offsetWidth || 150) * 0.38;
-  const birak = () => { if (aktifState) aktifState.joy = null; if (state) state.joy = null; top.style.transform = ''; joy.classList.remove('aktif'); };
-  joyApi = {
-    bas(x, y) { mx = x; my = y; joy.style.left = x + 'px'; joy.style.top = y + 'px'; top.style.transform = ''; joy.classList.add('aktif'); },
-    it(x, y) {
-      const dx = x - mx, dy = y - my, r = R(), L = Math.hypot(dx, dy), k = L > r ? r / L : 1;
-      top.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
-      const val = L < r * 0.18 ? null : { x: dx * k / r, y: -dy * k / r };
-      if (aktifState) aktifState.joy = val;
-      if (state) state.joy = val;
-    },
-    birak,
-  };
-  tuslar.addEventListener('pointerdown', (e) => {
-    const b = e.target.closest('[data-k]'); e.stopPropagation(); e.preventDefault(); if (!b) return;
-    b.classList.add('basili'); setTimeout(() => b.classList.remove('basili'), 140);
-    tus(b.dataset.k, b.dataset.k.slice(3).toLowerCase()); navigator.vibrate?.(8);
-  });
-  tuslar.addEventListener('click', (e) => e.stopPropagation());
-  document.body.append(joy, tuslar);
-  kumanda = () => { birak(); joyApi = null; joy.remove(); tuslar.remove(); };
-}
-
-function hoverKur() {
-  if (hover) return;
-  let bas = null;
-  const indir = (e) => { if (e.pointerType === 'touch') bas = { x: e.clientX, y: e.clientY, id: e.pointerId }; };
-  const kaldir = (e) => {
-    if (e.pointerType !== 'touch' || !bas || bas.id !== e.pointerId) return;
-    const b = bas; bas = null; if (Math.hypot(e.clientX - b.x, e.clientY - b.y) > 10) return;
-    setTimeout(() => {
-      const el = document.elementFromPoint(e.clientX, e.clientY); if (!el || el.id === 'sahne') return;
-      const engelli = (el.closest('.inv-esya') && !el.closest('.ko-drop')) || el.closest('#ko-tablet-serit, #ko-joy, #ko-atak');
-      if (engelli) return;
-      const o = { pointerId: 9072, pointerType: 'mouse', isPrimary: true, clientX: e.clientX, clientY: e.clientY, bubbles: true, cancelable: true, buttons: 0 };
-      el.dispatchEvent(new PointerEvent('pointerover', o));
-      el.dispatchEvent(new PointerEvent('pointermove', o));
-      el.dispatchEvent(new MouseEvent('mouseover', o));
-      el.dispatchEvent(new MouseEvent('mousemove', o));
-    }, 0);
-  };
-  addEventListener('pointerdown', indir, true); addEventListener('pointerup', kaldir, true);
-  hover = () => { removeEventListener('pointerdown', indir, true); removeEventListener('pointerup', kaldir, true); };
+  adim();
+  donguId = setInterval(adim, 600);
+  if (!acik && aktifState) aktifState.joy = null;
+  window.dispatchEvent(new CustomEvent('ko-tablet', { detail: Boolean(acik) }));
 }
