@@ -1162,7 +1162,15 @@ $('mini-dot').addEventListener('click', (e) => {
             { const T = await import('./tablet.js'); if (T.tabletAcik()) T.tabletUygula({ state }); }   // (7.11) GM tablet modu (sunucu listesi / GM paneli ayarlarından açılır)
           }
         }
+        import('./tablet.js')
+        .then((T) => {
+        if (T.tabletAcik?.()) T.tabletUygula?.({ state, acik: true });
+        else T.tabletUygula?.({ state, acik: false });
+        })
+        .catch((e) => console.warn('tablet yüklenemedi', e));
+                                        
       }).catch((e) => console.warn('NPC', e));
+    
     // Oyuna girişte yüklenen her şey (savaş, çok oyunculu, NPC, pet, efektler, envanter…) yükleme ekranı açıkken hazırlanır;
     // yükleme ekranı ancak bunlar bitince (ya da en geç YUKLEME_SURE sonra) kalkar → oyuna girince sonradan beliren bir şey kalmaz.
     const YUKLE = [NPC_P];
