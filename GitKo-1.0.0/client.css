@@ -5489,3 +5489,7 @@ html.ko-tablet-ui-gizli #ko-joy, html.ko-tablet-ui-gizli #ko-atak { display: non
 .hd-drop .cg-drop-oge { background: rgba(0,0,0,.55); border-color: #5b4a2c; }
 /* (8.11) Drop List başlığı ince (kalın değil) */
 .hd-drop > .ay-baslik { font: normal 13px Arial, sans-serif !important; font-weight: 400 !important; }
+html.ko-tablet #kohud .ko-hotkey {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
