@@ -204,11 +204,48 @@
     810165000: { num: 810165000, name: 'Hero Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, model_res: 81016500 },
     810166000: { num: 810166000, name: 'Alencia Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, model_res: 81016600 },
     814663000: { num: 814663000, name: 'War Tattoo Voucher [30D]', kind: 171, slot: 0, icon_key: '8_0013_00_0', countable: 0, duration: 1, item_type: 4 },
-    800180000: { num: 800180000, name: 'Valkyrie Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 80018000 },
-    800181000: { num: 800181000, name: 'Valkyrie Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50800106 },
-    800182000: { num: 800182000, name: 'Gryphon Armor Certificate', kind: 171, slot: 0, icon_key: '8_0019_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50847100 },
-    800183000: { num: 800183000, name: 'Bahamut Armor Certificate', kind: 171, slot: 0, icon_key: '8_0020_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50800100 },
-    800184000: { num: 800184000, name: 'Dual Pathos Glove', kind: 171, slot: 0, icon_key: '8_0011_00_0', countable: 0, duration: 1, item_type: 4, model_res: 90048100 },
+    800180000: { num: 800180000, name: 'Valkyrie Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 80018000, max_hp_b: 200, ac: 35 },
+    800181000: { num: 800181000, name: 'Valkyrie Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50800106, max_hp_b: 100, ac: 20 },
+    800182000: { num: 800182000, name: 'Gryphon Armor Certificate', kind: 171, slot: 0, icon_key: '8_0019_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50847100, max_hp_b: 200, ac: 35 },
+    800183000: { num: 800183000, name: 'Bahamut Armor Certificate', kind: 171, slot: 0, icon_key: '8_0020_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50800100, max_hp_b: 200, ac: 35 },
+    800184000: { num: 800184000, name: 'Dual Pathos Glove', kind: 171, slot: 0, icon_key: '8_0011_00_0', countable: 0, duration: 1, item_type: 4, model_res: 90048100, damage: 25, ac: 30 },
+    800185000: { num: 800185000, name: 'Minerva Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 80018000, max_hp_b: 200, ac: 35 },
+    800186000: { num: 800186000, name: 'Minerva Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50800106, max_hp_b: 100, ac: 20 },
+    // Starter Pack, Tattoos, Emblems, KC Certs, Enchants & Specials
+    900900000: { num: 900900000, name: 'Starter Package', kind: 255, slot: 0, icon_key: '3_7910_00_0', countable: 0, duration: 1, item_type: 4 },
+    900901000: { num: 900901000, name: 'Voucher of Genie (15 Days)', kind: 255, slot: 0, icon_key: '8_1022_60_0', countable: 0, duration: 1, item_type: 4 },
+    900902000: { num: 900902000, name: 'Job Change (Master)', kind: 255, slot: 0, icon_key: '8_1052_00_0', countable: 0, duration: 1, item_type: 4 },
+    900903000: { num: 900903000, name: 'Nimbus Tattoo Voucher', kind: 171, slot: 0, icon_key: '8_0013_00_0', countable: 0, duration: 1, item_type: 4, ac: 30, damage: 20 },
+    900904000: { num: 900904000, name: 'Stellar Tattoo Voucher', kind: 171, slot: 0, icon_key: '8_0013_20_0', countable: 0, duration: 1, item_type: 4, ac: 30, damage: 20 },
+    900905000: { num: 900905000, name: 'Lunar Tattoo Voucher', kind: 171, slot: 0, icon_key: '8_0013_30_0', countable: 0, duration: 1, item_type: 4, ac: 30, damage: 20 },
+    900906000: { num: 900906000, name: 'Solar Tattoo Voucher', kind: 171, slot: 0, icon_key: '8_0013_00_0', countable: 0, duration: 1, item_type: 4, ac: 35, damage: 25 },
+    900907000: { num: 900907000, name: 'Voucher of Extra Inventory', kind: 172, slot: 0, icon_key: '8_0044_00_0', countable: 0, duration: 1, item_type: 4 },
+    900908000: { num: 900908000, name: 'Voucher of Offline Merchant', kind: 255, slot: 0, icon_key: '8_1016_00_0', countable: 0, duration: 1, item_type: 4 },
+    900909000: { num: 900909000, name: "Voucher of Merchant's Eye", kind: 255, slot: 0, icon_key: '8_1016_00_0', countable: 0, duration: 1, item_type: 4 },
+    900910000: { num: 900910000, name: 'Voucher of Infinite Cure (15D)', kind: 255, slot: 0, icon_key: '3_8907_00_0', countable: 0, duration: 1, item_type: 4 },
+    900911000: { num: 900911000, name: 'Hyper Noah', kind: 250, slot: 0, icon_key: '9_0001_00_0', countable: 1, duration: 10, item_type: 5 },
+    900912000: { num: 900912000, name: 'Certificate 100 Knight Cash', kind: 255, slot: 0, icon_key: '8_0010_00_0', countable: 1, duration: 1, item_type: 4 },
+    900913000: { num: 900913000, name: 'Certificate 350 Knight Cash', kind: 255, slot: 0, icon_key: '8_0010_00_0', countable: 1, duration: 1, item_type: 4 },
+    900914000: { num: 900914000, name: 'Certificate 700 Knight Cash', kind: 255, slot: 0, icon_key: '8_0010_00_0', countable: 1, duration: 1, item_type: 4 },
+    900915000: { num: 900915000, name: 'Certificate 1200 Knight Cash', kind: 255, slot: 0, icon_key: '8_0010_10_0', countable: 1, duration: 1, item_type: 4 },
+    900916000: { num: 900916000, name: 'Certificate 2100 Knight Cash', kind: 255, slot: 0, icon_key: '8_0010_10_0', countable: 1, duration: 1, item_type: 4 },
+    900917000: { num: 900917000, name: 'Certificate 10000 Knight Cash', kind: 255, slot: 0, icon_key: '8_0010_10_0', countable: 1, duration: 1, item_type: 4 },
+    900918000: { num: 900918000, name: "Accessory Trina's Piece", kind: 98, slot: 0, icon_key: '3_7925_80_0', countable: 1, duration: 1, item_type: 5 },
+    900919000: { num: 900919000, name: 'Shadow Piece', kind: 98, slot: 0, icon_key: '3_7925_80_0', countable: 1, duration: 1, item_type: 5 },
+    900920000: { num: 900920000, name: 'Emblem of Honor', kind: 171, slot: 0, icon_key: '8_1030_10_0', countable: 0, duration: 1, item_type: 4, max_hp_b: 150, ac: 25 },
+    900921000: { num: 900921000, name: 'Royal Emblem', kind: 171, slot: 0, icon_key: '8_1030_20_0', countable: 0, duration: 1, item_type: 4, max_hp_b: 200, ac: 30 },
+    900922000: { num: 900922000, name: 'Gold Star Voucher (30 Days)', kind: 171, slot: 0, icon_key: '8_1030_30_0', countable: 0, duration: 1, item_type: 4, max_hp_b: 50, damage: 15 },
+    900923000: { num: 900923000, name: 'Make Over Coupon', kind: 255, slot: 0, icon_key: '8_1052_00_0', countable: 0, duration: 1, item_type: 4 },
+    900924000: { num: 900924000, name: 'Premium Potion HP (1000)', kind: 255, slot: 0, icon_key: '3_8907_00_0', countable: 0, duration: 1000, effect1: 490000, effect2: 720, item_type: 4 },
+    900925000: { num: 900925000, name: 'Premium Potion MP (1000)', kind: 255, slot: 0, icon_key: '3_8913_00_0', countable: 0, duration: 1000, effect1: 490000, effect2: 1920, item_type: 4 },
+    900926000: { num: 900926000, name: 'Remote Merchant', kind: 255, slot: 0, icon_key: '8_1016_00_0', countable: 0, duration: 1, item_type: 4 },
+    900927000: { num: 900927000, name: 'Superior Cape Exchange', kind: 255, slot: 0, icon_key: '8_1030_40_0', countable: 0, duration: 1, item_type: 4 },
+    900928000: { num: 900928000, name: "Merchant's Concentration", kind: 250, slot: 0, icon_key: '8_1016_00_0', countable: 1, duration: 10, item_type: 5 },
+    900929000: { num: 900929000, name: 'NP Increase Item', kind: 250, slot: 0, icon_key: '8_0007_40_0', countable: 1, duration: 30, item_type: 5 },
+    900930000: { num: 900930000, name: 'Mount Scroll - %50 EXP', kind: 250, slot: 0, icon_key: '3_7902_20_0', countable: 1, duration: 5, item_type: 5 },
+    900931000: { num: 900931000, name: 'Prayer of Kratos Power', kind: 250, slot: 0, icon_key: '8_0007_50_0', countable: 1, duration: 30, item_type: 5 },
+    900932000: { num: 900932000, name: 'Weapon Enchant Scroll', kind: 250, slot: 0, icon_key: '3_7902_20_0', countable: 1, duration: 30, item_type: 5 },
+    900933000: { num: 900933000, name: 'Armor Enchant Scroll', kind: 250, slot: 0, icon_key: '3_7902_30_0', countable: 1, duration: 30, item_type: 5 },
     800076000: { num: 800076000, name: 'Scroll of Armor 350', kind: 250, slot: 0, icon_key: '8_0007_60_0', countable: 1, duration: 30, item_type: 5 },
     800078000: { num: 800078000, name: '2000 Health+ Scroll', kind: 250, slot: 0, icon_key: '8_0007_80_0', countable: 1, duration: 30, item_type: 5 },
     810116000: { num: 810116000, name: 'MP Maestro Voucher', kind: 97, slot: 0, icon_key: '8_0027_00_0', countable: 0, duration: 1, item_type: 4 },
@@ -479,7 +516,7 @@
     if (!ch) return null;
     ensureActiveBuffs(ch);
     const inv = getCharInv(ch.id);
-    const eqItems = inv.filter((r) => r.slot >= 0 && r.slot <= 13).map((r) => ({ row: r, it: getItem(r.item_num) })).filter((x) => x.it);
+    const eqItems = inv.filter((r) => r.slot >= 0 && (r.slot <= 13 || (r.slot >= 42 && r.slot <= 51) || r.slot === 91 || r.slot === 92)).map((r) => ({ row: r, it: getItem(r.item_num) })).filter((x) => x.it);
 
     let totalWeight = 0;
     for (const r of inv) {
@@ -718,12 +755,14 @@
     mobInst.hp = 0;
     const regenMs = Math.max(6000, ((DATA.db.spawners.find((s) => s.id === mobInst.spawner_id)?.regen_sec) || 15) * 1000);
     mobInst.dead_until = new Date(Date.now() + regenMs).toISOString();
-    const premAd = ch.premium && (!ch.premium.bitis || new Date(ch.premium.bitis).getTime() > Date.now()) ? String(ch.premium.ad || '') : '';
-    const expMult = /exp|switching|platinum/i.test(premAd) ? 2.5 : premAd ? 1.5 : 1;
+    const premAktif = ch.premium && (!ch.premium.bitis || new Date(ch.premium.bitis).getTime() > Date.now()) ? String(ch.premium.ad || '') : '';
+    const expBuff = Object.values(ch.buffs || {}).some((v) => v?.exp_pct) ? 1.5 : 1;
+    const expMult = (/exp|switching|platinum/i.test(premAktif) ? 2.5 : premAktif ? 1.5 : 1) * expBuff;
     const xpGain = Math.max(10, Math.round((mon.exp || 20) * 2 * expMult));
     const levelup = grantExpAndLevelUp(ch, xpGain);
     const box = rollMonsterLoot(ch, mobInst, mon);
-    if (/dc|switching|gold/i.test(premAd) && box?.gold) box.gold = Math.round(box.gold * 1.8);
+    const noahBuff = Object.values(ch.buffs || {}).some((v) => v?.noah_pct) ? 2 : 1;
+    if (box?.gold) box.gold = Math.round(box.gold * (/dc|switching|gold/i.test(premAktif) ? 1.8 : 1) * noahBuff);
 
     // Schedule respawn
     setTimeout(() => {
@@ -1443,9 +1482,11 @@
         };
         const COS_SLOT = {
           800181000: [42, 'cos_kask', { maxhp: 100, ac: 20 }],
+          800186000: [42, 'cos_kask', { maxhp: 100, ac: 20 }],
           800180000: [43, 'cos_armor', { maxhp: 200, ac: 35 }],
           800182000: [43, 'cos_armor', { maxhp: 200, ac: 35 }],
           800183000: [43, 'cos_armor', { maxhp: 200, ac: 35 }],
+          800185000: [43, 'cos_armor', { maxhp: 200, ac: 35 }],
           810164000: [47, 'cos_wing', { maxhp: 300, ac: 50 }],
           810165000: [47, 'cos_wing', { maxhp: 300, ac: 50 }],
           810166000: [47, 'cos_wing', { maxhp: 300, ac: 50 }],
@@ -1453,7 +1494,14 @@
           900387000: [48, 'cos_peri', {}],
           800450000: [48, 'cos_peri', {}],
           814663000: [49, 'cos_tattoo', { attack: 20, ac: 30 }],
-          800184000: [50, 'cos_pathos', { attack: 15, ac: 15 }],
+          900903000: [49, 'cos_tattoo', { attack: 20, ac: 30 }],
+          900904000: [49, 'cos_tattoo', { attack: 20, ac: 30 }],
+          900905000: [49, 'cos_tattoo', { attack: 20, ac: 30 }],
+          900906000: [49, 'cos_tattoo', { attack: 25, ac: 35 }],
+          800184000: [50, 'cos_pathos', { attack: 25, ac: 30 }],
+          900920000: [92, 'cos_emblem', { maxhp: 150, ac: 25 }],
+          900921000: [92, 'cos_emblem', { maxhp: 200, ac: 30 }],
+          900922000: [91, 'cos_star', { maxhp: 50, attack: 15 }],
         };
         const SCROLL_BUFF = {
           800078000: ['hp2000', '2000 Health+ Scroll', { maxhp: 2000 }],
@@ -1462,14 +1510,26 @@
           800014000: ['ap20', 'Attack Damage+ 20%', { attack: 40 }],
           800015000: ['swift', 'Speed+ Potion', { hiz: 150 }],
           800005000: ['dex', 'DEX+ Scroll', { dex: 15 }],
+          900911000: ['hypernoah', 'Hyper Noah (+100% Coin)', { noah_pct: 100 }],
+          900929000: ['npinc', 'NP Increase (+5 NP)', { np_bonus: 5 }],
+          900930000: ['mountexp', 'Mount Scroll (+50% EXP)', { exp_pct: 50 }],
+          900931000: ['kratos', 'Prayer of Kratos Power', { attack: 25 }],
+          900932000: ['wepenchant', 'Weapon Enchant Scroll', { attack: 30 }],
+          900933000: ['armenchant', 'Armor Enchant Scroll', { ac: 100 }],
         };
+        if (num === 900901000) {
+          ch.genie_sure = 7200;
+          inv.splice(idx, 1);
+          saveStore();
+          return { data: { ok: true, kalan: 0, ad: it.name, mesaj: 'Genie 15 Days activated!', yenile: true }, error: null };
+        }
         if (PREM_MAP[num]) {
           ch.premium = { ad: PREM_MAP[num], bitis: new Date(Date.now() + 30 * 86400000).toISOString() };
           inv.splice(idx, 1);
           saveStore();
           return { data: { ok: true, kalan: 0, ad: it.name, mesaj: `${PREM_MAP[num]} activated (30 days)!`, yenile: true }, error: null };
         }
-        if (num === 800440000) {
+        if (num === 800440000 || num === 900907000) {
           const bagSlot = [52, 53, 78].find((s) => !inv.some((r) => r.slot === s));
           if (bagSlot == null) return { data: { ok: false, reason: 'All 3 Magic Bag slots are already active.' }, error: null };
           inv.splice(idx, 1);
@@ -1517,6 +1577,47 @@
         if (kalan <= 0) inv.splice(idx, 1);
         saveStore();
         return { data: { ok: true, kalan, hp: ch.hp, mp: ch.mp, max_hp: ch.max_hp, max_mp: ch.max_mp, ad: it.name }, error: null };
+      }
+      case 'cash_sertifika': {
+        const ch = findChar(args.p_char);
+        if (!ch) return { data: { ok: false, reason: 'Character not found.' }, error: null };
+        const inv = getCharInv(ch.id);
+        const idx = inv.findIndex((r) => r.slot === Number(args.p_slot));
+        if (idx < 0) return { data: { ok: false, reason: 'Item not found.' }, error: null };
+        const KC_MAP = { 900912000: 100, 900913000: 350, 900914000: 700, 900915000: 1200, 900916000: 2100, 900917000: 10000 };
+        const miktar = KC_MAP[Number(inv[idx].item_num)] || 100;
+        inv.splice(idx, 1);
+        ch.cash = (Number(ch.cash) || 0) + miktar;
+        saveStore();
+        return { data: { ok: true, miktar, cash: ch.cash }, error: null };
+      }
+      case 'starter_pack_ac': {
+        const ch = findChar(args.p_char);
+        if (!ch) return { data: { ok: false, reason: 'Character not found.' }, error: null };
+        const inv = getCharInv(ch.id);
+        const idx = inv.findIndex((r) => r.slot === Number(args.p_slot) && Number(r.item_num) === 900900000);
+        if (idx < 0) return { data: { ok: false, reason: 'Starter Package not found.' }, error: null };
+        inv.splice(idx, 1);
+        const GIFTS = [
+          [800880000, 1], [900901000, 1], [900906000, 1], [800182000, 1], [800186000, 1], [900922000, 1],
+          [800440000, 1], [800440000, 1], [800442000, 1], [800450000, 1], [900071000, 1], [900072000, 1],
+          [900930000, 5], [900931000, 1], [800015000, 1], [900932000, 1], [900933000, 1], [810166000, 1],
+          [900915000, 1], [900929000, 1], [810227000, 1],
+        ];
+        const freeSlots = [];
+        const used = new Set(inv.map((r) => r.slot));
+        for (let s = 14; s <= 41; s++) if (!used.has(s)) freeSlots.push(s);
+        for (let s = 54; s <= 77; s++) if (!used.has(s)) freeSlots.push(s);
+        let added = 0;
+        for (const [gNum, gCnt] of GIFTS) {
+          const it = getItem(gNum);
+          const sl = freeSlots.shift();
+          if (sl == null || !it) continue;
+          inv.push({ slot: sl, item_num: gNum, count: gCnt, durability: it.duration || 1, sure_sn: null, bitis: null, kiralik: false, kilit_hash: null });
+          added++;
+        }
+        saveStore();
+        return { data: { ok: true, added }, error: null };
       }
       case 'sure_baslat':
         return { data: { ok: true, bitis: new Date(Date.now() + 86400 * 30 * 1000).toISOString() }, error: null };
@@ -2356,65 +2457,94 @@
       }
       case 'pus_liste': {
         const KATS = [
-          { id: 1, ad: 'Premium' },
-          { id: 2, ad: 'Genie & Pot' },
-          { id: 3, ad: 'Scrolls' },
-          { id: 4, ad: 'Cospre & Wing' },
-          { id: 5, ad: 'Upgrade' },
-          { id: 6, ad: 'Special' },
+          { id: 1, ad: 'Power UP Scrolls' },
+          { id: 2, ad: 'Specials' },
+          { id: 3, ad: 'Extras' },
+          { id: 4, ad: 'Premium' },
+          { id: 5, ad: 'Cospre & Wing' },
+          { id: 6, ad: 'Upgrade' },
         ];
         const HAM = [
-          // Premium (1)
-          [1, 399295859, 'Switching Premium', 1, 2150, 1, 'EXP + DC + WAR Premium in one.'],
-          [2, 399281685, 'DC Premium', 1, 1450, 1, 'Increases item drop rate & Noah.'],
-          [3, 399282686, 'EXP Premium', 1, 1450, 1, 'Increases EXP gain dramatically.'],
-          [4, 399292764, 'WAR Premium', 1, 1450, 1, 'Increases National Points & skill reset.'],
-          [5, 800880000, 'Platinum Premium', 1, 1200, 1, '400% EXP + Trina Gift.'],
-          [6, 800080000, 'Gold Premium', 1, 900, 1, '30% EXP booster & drop bonus.'],
-          [7, 900771000, 'Bronze Premium', 1, 450, 1, '20% EXP booster.'],
-          // Genie & Pot (2)
-          [8, 810378000, 'Spirit of Genie (10ea)', 2, 149, 1, 'Auto hunting assistant (10 uses).'],
-          [9, 810227000, 'Genie Hammer', 2, 99, 1, 'Repairs your armor and weapons automatically.'],
-          [10, 810116000, 'MP Maestro Voucher', 2, 249, 1, 'Unlimited MP potion usage.'],
-          [11, 810117000, 'HP Maestro Voucher', 2, 249, 1, 'Unlimited HP potion usage.'],
-          [12, 900071000, 'Premium Potion HP (5000)', 2, 199, 1, 'Restores HP (5000 uses).'],
-          [13, 900072000, 'Premium Potion MP (5000)', 2, 199, 1, 'Restores MP (5000 uses).'],
-          // Scrolls (3)
-          [14, 800078000, '2000 Health+ Scroll', 3, 249, 1, 'Increases Max HP by 2000.'],
-          [15, 800076000, 'Scroll of Armor 350', 3, 249, 1, 'Increases Defense by 350.'],
-          [16, 800010000, 'Scroll of Armor 300', 3, 199, 1, 'Increases Defense by 300.'],
-          [17, 800014000, 'Attack Damage+ Scroll', 3, 199, 1, 'Increases Attack Power by 20%.'],
-          [18, 800015000, 'Speed+ Potion', 3, 129, 1, 'Increases movement speed (Swift).'],
-          [19, 800005000, 'DEX+ Scroll (Stat)(L)', 3, 99, 1, 'Increases Dexterity stat.'],
-          [20, 800022000, 'Duration Item', 3, 149, 1, 'Extends skill buff duration.'],
-          // Cospre & Wing (4)
-          [21, 800180000, 'Valkyrie Armor Certificate', 4, 399, 1, 'Cospre armor (+HP / +AC).'],
-          [22, 800181000, 'Valkyrie Helmet Certificate', 4, 299, 1, 'Cospre helmet (+HP / +AC).'],
-          [23, 800182000, 'Gryphon Armor Certificate', 4, 399, 1, 'Gryphon armor (+HP / +AC).'],
-          [24, 800183000, 'Bahamut Armor Certificate', 4, 399, 1, 'Bahamut armor (+HP / +AC).'],
-          [25, 800184000, 'Dual Pathos Glove', 4, 299, 1, 'Attack / Defense Pathos gloves.'],
-          [26, 810164000, 'Dragons Wing', 4, 499, 1, 'Grants bonus HP, AC or EXP.'],
-          [27, 810165000, 'Hero Wing [30Days]', 4, 499, 1, 'Hero Wing (+HP / +AC / +EXP).'],
-          [28, 810166000, 'Alencia Wing [30Days]', 4, 499, 1, 'Alencia Wing (+HP / +AC).'],
-          [29, 814663000, 'War Tattoo Voucher [30D]', 4, 349, 1, 'Grants attack & defense bonus.'],
-          [30, 900386000, 'Oreads Voucher (30D)', 4, 399, 1, 'Auto-loot fairy (5m radius).'],
-          [31, 900387000, 'Dryad Voucher (30D)', 4, 399, 1, 'Auto-loot fairy (+Noah & Drop).'],
-          [32, 800450000, 'Automatic Pet Looting', 4, 249, 1, 'Pet auto looting voucher.'],
-          // Upgrade (5)
-          [33, 700002000, 'Trinas Piece', 5, 299, 1, 'Increases High Class upgrade rate.'],
-          [34, 379258000, 'Tears of Karivdis', 5, 299, 1, 'Increases Reverse upgrade rate.'],
-          [35, 379021000, 'Blessed Upgrade Scroll', 5, 20, 1, 'High class item upgrade scroll.'],
-          [36, 379016000, 'Blessed Elemental Scroll', 5, 20, 1, 'Elemental upgrade scroll.'],
-          // Special (6)
-          [37, 800440000, 'Voucher for Magic Bag', 6, 199, 1, 'Adds 12 extra inventory slots.'],
-          [38, 800442000, 'VIP Vault Key [30days]', 6, 299, 1, 'Remote VIP warehouse access.'],
-          [39, 800360000, 'Nation Transfer', 6, 999, 1, 'Change your nation (Karus/El Morad).'],
-          [40, 800032000, 'Name Change Scroll', 6, 499, 1, 'Change your character name.'],
-          [41, 810594000, 'Gender Change', 6, 499, 1, 'Change character appearance/gender.'],
-          [42, 810163000, 'Menicias Official List', 6, 199, 1, 'Search merchant stalls anywhere.'],
-          [43, 800111000, 'Character Seal Scroll', 6, 1499, 1, 'Seal character into ring.'],
-          [44, 810323000, 'Clan Contribution Cert.', 6, 299, 1, 'Clan NP contribution scroll.'],
-          [45, 800021000, 'Teleportation Item', 6, 99, 1, 'Teleportation scroll.'],
+          // Specials & Starter (2)
+          [1, 900900000, 'Starter Package', 2, 0, 1, 'Contains 21 starter gifts! Right-click to preview & exchange.'],
+          [2, 900901000, 'Voucher of Genie (15 Days)', 2, 0, 1, 'Activates 15-day Genie hunting assistant.'],
+          [3, 900902000, 'Job Change (Master)', 2, 100, 1, 'Change your job class.'],
+          [4, 900903000, 'Nimbus Tattoo Voucher', 2, 0, 1, 'Tattoo (+30 AC, +20 Attack).'],
+          [5, 900904000, 'Stellar Tattoo Voucher', 2, 0, 1, 'Tattoo (+30 AC, +20 Attack).'],
+          [6, 900905000, 'Lunar Tattoo Voucher', 2, 0, 1, 'Tattoo (+30 AC, +20 Attack).'],
+          [7, 900906000, 'Solar Tattoo Voucher', 2, 0, 1, 'Tattoo (+35 AC, +25 Attack).'],
+          [8, 800111000, 'Character Seal Scroll', 2, 500, 1, 'Seal character into ring.'],
+          [9, 900907000, 'Voucher of Extra Inventory', 2, 0, 1, 'Adds 12 extra inventory slots.'],
+          [10, 900908000, 'Voucher of Offline Merchant', 2, 0, 1, 'Offline merchant voucher.'],
+          [11, 900909000, "Voucher of Merchant's Eye", 2, 0, 1, 'Search merchant stalls anywhere.'],
+          [12, 800442000, '[VIP] Vault key', 2, 0, 1, 'Remote VIP warehouse access.'],
+          [13, 900910000, 'Voucher of Infinite Cure (15D)', 2, 0, 1, 'Infinite cure voucher.'],
+          [14, 900911000, 'Hyper Noah', 2, 0, 1, '+100% Noah drop from monsters.'],
+          // Premium (4)
+          [15, 399295859, 'Switching Premium', 4, 2150, 1, 'EXP + DC + WAR Premium in one.'],
+          [16, 800880000, 'Platinum Premium', 4, 0, 1, '400% EXP + Trina Gift.'],
+          [17, 800080000, 'Gold Premium', 4, 0, 1, '30% EXP booster & drop bonus.'],
+          [18, 399281685, 'DC Premium', 4, 1450, 1, 'Increases item drop rate & Noah.'],
+          [19, 399282686, 'EXP Premium', 4, 1450, 1, 'Increases EXP gain dramatically.'],
+          [20, 399292764, 'WAR Premium', 4, 1450, 1, 'Increases National Points & skill reset.'],
+          [21, 900771000, 'Bronze Premium', 4, 450, 1, '20% EXP booster.'],
+          // Power UP Scrolls (1)
+          [22, 900920000, 'Emblem of Honor', 1, 0, 1, '+150 HP, +25 AC.'],
+          [23, 900923000, 'Make Over Coupon', 1, 0, 1, 'Change character appearance.'],
+          [24, 900924000, 'Premium Potion HP (1000)', 1, 0, 1, 'Restores HP (1000 uses).'],
+          [25, 900071000, 'Premium Potion HP (5000)', 1, 0, 1, 'Restores HP (5000 uses).'],
+          [26, 900925000, 'Premium Potion MP (1000)', 1, 0, 1, 'Restores MP (1000 uses).'],
+          [27, 900072000, 'Premium Potion MP (5000)', 1, 0, 1, 'Restores MP (5000 uses).'],
+          [28, 900926000, 'Remote Merchant', 1, 0, 1, 'Open merchant anywhere.'],
+          [29, 900927000, 'Superior Cape Exchange', 1, 0, 1, 'Clan cape exchange.'],
+          [30, 800036000, 'Resurrection Scroll(60)', 1, 1, 1, 'Resurrects with 60% EXP recovery.'],
+          [31, 800021000, 'Scroll of teleport friend', 1, 0, 1, 'Teleport to party friend.'],
+          [32, 900928000, "Merchant's Concentration", 1, 0, 1, 'Merchant utility scroll.'],
+          [33, 810227000, 'Genie Hammer', 1, 0, 1, 'Repairs equipped armor & weapons.'],
+          [34, 810594000, 'Gender Change', 1, 0, 1, 'Change character gender.'],
+          [35, 900929000, 'NP Increase Item', 1, 0, 1, '+5 National Points bonus.'],
+          [36, 900930000, 'Mount Scroll - %50 EXP', 1, 0, 1, '+50% EXP bonus for 30 min.'],
+          [37, 900931000, 'Prayer of Kratos Power', 1, 0, 1, '+25% Attack Power for 30 min.'],
+          [38, 900932000, 'Weapon Enchant Scroll', 1, 0, 1, '+30 Attack Power for 30 min.'],
+          [39, 900933000, 'Armor Enchant Scroll', 1, 0, 1, '+100 Defense for 30 min.'],
+          [40, 800078000, '2000 Health+ Scroll', 1, 0, 1, 'Increases Max HP by 2000.'],
+          [41, 800076000, 'Scroll of Armor 350', 1, 0, 1, 'Increases Defense by 350.'],
+          [42, 800010000, 'Scroll of Armor 300', 1, 0, 1, 'Increases Defense by 300.'],
+          [43, 800014000, 'Attack Damage+ Scroll', 1, 0, 1, 'Increases Attack Power by 20%.'],
+          [44, 800015000, 'Speed+ Potion', 1, 0, 1, 'Increases movement speed (Swift).'],
+          // Cospre & Wing (5)
+          [45, 800186000, 'Minerva Helmet Certificate', 5, 1, 1, '+100 HP, +20 AC.'],
+          [46, 800185000, 'Minerva Armor Certificate', 5, 1, 1, '+200 HP, +35 AC.'],
+          [47, 900921000, 'Royal Emblem', 5, 1, 1, '+200 HP, +30 AC.'],
+          [48, 900922000, 'Gold Star Voucher (30 Days)', 5, 1, 1, '+50 HP, +15 Attack.'],
+          [49, 800180000, 'Valkyrie Armor Certificate', 5, 1, 1, '+200 HP, +35 AC.'],
+          [50, 800181000, 'Valkyrie Helmet Certificate', 5, 1, 1, '+100 HP, +20 AC.'],
+          [51, 800182000, 'Gryphon Armor Certificate', 5, 1, 1, '+200 HP, +35 AC.'],
+          [52, 800183000, 'Bahamut Armor Certificate', 5, 1, 1, '+200 HP, +35 AC.'],
+          [53, 800184000, 'Dual Pathos Glove', 5, 1, 1, '+25 Attack, +30 AC.'],
+          [54, 810164000, 'Dragons Wing', 5, 1, 1, '+300 HP, +50 AC.'],
+          [55, 810165000, 'Hero Wing [30Days]', 5, 1, 1, '+300 HP, +50 AC.'],
+          [56, 810166000, 'Alencia Wing [30Days]', 5, 1, 1, '+300 HP, +50 AC.'],
+          [57, 900386000, 'Oreads Voucher (30D)', 5, 1, 1, 'Auto-loot fairy (22m).'],
+          [58, 900387000, 'Dryad Voucher (30D)', 5, 1, 1, 'Auto-loot fairy (+Noah & Drop).'],
+          [59, 800450000, 'Automatic Pet Looting', 5, 1, 1, 'Auto-loot voucher.'],
+          // Extras (3) & Upgrade (6)
+          [60, 900912000, 'Certificate 100 Knight Cash', 3, 0, 1, 'Right-click to add 100 KC.'],
+          [61, 900913000, 'Certificate 350 Knight Cash', 3, 0, 1, 'Right-click to add 350 KC.'],
+          [62, 900914000, 'Certificate 700 Knight Cash', 3, 0, 1, 'Right-click to add 700 KC.'],
+          [63, 900915000, 'Certificate 1200 Knight Cash', 3, 0, 1, 'Right-click to add 1200 KC.'],
+          [64, 900916000, 'Certificate 2100 Knight Cash', 3, 0, 1, 'Right-click to add 2100 KC.'],
+          [65, 900917000, 'Certificate 10000 Knight Cash', 3, 0, 1, 'Right-click to add 10000 KC.'],
+          [66, 800440000, 'Voucher for Magic Bag', 3, 0, 1, 'Adds 12 extra inventory slots.'],
+          [67, 810378000, 'Spirit of Genie (10ea)', 3, 0, 1, 'Auto hunting assistant (10 uses).'],
+          [68, 810116000, 'MP Maestro Voucher', 3, 0, 1, 'Unlimited MP potion usage.'],
+          [69, 810117000, 'HP Maestro Voucher', 3, 0, 1, 'Unlimited HP potion usage.'],
+          [70, 900918000, "Accessory Trina's Piece", 6, 0, 1, 'Accessory upgrade booster.'],
+          [71, 900919000, 'Shadow Piece', 6, 40, 1, 'Special upgrade piece.'],
+          [72, 700002000, "Trina's Piece", 6, 0, 1, 'High Class upgrade booster.'],
+          [73, 379258000, 'Tears of Karivdis', 6, 0, 1, 'Reverse upgrade booster.'],
+          [74, 379021000, 'Blessed Upgrade Scroll', 6, 0, 1, 'High class item upgrade scroll.'],
+          [75, 379016000, 'Blessed Elemental Scroll', 6, 0, 1, 'Elemental upgrade scroll.'],
         ];
         const esyalar = HAM.filter(([, num]) => !!getItem(num)).map(([id, num, ad, k, fiyat, adet, aciklama]) => ({
           id, k, num, ad: getItem(num)?.name || ad || String(num), fiyat, adet, aciklama,

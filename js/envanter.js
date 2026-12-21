@@ -311,7 +311,7 @@ export async function initInventory({ sb, character, hud, onStats, onEquip, onUs
   // Slave Merchant Scroll (deadsoft 751730000) / Merchant's Eye: tüm pazarların listesi (harcanmaz). Knight Cash sertifikaları: sağ tık → cash
   const PAZAR_GOZ = new Set([751730000, 810168000]);
   const MERCHANT_KUPON = new Set([810163000, 810167000]);
-  const CASH_SERTIFIKA = new Set([700079000, 700082000, 700083000, 700084000, 700085000, 700086000, 700089000]);
+  const CASH_SERTIFIKA = new Set([700079000, 700082000, 700083000, 700084000, 700085000, 700086000, 700089000, 900912000, 900913000, 900914000, 900915000, 900916000, 900917000]);
   async function cashSertifika(slot) {
     if (bekleyen.has(slot)) return; bekleyen.add(slot);
     try {
@@ -326,10 +326,51 @@ export async function initInventory({ sb, character, hud, onStats, onEquip, onUs
   addEventListener('ko-cash', (e) => { if (e.detail != null) character.cash = e.detail; stats(); });   // karakter penceresindeki Cash
   const PUS_KIRDIR = new Set([
     399295859, 399281685, 399282686, 399292764, 800880000, 800080000, 900771000,
-    800440000, 800442000, 800180000, 800181000, 800182000, 800183000, 800184000,
+    800440000, 800442000, 800180000, 800181000, 800182000, 800183000, 800184000, 800185000, 800186000,
     810164000, 810165000, 810166000, 814663000, 900386000, 900387000, 800450000,
     800078000, 800076000, 800010000, 800014000, 800015000, 800005000,
+    900901000, 900903000, 900904000, 900905000, 900906000, 900907000, 900911000,
+    900920000, 900921000, 900922000, 900929000, 900930000, 900931000, 900932000, 900933000,
   ]);
+  async function starterPackAc(slot) {
+    document.getElementById('ko-starter-modal')?.remove();
+    const GIFTS = [
+      800880000, 900901000, 900906000, 800182000, 800186000, 900922000,
+      800440000, 800440000, 800442000, 800450000, 900071000, 900072000,
+      900930000, 900931000, 800015000, 900932000, 900933000, 810166000,
+      900915000, 900929000, 810227000,
+    ];
+    const { data: rows } = await sb.from('items').select('*').in('num', [...new Set(GIFTS)]);
+    const byNum = new Map((rows || []).map((r) => [Number(r.num), fromDb(r)]));
+    const m = document.createElement('div');
+    m.id = 'ko-starter-modal';
+    m.style.cssText = 'position:fixed;inset:0;z-index:2147482500;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.65);pointer-events:auto;';
+    m.innerHTML = `<div style="width:320px;background:linear-gradient(180deg,#252019,#120f0b);border:2px solid #9e7d3a;border-radius:6px;padding:10px;color:#f3dfb0;font:12px Arial,sans-serif;box-shadow:0 8px 30px #000;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #6b5426;padding-bottom:6px;margin-bottom:8px;font-weight:700;">
+        <span>Starter Package Contents</span>
+        <button type="button" data-c="1" style="all:unset;cursor:pointer;padding:0 6px;font-weight:700;">✕</button>
+      </div>
+      <div class="sp-grid" style="display:grid;grid-template-columns:repeat(6,44px);gap:4px;justify-content:center;margin-bottom:10px;">
+        ${GIFTS.map((n) => { const it = byNum.get(n); return `<div style="width:44px;height:44px;background:#0b0907;border:1px solid #594622;display:grid;place-items:center;position:relative;" title="${it?.strName || n}">${iconHtml(it || { Num: n, ikon: '' }, 36)}</div>`; }).join('')}
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button type="button" data-ex="1" style="all:unset;cursor:pointer;padding:6px 22px;background:linear-gradient(180deg,#4a3b1f,#241c0e);border:1px solid #c9a14a;border-radius:4px;font-weight:700;color:#ffe6a3;">Exchange</button>
+        <button type="button" data-c="1" style="all:unset;cursor:pointer;padding:6px 22px;background:#1e1913;border:1px solid #755d30;border-radius:4px;font-weight:700;">Close</button>
+      </div>
+    </div>`;
+    m.addEventListener('pointerdown', (e) => e.stopPropagation());
+    m.addEventListener('click', async (e) => {
+      if (e.target.closest('[data-c]') || e.target === m) return m.remove();
+      if (e.target.closest('[data-ex]')) {
+        m.remove();
+        const { data, error } = await sb.rpc('starter_pack_ac', { p_char: character.id, p_slot: slot });
+        if (error || !data?.ok) return hud.notice?.(data?.reason || error?.message || 'Exchange failed.', 'hata');
+        hud.info?.(`Starter Package exchanged (${data.added} items added to inventory)!`, 'seviye');
+        await load(); await stats();
+      }
+    });
+    document.body.append(m);
+  }
   const GENIE_ESYA = new Set([700091000, 700092000, 700093000, 700094000, 700095000, 700191000, 900560000, 810305000, 810306000, 810378000, 900772000, 810227000, 810935000, 900819000]);
   async function kullan(slot) {
     const e = items.get(slot); if (!e || bekleyen.has(slot)) return false;
@@ -372,6 +413,7 @@ export async function initInventory({ sb, character, hud, onStats, onEquip, onUs
     // Familiar Summon: sağ tık kısayol çubuğuna yerleştirir (zaten oradaysa çağırır)
     // (31.10) Familiar Summon: sağ tık yalnız kısayol çubuğuna koyar — sağ tıkla çağırmaz; yalnız kısayoldan kullanılır
     if (Number(e.row.item_num) === 389191000) { const K = onPet?.kisayol?.(); if (K?.esyaVar?.(389191000)) hud.info?.(`${e.it.strName} is already on the shortcut bar.`, 'soluk'); else K?.esyaEkle?.(389191000, e.it.strName); return; }
+    if (Number(e.row.item_num) === 900900000) return void starterPackAc(from);
     if (PUS_KIRDIR.has(Number(e.row.item_num))) return void kullan(from);
     if (onPet?.esyaMi?.(e.it)) return onPet.kullan(from, e.it);   // KO pet: yumurta, pet (çağır/gönder), yem, paketler, görünüm parşömenleri, Oreads kuponu
     // can / mana iksirleri, güçlendirme parşömenleri (Scroll of Armor / Attack / HP Up, Spell of Lion's Strength…) ve dönüşüm
