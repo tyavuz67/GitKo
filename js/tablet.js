@@ -56,15 +56,19 @@ const SVG_FULL = `<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M
 const SVG_EXIT = `<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
 const SVG_LOCK = `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 const SVG_UNLOCK = `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.6"/></svg>`;
+const SVG_GEAR = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
 
 const padState = (() => {
-  const def = { locked: true, slotEsleme: [0, 1, 2, 3, 4, 5, 6, 7], pos: null, aracGizli: false };
+  const def = { locked: true, slotEsleme: [0, 1, 2, 3, 4, 5, 6, 7], pos: null, joyPos: null, padScale: 1, joyScale: 1, aracGizli: false };
   try {
     const raw = JSON.parse(localStorage.getItem(PAD_DEPO) || 'null');
     if (Array.isArray(raw?.slotEsleme) && raw.slotEsleme.length === 8) {
       const temiz = raw.slotEsleme.map((n, i) => (Number.isInteger(n) && n >= 0 && n <= 9 ? n : i));
       const pos = raw.pos && Number.isFinite(raw.pos.right) && Number.isFinite(raw.pos.bottom) ? raw.pos : null;
-      return { locked: raw.locked ?? true, slotEsleme: temiz, pos, aracGizli: Boolean(raw.aracGizli) };
+      const joyPos = raw.joyPos && Number.isFinite(raw.joyPos.left) && Number.isFinite(raw.joyPos.bottom) ? raw.joyPos : null;
+      const padScale = Number.isFinite(raw.padScale) ? Math.max(0.55, Math.min(1.3, raw.padScale)) : 1;
+      const joyScale = Number.isFinite(raw.joyScale) ? Math.max(0.6, Math.min(1.4, raw.joyScale)) : 1;
+      return { locked: raw.locked ?? true, slotEsleme: temiz, pos, joyPos, padScale, joyScale, aracGizli: Boolean(raw.aracGizli) };
     }
   } catch {}
   return def;
@@ -130,11 +134,8 @@ function oyunIcindeMi() {
   return Boolean(hudEl && !hudEl.hidden);
 }
 
-// DİKKAT: Eski sürüm geniş label/div/span taramasıyla #lobi konteynerini "display:none !important" yaparak
-// karakter ekranını karanlıkta bırakıyordu. Artık yalnız açık kimlikli GM onay kutusunu hedefler.
-function gmKutusuDurum(gizle) {
-  const el = document.getElementById('ko-lobi-gm-opt');
-  if (el) el.style.display = gizle ? 'none' : 'flex';
+// #lobi yanlışlıkla gizlenirse görünür tut
+function gmKutusuDurum() {
   const lobi = document.getElementById('lobi');
   if (lobi && lobi.style.display === 'none') {
     lobi.style.removeProperty('display');
@@ -370,6 +371,7 @@ function mobilPadOlustur() {
     pad.style.right = `${Math.max(4, Math.min(innerWidth - 180, padState.pos.right))}px`;
     pad.style.bottom = `${Math.max(4, Math.min(innerHeight - 160, padState.pos.bottom))}px`;
   }
+  pad.style.setProperty('--pad-scale', String(padState.padScale));
   pad.innerHTML = `
     <div class="ko-mp-ust" title="Kilit açıkken sürükleyip taşıyabilirsiniz">
       <div class="ko-mp-sayfa">
@@ -428,6 +430,8 @@ function mobilPadOlustur() {
     kilitBtn.innerHTML = padState.locked ? SVG_LOCK : SVG_UNLOCK;
     kilitBtn.classList.toggle('acik', !padState.locked);
     pad.classList.toggle('duzenle', !padState.locked);
+    const joy = document.getElementById('ko-joy-alan');
+    if (joy) joy.classList.toggle('duzenle', !padState.locked);
   };
   kilitBtn.addEventListener('pointerdown', (e) => {
     e.preventDefault(); e.stopPropagation();
@@ -488,10 +492,22 @@ function mobilPadOlustur() {
     btn.append(ikonWrap, numEl, bekEl, adetEl, silEl);
 
     let basPos = null;
+    let sonDokun = 0;
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault(); e.stopPropagation();
       btn.classList.add('basili');
       if (!padState.locked) {
+        const simdi = performance.now();
+        if (simdi - sonDokun < 360) {
+          sonDokun = 0;
+          surukIdx = null;
+          basPos = null;
+          const gercekIdx = padState.slotEsleme[idx];
+          window.dispatchEvent(new CustomEvent('ko-kisayol-kaldir', { detail: { pg: sayfa, i: gercekIdx + 1 } }));
+          setTimeout(() => { sonImza = ''; slotlariSenkronla(true); }, 30);
+          return;
+        }
+        sonDokun = simdi;
         surukIdx = idx;
         basPos = { x: e.clientX, y: e.clientY };
         return;
@@ -535,12 +551,20 @@ function joystickOlustur() {
   alan = document.createElement('div');
   alan.id = 'ko-joy-alan';
   alan.style.display = 'none';
+  alan.classList.toggle('duzenle', !padState.locked);
+  if (padState.joyPos) {
+    alan.style.left = `${Math.max(4, Math.min(innerWidth - 110, padState.joyPos.left))}px`;
+    alan.style.bottom = `${Math.max(4, Math.min(innerHeight - 110, padState.joyPos.bottom))}px`;
+  }
+  alan.style.setProperty('--joy-scale', String(padState.joyScale));
   alan.innerHTML = `<div class="ko-joy-dis"><span class="ko-joy-topuz"></span></div>`;
   document.body.append(alan);
 
   const dis = alan.querySelector('.ko-joy-dis');
   const topuz = alan.querySelector('.ko-joy-topuz');
   let pId = null;
+  let dragMod = false;
+  let dragBas = null;
   let cx = 0;
   let cy = 0;
   const maxR = 44;
@@ -567,6 +591,8 @@ function joystickOlustur() {
 
   const sifirla = () => {
     pId = null;
+    dragMod = false;
+    dragBas = null;
     alan.classList.remove('aktif');
     topuz.style.transform = 'translate(0px, 0px)';
     if (aktifState) aktifState.joy = null;
@@ -576,23 +602,145 @@ function joystickOlustur() {
     if (pId !== null) return;
     e.preventDefault(); e.stopPropagation();
     pId = e.pointerId;
+    try { alan.setPointerCapture(pId); } catch {}
+    if (!padState.locked) {
+      dragMod = true;
+      const cs = getComputedStyle(alan);
+      dragBas = { x: e.clientX, y: e.clientY, l: parseFloat(cs.left) || 18, b: parseFloat(cs.bottom) || 56 };
+      return;
+    }
+    dragMod = false;
     const r = dis.getBoundingClientRect();
     cx = r.left + r.width / 2;
     cy = r.top + r.height / 2;
     alan.classList.add('aktif');
-    try { alan.setPointerCapture(pId); } catch {}
     guncelle(e);
   });
   alan.addEventListener('pointermove', (e) => {
     if (e.pointerId !== pId) return;
     e.preventDefault();
+    if (dragMod && dragBas) {
+      const nl = Math.max(4, Math.min(innerWidth - 110, dragBas.l + (e.clientX - dragBas.x)));
+      const nb = Math.max(4, Math.min(innerHeight - 110, dragBas.b - (e.clientY - dragBas.y)));
+      alan.style.left = `${nl}px`;
+      alan.style.bottom = `${nb}px`;
+      padState.joyPos = { left: nl, bottom: nb };
+      return;
+    }
     guncelle(e);
   });
-  alan.addEventListener('pointerup', (e) => { if (e.pointerId === pId) sifirla(); });
+  alan.addEventListener('pointerup', (e) => {
+    if (e.pointerId !== pId) return;
+    if (dragMod) padKaydet();
+    sifirla();
+  });
   alan.addEventListener('pointercancel', (e) => { if (e.pointerId === pId) sifirla(); });
   alan.addEventListener('lostpointercapture', sifirla);
 
   return alan;
+}
+
+function uiScaleOku() {
+  try {
+    const a = JSON.parse(localStorage.getItem('ko-ayar') || '{}');
+    return Math.max(50, Math.min(150, Number(a.ui) || 100));
+  } catch { return 100; }
+}
+
+function uiScaleUygula(yuzde) {
+  const v = Math.max(50, Math.min(150, Math.round(Number(yuzde) / 10) * 10));
+  try {
+    const a = JSON.parse(localStorage.getItem('ko-ayar') || '{}');
+    a.ui = v;
+    localStorage.setItem('ko-ayar', JSON.stringify(a));
+  } catch {}
+  const kh = document.getElementById('kohud');
+  if (kh) kh.style.zoom = v !== 100 ? String(v / 100) : '';
+  window.dispatchEvent(new Event('resize'));
+  return v;
+}
+
+function butonAyarPanelAcKapa() {
+  let pan = document.getElementById('ko-buton-ayar');
+  if (pan) { pan.hidden = !pan.hidden; return; }
+
+  pan = document.createElement('div');
+  pan.id = 'ko-buton-ayar';
+  const ui0 = uiScaleOku();
+  pan.innerHTML = `
+    <div class="kba-bas">
+      <span>Button &amp; UI Ayarı</span>
+      <button type="button" id="kba-kapat">✕</button>
+    </div>
+    <div class="kba-satir">
+      <div class="kba-ust"><span>Tuş Barı Boyutu</span><b id="kba-pad-v">${Math.round(padState.padScale * 100)}%</b></div>
+      <div class="kba-kont"><button type="button" data-k="pad-">-</button><input id="kba-pad-r" type="range" min="55" max="130" step="5" value="${Math.round(padState.padScale * 100)}"><button type="button" data-k="pad+">+</button></div>
+    </div>
+    <div class="kba-satir">
+      <div class="kba-ust"><span>Joystick Boyutu</span><b id="kba-joy-v">${Math.round(padState.joyScale * 100)}%</b></div>
+      <div class="kba-kont"><button type="button" data-k="joy-">-</button><input id="kba-joy-r" type="range" min="60" max="140" step="5" value="${Math.round(padState.joyScale * 100)}"><button type="button" data-k="joy+">+</button></div>
+    </div>
+    <div class="kba-satir kba-uiscale">
+      <div class="kba-ust"><span>UI Scale</span><b id="kba-ui-v">${(ui0 / 100).toFixed(1)} / 1.0</b></div>
+      <div class="kba-kont"><button type="button" data-k="ui-">◀</button><input id="kba-ui-r" type="range" min="50" max="150" step="10" value="${ui0}"><button type="button" data-k="ui+">▶</button></div>
+    </div>
+    <div class="kba-alt">
+      <button type="button" id="kba-tasi">${padState.locked ? '🔓 Taşıma Aç (Bar & Joy)' : '🔒 Taşıma Kapat'}</button>
+      <button type="button" id="kba-sifirla">Konum Sıfırla</button>
+    </div>
+  `;
+  pan.addEventListener('pointerdown', (e) => e.stopPropagation());
+  document.body.append(pan);
+
+  const guncellePad = (y) => {
+    padState.padScale = Math.max(0.55, Math.min(1.3, y / 100));
+    padKaydet();
+    const pad = document.getElementById('ko-mobile-pad');
+    if (pad) pad.style.setProperty('--pad-scale', String(padState.padScale));
+    pan.querySelector('#kba-pad-r').value = String(Math.round(padState.padScale * 100));
+    pan.querySelector('#kba-pad-v').textContent = `${Math.round(padState.padScale * 100)}%`;
+  };
+  const guncelleJoy = (y) => {
+    padState.joyScale = Math.max(0.6, Math.min(1.4, y / 100));
+    padKaydet();
+    const joy = document.getElementById('ko-joy-alan');
+    if (joy) joy.style.setProperty('--joy-scale', String(padState.joyScale));
+    pan.querySelector('#kba-joy-r').value = String(Math.round(padState.joyScale * 100));
+    pan.querySelector('#kba-joy-v').textContent = `${Math.round(padState.joyScale * 100)}%`;
+  };
+  const guncelleUi = (y) => {
+    const v = uiScaleUygula(y);
+    pan.querySelector('#kba-ui-r').value = String(v);
+    pan.querySelector('#kba-ui-v').textContent = `${(v / 100).toFixed(1)} / 1.0`;
+  };
+
+  pan.querySelector('#kba-kapat').addEventListener('click', () => { pan.hidden = true; });
+  pan.querySelector('#kba-pad-r').addEventListener('input', (e) => guncellePad(Number(e.target.value)));
+  pan.querySelector('#kba-joy-r').addEventListener('input', (e) => guncelleJoy(Number(e.target.value)));
+  pan.querySelector('#kba-ui-r').addEventListener('input', (e) => guncelleUi(Number(e.target.value)));
+  pan.addEventListener('click', (e) => {
+    const k = e.target.closest('button')?.dataset.k;
+    if (k === 'pad-') guncellePad(Math.round(padState.padScale * 100) - 5);
+    if (k === 'pad+') guncellePad(Math.round(padState.padScale * 100) + 5);
+    if (k === 'joy-') guncelleJoy(Math.round(padState.joyScale * 100) - 5);
+    if (k === 'joy+') guncelleJoy(Math.round(padState.joyScale * 100) + 5);
+    if (k === 'ui-') guncelleUi(uiScaleOku() - 10);
+    if (k === 'ui+') guncelleUi(uiScaleOku() + 10);
+  });
+  pan.querySelector('#kba-tasi').addEventListener('click', (e) => {
+    document.getElementById('ko-mp-kilit')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    e.currentTarget.textContent = padState.locked ? '🔓 Taşıma Aç (Bar & Joy)' : '🔒 Taşıma Kapat';
+  });
+  pan.querySelector('#kba-sifirla').addEventListener('click', () => {
+    padState.pos = null; padState.joyPos = null;
+    padState.padScale = 1; padState.joyScale = 1;
+    padKaydet();
+    const pad = document.getElementById('ko-mobile-pad');
+    if (pad) { pad.style.right = ''; pad.style.bottom = ''; pad.style.setProperty('--pad-scale', '1'); }
+    const joy = document.getElementById('ko-joy-alan');
+    if (joy) { joy.style.left = ''; joy.style.bottom = ''; joy.style.setProperty('--joy-scale', '1'); }
+    guncellePad(100); guncelleJoy(100);
+  });
 }
 
 function aracCubuguOlustur() {
@@ -606,6 +754,7 @@ function aracCubuguOlustur() {
   bar.innerHTML = `
     <button type="button" id="ko-arac-gizle" data-a="toggle" title="Araç çubuğunu gizle / göster">${padState.aracGizli ? '◀' : '▶'}</button>
     <div class="ko-arac-ic">
+      <button type="button" data-a="btnayar" title="Button & UI Ayarı">${SVG_GEAR}</button>
       <button type="button" data-a="cam" title="Kamera sıfırla / uzaklık">${SVG_CAM}</button>
       <button type="button" data-a="sit" title="Otur / Kalk (C)">${SVG_SIT}</button>
       <button type="button" data-a="run" title="Koş / Yürü (T)">${SVG_RUN}</button>
@@ -618,7 +767,9 @@ function aracCubuguOlustur() {
   bar.addEventListener('click', (e) => {
     const a = e.target.closest('button')?.dataset.a;
     if (!a) return;
-    if (a === 'toggle') {
+    if (a === 'btnayar') {
+      butonAyarPanelAcKapa();
+    } else if (a === 'toggle') {
       padState.aracGizli = !padState.aracGizli;
       padKaydet();
       bar.classList.toggle('kapali', padState.aracGizli);

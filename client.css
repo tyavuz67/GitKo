@@ -5720,6 +5720,7 @@ html.ko-tablet #kohud .ko-hotkey-ek {
 
 /* Sol alt Sanal Joystick */
 #ko-joy-alan {
+  --joy-scale: 1;
   position: fixed;
   left: max(18px, env(safe-area-inset-left));
   bottom: max(56px, env(safe-area-inset-bottom));
@@ -5733,6 +5734,13 @@ html.ko-tablet #kohud .ko-hotkey-ek {
   touch-action: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  transform: scale(var(--joy-scale));
+  transform-origin: bottom left;
+}
+#ko-joy-alan.duzenle .ko-joy-dis {
+  border-style: dashed;
+  border-color: #ffe07d;
+  cursor: move;
 }
 .ko-joy-dis {
   position: relative;
@@ -5880,6 +5888,90 @@ html.ko-tablet #kohud .ko-hotkey-ek {
 }
 .ko-kutu-ac-sohbet { left: 8px; }
 .ko-kutu-ac-bilgi { right: 8px; }
+
+/* Mobil Button & UI Scale Ayar Paneli */
+#ko-buton-ayar {
+  position: fixed;
+  top: max(136px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 248px;
+  z-index: 2147482100;
+  background: rgba(12, 13, 18, 0.94);
+  border: 1.5px solid #c9a24a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #f3e8c8;
+  font: 600 12px/1.3 Arial, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.72);
+  pointer-events: auto;
+}
+.kba-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(201, 162, 74, 0.35);
+  color: #ffe28a;
+  font-weight: 700;
+}
+#kba-kapat {
+  all: unset;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+.kba-satir { margin-bottom: 8px; }
+.kba-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+}
+.kba-ust b { color: #67d4ff; font-weight: 700; }
+.kba-kont {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.kba-kont button {
+  all: unset;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: #1f2430;
+  border: 1px solid #b8913f;
+  color: #ffe08a;
+  font: 700 12px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.kba-kont input[type="range"] { flex: 1; accent-color: #d4af37; }
+.kba-alt {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.kba-alt button {
+  all: unset;
+  box-sizing: border-box;
+  flex: 1;
+  padding: 6px 6px;
+  text-align: center;
+  border-radius: 5px;
+  background: #1b222e;
+  border: 1px solid #9f7d34;
+  color: #f6e7bd;
+  font: 700 11px/1.2 Arial, sans-serif;
+  cursor: pointer;
+}
 
 html.ko-tablet-ui-gizli #ko-mobile-pad,
 html.ko-tablet-ui-gizli #ko-joy-alan { display: none !important; }

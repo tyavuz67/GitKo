@@ -232,8 +232,15 @@ export async function startLoot({ sb, character, world, state, player, hud, came
       }
       if (!b.row.gold && !b.row.items.some(Boolean)) remove(id);
     } catch (e) {
-      hud.notice?.(e.message, 'hata');
-      if (boxes.has(id)) { b.row.gold = before.gold; b.row.items = before.items; if (openId === id) render(); }
+      const msg = String(e?.message || e || '');
+      const zatenAlindi = /already taken|no longer exists/i.test(msg);
+      if (zatenAlindi) {
+        if (!b.row.gold && !b.row.items.some(Boolean)) remove(id);
+        else if (openId === id) render();
+      } else {
+        hud.notice?.(msg, 'hata');
+        if (boxes.has(id)) { b.row.gold = before.gold; b.row.items = before.items; if (openId === id) render(); }
+      }
     } finally { pending.delete(key); }
   }
 
