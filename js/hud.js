@@ -1196,7 +1196,7 @@ function fillState() {
 function fillInv() {
   if (!bound || !KO.inv) return;
   const { me, S } = bound(), ab = charStats?.ability;
-  KO.inv.text('text_gold', fmt(charStats?.gold ?? S.gold));
+  KO.inv.text('text_gold', fmt(S.gold ?? charStats?.gold));
   KO.inv.text('text_weight', ab ? `${fmt(Math.round(ab.weight / 10))} / ${fmt(Math.round(ab.max_weight / 10))}` : `0 / ${fmt(Math.round((me.str + 50) * 3))}`);
 }
 let YP = null;
@@ -1204,7 +1204,7 @@ function fillSkill() {
   if (!bound || !KO.skill) return;
   const { me } = bound(), sk = KO.skill;
   // KO sınıf grubu: 1/5/6 savaşçı, 2/7/8 rogue, 3/9/10 büyücü, 4/11/12 rahip, 13-15 Kurian (savaşçı düğmeleri)
-  const c = Number(me.class) || 1, cls = [1, 5, 6, 13, 14, 15].includes(c) ? 'blade' : [2, 7, 8].includes(c) ? 'ranger' : [3, 9, 10].includes(c) ? 'mage' : 'cleric';
+  const c = ((Number(me.class) || 1) % 100) || 1, cls = [1, 5, 6, 13, 14, 15].includes(c) ? 'blade' : [2, 7, 8].includes(c) ? 'ranger' : [3, 9, 10].includes(c) ? 'mage' : 'cleric';
   for (const g of ['cleric', 'blade', 'ranger', 'mage']) for (let i = 0; i < 3; i++) sk.show(`btn_${g}${i}`, g === cls);
   YP?.render();
 }
@@ -1256,6 +1256,7 @@ export const hud = {
   nation(n) { nation = n === 2 ? 2 : 1; document.documentElement.classList.toggle('ulus-2', nation === 2); },
   stats(s) {
     lastStats = { ...lastStats, ...s };
+    if (charStats && s.gold != null) charStats.gold = Number(s.gold);
     globalThis.koSonDurum = lastStats;   // modül sonradan yüklenirse (secenek-etki.js) son durumu buradan okur
     dispatchEvent(new CustomEvent('ko-durum', { detail: lastStats }));   // KO HUD (alt HP/MP çubuğu, secenek-etki.js)
     if (KO) {

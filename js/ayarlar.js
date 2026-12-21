@@ -25,7 +25,7 @@ try { STANDART = JSON.parse(localStorage.getItem('ko-ayar-standart2') || 'null')
 const QUALITY = {
   // (6.11) düşük / orta: ekran çözünürlüğünde (1 CSS pikseli = 1 çizim pikseli) — önceden 0,6 / 0,8 ölçekle çizilip büyütülüyordu → Lowest Spec Mode'da ekran bulanıktı.
   //   Kazanç kenar yumuşatma (AA) kapanmasından ve yüksek DPI ekranlarda fazladan piksel çizilmemesinden gelir; KO'daki gibi düşük ayar keskin kalır.
-  dusuk: { label: 'Düşük', ratio: () => Math.min(devicePixelRatio || 1, 2), aa: false },   // (7.11) her kalitede ekranın kendi çözünürlüğü: bulanıklık yok
+  dusuk: { label: 'Düşük', ratio: () => 1, aa: false },   // (7.11) düşük sistemde 1x çözünürlük (yüksek DPI'da 4x piksel yükü yok)
   orta: { label: 'Orta', ratio: () => Math.min(devicePixelRatio || 1, 2), aa: false },
   yuksek: { label: 'Yüksek', ratio: () => Math.min(devicePixelRatio || 1, 2), aa: true },
   ultra: { label: 'Çok yüksek', ratio: () => Math.min(devicePixelRatio || 1, 2), aa: true },
@@ -48,6 +48,12 @@ export function loadSettings() {
   if (s.hpSurum !== 2) { s.hpOrijinal = false; s.hpSurum = 2; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} }
   const o = { ...DEFAULTS, ...s, fx: { ...DEFAULTS.fx, ...(s.fx || {}) } };
   standartUygula(o);
+  try {
+    if (/[?&]dusuk=1\b/.test(location.search) || localStorage.getItem('ko-dusuk-sistem') === '1') {
+      o.quality = 'dusuk'; o.dx = 'dx9'; o.golge = false; o.aniso = 1;
+      o.fx = { ...o.fx, water: false, wind: false, yaprak: false, clouds: false };
+    }
+  } catch {}
   return o;
 }
 function standartUygula(o) {
@@ -119,6 +125,7 @@ export function initSettings(ctx) {
       <label>Arayüz ölçeği <b data-v="ui"></b><input type="range" min="50" max="150" step="5" data-k="ui"></label>
       <p class="ay-not">Tüm arayüz (çubuklar, sohbet, işlem bilgileri ve pencereler) birlikte büyür/küçülür (en fazla %150).</p>
       <button class="ay-dugme" data-yap="kisayol">Kısayol çubuğunu yerine koy</button>
+      <label class="ay-onay" style="margin-top:8px"><input type="checkbox" data-dusuk> Düşük sistem / performans modu (az RAM &amp; CPU)</label>
     </section>
     <section data-s="goruntu" hidden>
       <label>Görüntü modu (DirectX)<select data-k="dx"><option value="dx11">DirectX 11 (gerçekçi, atmosferik)</option><option value="dx9">DirectX 9 (klasik KO)</option></select></label>
@@ -170,6 +177,7 @@ export function initSettings(ctx) {
     el.querySelectorAll('[data-v]').forEach((b) => { b.textContent = fmt[b.dataset.v]?.(s[b.dataset.v]) ?? s[b.dataset.v]; });
     el.querySelectorAll('[data-fx]').forEach((i) => { i.checked = !!s.fx[i.dataset.fx]; });
     el.querySelectorAll('[data-mz]').forEach((i) => { i.checked = s.muzikAcik !== false; });
+    el.querySelectorAll('[data-dusuk]').forEach((i) => { try { i.checked = localStorage.getItem('ko-dusuk-sistem') === '1'; } catch {} });
     const rc = el.querySelector('[data-rgb]'); if (rc && document.activeElement !== rc) rc.value = '#' + hex2(s.r ?? 100) + hex2(s.g ?? 100) + hex2(s.b ?? 100); if (rc) rc.parentElement.style.background = rc.value;
     const rd = el.querySelector('.ay-rgb-deger'); if (rd) rd.textContent = `R ${s.r ?? 100}% · G ${s.g ?? 100}% · B ${s.b ?? 100}%`;
   };
@@ -182,6 +190,13 @@ export function initSettings(ctx) {
     if (f) s.fx[f] = e.target.checked;
     if (e.target.dataset.rgb != null) { const h = e.target.value.replace('#', ''); const ch = (i) => Math.round(50 + parseInt(h.slice(i, i + 2), 16) / 255 * 100); s.r = ch(0); s.g = ch(2); s.b = ch(4); e.target.parentElement.style.background = e.target.value; changed(); return; }
     if (e.target.dataset.mz != null) s.muzikAcik = e.target.checked;
+    if (e.target.dataset.dusuk != null) {
+      const on = e.target.checked;
+      try { localStorage.setItem('ko-dusuk-sistem', on ? '1' : '0'); } catch {}
+      if (on) { s.quality = 'dusuk'; s.dx = 'dx9'; s.golge = false; s.aniso = 1; s.fx = { ...s.fx, water: false, wind: false, yaprak: false, clouds: false }; }
+      else { s.quality = 'orta'; s.golge = true; }
+      changed(); return;
+    }
     if (k || f || e.target.dataset.mz != null) changed();
     if (k === 'muzik' || e.target.dataset.mz != null) import('./muzik.js').then((M) => M.muzikAyarla()).catch(() => {});
   });

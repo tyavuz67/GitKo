@@ -337,9 +337,10 @@ function slotlariSenkronla(zorla = false) {
 
 function beklemeDongusuBaslat() {
   if (beklemeRaf) return;
-  const tick = () => {
+  beklemeRaf = setInterval(() => {
     const pad = document.getElementById('ko-mobile-pad');
     if (!pad || pad.style.display === 'none' || !tabletAcik()) {
+      clearInterval(beklemeRaf);
       beklemeRaf = 0;
       return;
     }
@@ -353,9 +354,7 @@ function beklemeDongusuBaslat() {
         slotUi.bekEl.style.background = bg && bg !== 'transparent' ? bg : 'transparent';
       }
     }
-    beklemeRaf = requestAnimationFrame(tick);
-  };
-  beklemeRaf = requestAnimationFrame(tick);
+  }, 100);
 }
 
 function mobilPadOlustur() {

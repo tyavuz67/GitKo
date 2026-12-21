@@ -5600,7 +5600,7 @@ html.ko-tablet #kohud .ko-hotkey-ek {
   pointer-events: none;
 }
 
-#ko-mp-halka button {
+:where(#ko-mp-halka button) {
   all: unset;
   box-sizing: border-box;
   position: absolute;
@@ -5810,4 +5810,10 @@ html.ko-tablet-ui-gizli #ko-tablet-arac button:not([data-a="ui"]):not([data-a="e
   #ko-joy-alan { width: 96px; height: 96px; bottom: max(34px, env(safe-area-inset-bottom)); }
   .ko-joy-dis { width: 88px; height: 88px; }
   .ko-joy-topuz { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+}
+@media (max-width: 520px) {
+  #ko-mobile-pad { --pad-scale: 0.56; bottom: max(28px, env(safe-area-inset-bottom)); right: 4px; }
+  #ko-joy-alan { width: 84px; height: 84px; left: 4px; bottom: max(28px, env(safe-area-inset-bottom)); }
+  .ko-joy-dis { width: 76px; height: 76px; }
+  .ko-joy-topuz { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
 }

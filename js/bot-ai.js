@@ -390,8 +390,10 @@
     start() {
       if (this.simTimer) return;
       if (typeof setInterval === 'function') {
-        this.simTimer = setInterval(() => this.tickActive(), 320);
-        this.bgTimer = setInterval(() => this.tickBackground(), 4000);
+        let dusuk = false;
+        try { dusuk = localStorage.getItem('ko-dusuk-sistem') === '1' || /[?&]dusuk=1\b/.test(location.search); } catch {}
+        this.simTimer = setInterval(() => this.tickActive(), dusuk ? 900 : 320);
+        this.bgTimer = setInterval(() => this.tickBackground(), dusuk ? 8000 : 4000);
       }
     }
 

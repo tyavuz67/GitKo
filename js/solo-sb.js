@@ -651,7 +651,7 @@
       mob_name: mon.name,
       mob_id: mobInst.id,
       created_at: new Date().toISOString(),
-      expires_at: new Date(Date.now() + 25000).toISOString(),
+      expires_at: new Date(Date.now() + 90000).toISOString(),
     };
     lootBoxes.set(id, box);
     emitPgChange('loot_boxes', 'INSERT', box);
@@ -660,7 +660,7 @@
         lootBoxes.delete(id);
         emitPgChange('loot_boxes', 'DELETE', null, box);
       }
-    }, 26000);
+    }, 91000);
     return box;
   }
 

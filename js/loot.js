@@ -102,7 +102,13 @@ export async function startLoot({ sb, character, world, state, player, hud, came
     addEventListener('pointerup', (e) => {
       const d = surukle; surukle = null; if (!d) return;
       d.el.style.opacity = '';
-      if (!d.ghost) return;
+      if (!d.ghost) {
+        if (openId === d.id && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8) {
+          surukBitti = true; setTimeout(() => { surukBitti = false; }, 120);
+          take(d.i);
+        }
+        return;
+      }
       d.ghost.remove(); surukBitti = true; setTimeout(() => { surukBitti = false; }, 0);
       if (openId !== d.id) return;
       const hit = document.elementFromPoint(e.clientX, e.clientY);
@@ -210,7 +216,7 @@ export async function startLoot({ sb, character, world, state, player, hud, came
       else if (i === -1) {
         // (3.11) KO: partide Noah üyelere seviyeyle orantılı bölünür → yalnız kendi payı yazılır, diğer üyelere bildirim
         const once = Number(state.combat?.stats?.gold), pay = Number.isFinite(once) && data.total_gold != null ? Math.max(0, Number(data.total_gold) - once) : Number(data.gold);
-        hud.info?.(`Picked up ${pay} Coins.`, 'drop'); state.combat?.applyStats?.({ gold: data.total_gold }); dispatchEvent(new CustomEvent('ko-ganimet', { detail: { para: pay } }));
+        hud.info?.(`Picked up ${pay} Coins.`, 'drop'); state.combat?.applyStats?.({ gold: data.total_gold }); inv()?.stats?.(); dispatchEvent(new CustomEvent('ko-ganimet', { detail: { para: pay } }));
         if (state.parti?.partide) state.parti.yay?.('noah', {});
       } else {
         const baskasi = data.alici != null && Number(data.alici) !== Number(character.id);
@@ -260,7 +266,7 @@ export async function startLoot({ sb, character, world, state, player, hud, came
       // Realtime kaydı RPC yanıtından önce geldiyse sandık zaten var: mobun ayağının dibine taşı
       const var_ = boxes.get(data.box);
       if (var_ && at) { var_.obj.position.set(at.x, state.heightAt(at.x, at.z), at.z); if (at.name) var_.row.mob_name ||= at.name; return; }
-      add({ id: data.box, zone, x: data.box_x, z: data.box_z, owner: character.id, items: data.drops || [], gold: data.box_gold || 0, mob_name: at?.name, mob_id: at?.mob ?? null, expires_at: new Date(Date.now() + 20000).toISOString() }, at);
+      add({ id: data.box, zone, x: data.box_x, z: data.box_z, owner: character.id, items: data.drops || [], gold: data.box_gold || 0, mob_name: at?.name, mob_id: at?.mob ?? null, expires_at: new Date(Date.now() + 90000).toISOString() }, at);
       const b = boxes.get(data.box); if (b) state.pet?.kutuDustu?.(data.box, b.obj.position.x, b.obj.position.z);   // peri / pet Toplama: otomatik toplama
     },
     /** sandık penceresini aç (test / kısayol) */

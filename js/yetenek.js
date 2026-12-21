@@ -24,7 +24,7 @@ export function futbolAyarla(v) { FUTBOL = !!v; dispatchEvent(new Event('ko-futb
 export function loadYetenekler() {
   return (loading ||= fetch('./assets/yetenek/yetenekler.json').then((r) => r.json()).then((d) => (DATA = d)).catch((e) => { loading = null; throw e; }));
 }
-export const sinifKodu = (me) => (Number(me?.nation) === 2 ? 200 : 100) + (Number(me?.class) || 1);
+export const sinifKodu = (me) => (Number(me?.nation) === 2 ? 200 : 100) + (((Number(me?.class) || 1) % 100) || 1);
 const BTN = { savasci: 'blade', rogue: 'ranger', buyucu: 'mage', rahip: 'cleric', kurian: 'blade' };
 const SEKME_BTN = (g) => ({ 0: 'btn_public', 5: `btn_${BTN[g]}0`, 6: `btn_${BTN[g]}1`, 7: g === 'kurian' ? 'btn_reaper2' : `btn_${BTN[g]}2`, 8: 'btn_master' });   // (7.11) Kurian 3. sekme: Devil (btn_reaper2)
 const TUM_SEKME = ['blade0', 'blade1', 'blade2', 'ranger0', 'ranger1', 'ranger2', 'mage0', 'mage1', 'mage2', 'cleric0', 'cleric1', 'cleric2', 'reaper2'].map((x) => 'btn_' + x);
@@ -215,6 +215,15 @@ export function initYetenekPenceresi(sk, getMe) {
   sk.click('btn_right', () => { const n = Math.ceil(liste().length / SAYFA); sayfa = Math.min(n - 1, sayfa + 1); render(); });
   // seçim + ipucu
   el.addEventListener('click', (e) => { const a = e.target.closest('.ko-yetenek-yuva'); if (!a?.dataset.yetenek) return; secili = Number(a.dataset.yetenek); render(); el.dispatchEvent(new CustomEvent('ko-yetenek-sec', { detail: DATA.yetenekler[secili], bubbles: true })); });
+  // çift tık: yeteneği kısayol çubuğundaki ilk boş yuvaya yerleştir
+  el.addEventListener('dblclick', (e) => {
+    const a = e.target.closest('.ko-yetenek-yuva'); if (!a?.dataset.yetenek) return;
+    e.preventDefault(); e.stopPropagation();
+    const s = DATA?.yetenekler?.[Number(a.dataset.yetenek)]; if (!s) return;
+    if (!acik(s)) { dispatchEvent(new CustomEvent('ko-yetenek-hata', { detail: 'Bu yetenek henüz açılmadı.' })); return; }
+    if (pasifYet(s)) { dispatchEvent(new CustomEvent('ko-yetenek-hata', { detail: 'Pasif yetenekler kısayol çubuğuna konamaz; kendiliğinden etkindir.' })); return; }
+    dispatchEvent(new CustomEvent('ko-yetenek-yerlestir', { detail: { id: Number(a.dataset.yetenek) } }));
+  });
   // (31.10) üzerine gelince açılan siyah ipucu kutusu kaldırıldı — bilgiler zaten pencerenin altındaki açıklama alanında (İngilizce) yazıyor
   return { render, get sekme() { return sekme; } };
 }

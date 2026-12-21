@@ -1131,7 +1131,7 @@ export async function startCombat(ctx) {
     const [fxSelf, fxFly, fxHedef] = s.fx || []; const v0 = new THREE.Vector3();
     // (31.10) büyücü büyüsü oyuncuya da moba olduğu gibi: döküm efekti (elde / göğüste, döküm boyunca), döküm bitince uçan efekt rakibe gider, hasar varınca
     const buyucuYet = [3, 9, 10].includes(Math.floor(Number(s.id) / 1000) % 100);
-    const buyucu = ([3, 9, 10].includes(Number(me.class) || 0) || buyucuYet) && s.tip1 === 3;
+    const buyucu = ([3, 9, 10].includes((Number(me.class) || 0) % 100) || buyucuYet) && s.tip1 === 3;
     const koOlcek = buyucuYet && Number(s.id) % 1000 >= 500 && Number(s.id) % 1000 < 600;
     const klipSure = clip ? (state.avatar?.sure?.(state.avatar?.has?.(clip) ? clip : 'attack') || 0) * 1000 / YH : 0;
     const dokumMs = buyucu ? (klipSure > 0 ? Math.max(100, klipSure) : Number(s.dokum) > 0 ? Number(s.dokum) * 100 : 0) : 0;   // (3.11) büyü kol animasyonu tamamen bitince çıkar
@@ -1214,7 +1214,7 @@ export async function startCombat(ctx) {
   // Blow Arrow (okçu sekmesi x575): yalnız elde yay / arbaletle; en fazla 5 m yakın vuruş, Stroke kol animasyonu, ok harcamaz
   const blowArrowMu = (s) => !!s && Number(s.id) % 1000 === 575 && [7, 8].includes(Math.floor(Number(s.id) / 1000) % 100);
   const blowArrow = (s) => blowArrowMu(s) && !!takiliYay();
-  const yayYasak = (s) => [2, 7, 8].includes(Number(me.class)) && s.tip1 !== 9 && takiliYay() && (s.sekme === 6 || s.tip1 === 1) && !blowArrow(s);   // Stealth/Hide (tip 9) silaha bakmaz
+  const yayYasak = (s) => [2, 7, 8].includes((Number(me.class) || 0) % 100) && s.tip1 !== 9 && takiliYay() && (s.sekme === 6 || s.tip1 === 1) && !blowArrow(s);   // Stealth/Hide (tip 9) silaha bakmaz
   const gorunmezBozar = (s) => [1, 2, 3, 7].includes(Number(s.tip1));
   let gizDokum = null;   // Stealth/Hide dökümü: { bit, iptal }
   let gorselBit = 0;   // son yeteneğin görsel vuruşunun (ok, animasyon) biteceği an
@@ -1242,7 +1242,7 @@ export async function startCombat(ctx) {
       const R = Math.max(1, Number(s.alan) || 5), menzil = Math.max(5, Number(s.menzil) || 20) + 1;
       // KO bölge hedefi (deadsoft fx.tbl 10035–10040 Region_Target_<El|Ka>_<Rogue|Wizard|Priest>.fxb): yere yatık tek doku (BottomBoard),
       // ek karışım (SRCALPHA / ONE), −1,2 rad/sn döner; çapı yeteneğin alanı. Arazinin üstüne serilir (eğimde de görünür).
-      const sinif = Number(me.class) || 0, tur = [2, 7, 8].includes(sinif) ? 'rogue' : [4, 11, 12].includes(sinif) ? 'priest' : 'wizard';
+      const sinif = (Number(me.class) || 0) % 100, tur = [2, 7, 8].includes(sinif) ? 'rogue' : [4, 11, 12].includes(sinif) ? 'priest' : 'wizard';
       const doku = (alanDoku[`${me.nation === 2 ? 'el' : 'ka'}_${tur}`] ||= new THREE.TextureLoader().load(`./assets/fxalan/region_${me.nation === 2 ? 'el' : 'ka'}_${tur}.webp`, (t) => { t.colorSpace = THREE.SRGBColorSpace; }));
       // KO CN3FXPartBottomBoard birebir (Region_Target_*.fxb: sizeX/Z 3, rotVel −1.2 rad/sn, gap 0.02, SRCALPHA/ONE, dependScale yok):
       // 3 × 3 m sabit boyut (yeteneğin alanından bağımsız), 3×3 köşeli tabla (9 köşe) — her köşe arazi yüksekliği + 0,02; tabla kendi ekseninde döner
@@ -1422,7 +1422,7 @@ export async function startCombat(ctx) {
     if (s.tip1 === 2 && performance.now() < (state.yetenekKlipBit || 0)) return false;
     // KO: başka sınıfın yeteneği (kimliğin ilk 3 hanesi = ulus·100 + sınıf) kullanılamaz — animasyon / efekt hiç oynamaz
     { const k = Math.floor(Number(s.id) / 1000), c = k % 100, grp = (x) => ([1, 5, 6].includes(x) ? 1 : [2, 7, 8].includes(x) ? 2 : [3, 9, 10].includes(x) ? 3 : [4, 11, 12].includes(x) ? 4 : [13, 14, 15].includes(x) ? 13 : 0);
-      if (k >= 100 && k < 300 && grp(c) && grp(c) !== grp(Number(me.class) || 0)) { hud.notice('This skill does not belong to your class.', 'hata'); return false; } }
+      if (k >= 100 && k < 300 && grp(c) && grp(c) !== grp((Number(me.class) || 0) % 100)) { hud.notice('This skill does not belong to your class.', 'hata'); return false; } }
     // KO: Stealth / Hide durarak basılır — hareket hâlinde basılırsa karakter durur ve yetenek döküm animasyonuyla çıkar;
     // döküm sürerken tekrar basılırsa işlem iptal olur (görünmezlik başlamaz)
     const gizlenme = s.tip1 === 9 && [645, 700].includes(Number(s.id) % 1000);
@@ -1467,7 +1467,7 @@ export async function startCombat(ctx) {
       if (!sid || sid === Number(me.id)) { hud.notice('Select a party member to summon.', 'hata'); return false; }
       if (state.parti && !state.parti.uyeMi?.(sid)) { hud.notice('You can only summon members of your party.', 'hata'); return false; }
     }
-    const buyucu = (([3, 9, 10].includes(Number(me.class) || 0) || buyucuYet) && s.tip1 === 3) || (buyucuYet && s.tip1 === 4 && Number(s.dokum) > 0) || cagirYet;
+    const buyucu = (([3, 9, 10].includes((Number(me.class) || 0) % 100) || buyucuYet) && s.tip1 === 3) || (buyucuYet && s.tip1 === 4 && Number(s.dokum) > 0) || cagirYet;
     // KO: yürürken / basılı tutarken büyü basılırsa karakter olduğu yerde durur ve büyüyü döker (yürüme hedefi silinir, döküm bitene dek kıpırdamaz)
     const durVeDok = () => { state.target = null; state.hedefTemizle?.(); state.okKilit = Math.max(state.okKilit || 0, performance.now() + 400); };
     if (buyucu && s.hedef !== 10) durVeDok();
