@@ -187,11 +187,11 @@
     399282686: { num: 399282686, name: 'EXP Premium', kind: 255, slot: 0, icon_key: '3_9928_20_0', countable: 0, duration: 1, item_type: 4 },
     399292764: { num: 399292764, name: 'WAR Premium', kind: 255, slot: 0, icon_key: '3_9929_20_0', countable: 0, duration: 1, item_type: 4 },
     399295859: { num: 399295859, name: 'Switching Premium', kind: 255, slot: 0, icon_key: '3_9929_60_0', countable: 0, duration: 1, item_type: 4 },
-    800080000: { num: 800080000, name: 'Gold Premium', kind: 255, slot: 0, icon_key: '8_0008_00_0', countable: 0, duration: 1, item_type: 4 },
-    800880000: { num: 800880000, name: 'Platinum Premium', kind: 255, slot: 0, icon_key: '8_0088_00_0', countable: 0, duration: 1, item_type: 4 },
-    900771000: { num: 900771000, name: 'Bronze Premium', kind: 255, slot: 0, icon_key: '9_0077_10_0', countable: 0, duration: 1, item_type: 4 },
-    810378000: { num: 810378000, name: 'Spirit of Genie (10ea)', kind: 255, slot: 0, icon_key: '8_1022_70_0', countable: 1, duration: 10, item_type: 5 },
-    810227000: { num: 810227000, name: 'Genie Hammer', kind: 255, slot: 0, icon_key: '8_1022_70_0', countable: 1, duration: 30, item_type: 5 },
+    800080000: { num: 800080000, name: 'Gold Premium', kind: 255, slot: 0, icon_key: '8_0008_60_0', countable: 0, duration: 1, item_type: 4 },
+    800880000: { num: 800880000, name: 'Platinum Premium', kind: 255, slot: 0, icon_key: '8_0008_70_0', countable: 0, duration: 1, item_type: 4 },
+    900771000: { num: 900771000, name: 'Bronze Premium', kind: 255, slot: 0, icon_key: '3_9928_40_0', countable: 0, duration: 1, item_type: 4 },
+    810378000: { num: 810378000, name: 'Spirit of Genie (10ea)', kind: 255, slot: 0, icon_key: '8_1022_60_0', countable: 1, duration: 10, item_type: 5 },
+    810227000: { num: 810227000, name: 'Genie Hammer', kind: 255, slot: 0, icon_key: '8_1022_60_0', countable: 1, duration: 30, item_type: 5 },
     379258000: { num: 379258000, name: 'Tears of Karivdis', kind: 98, slot: 0, icon_key: '3_7925_80_0', countable: 1, duration: 1, item_type: 5 },
     800442000: { num: 800442000, name: 'VIP Vault Key [30days]', kind: 255, slot: 0, icon_key: '8_0044_20_0', countable: 0, duration: 1, item_type: 4 },
     800440000: { num: 800440000, name: 'Voucher for Magic Bag', kind: 172, slot: 0, icon_key: '8_0044_00_0', countable: 0, duration: 1, item_type: 4 },
@@ -201,20 +201,20 @@
     810164000: { num: 810164000, name: 'Dragons Wing', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4 },
     810165000: { num: 810165000, name: 'Hero Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4 },
     810166000: { num: 810166000, name: 'Alencia Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4 },
-    814663000: { num: 814663000, name: 'War Tattoo Voucher [30D]', kind: 171, slot: 0, icon_key: '8_1466_30_0', countable: 0, duration: 1, item_type: 4 },
+    814663000: { num: 814663000, name: 'War Tattoo Voucher [30D]', kind: 171, slot: 0, icon_key: '8_0013_00_0', countable: 0, duration: 1, item_type: 4 },
     800180000: { num: 800180000, name: 'Valkyrie Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
     800181000: { num: 800181000, name: 'Valkyrie Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
-    800182000: { num: 800182000, name: 'Gryphon Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
-    800183000: { num: 800183000, name: 'Bahamut Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
+    800182000: { num: 800182000, name: 'Gryphon Armor Certificate', kind: 171, slot: 0, icon_key: '8_0019_00_0', countable: 0, duration: 1, item_type: 4 },
+    800183000: { num: 800183000, name: 'Bahamut Armor Certificate', kind: 171, slot: 0, icon_key: '8_0020_00_0', countable: 0, duration: 1, item_type: 4 },
     800184000: { num: 800184000, name: 'Dual Pathos Glove', kind: 171, slot: 0, icon_key: '8_0011_00_0', countable: 0, duration: 1, item_type: 4 },
     800076000: { num: 800076000, name: 'Scroll of Armor 350', kind: 250, slot: 0, icon_key: '8_0007_60_0', countable: 1, duration: 30, item_type: 5 },
     800078000: { num: 800078000, name: '2000 Health+ Scroll', kind: 250, slot: 0, icon_key: '8_0007_80_0', countable: 1, duration: 30, item_type: 5 },
-    810116000: { num: 810116000, name: 'MP Maestro Voucher', kind: 97, slot: 0, icon_key: '8_1011_60_0', countable: 0, duration: 1, item_type: 4 },
-    810117000: { num: 810117000, name: 'HP Maestro Voucher', kind: 97, slot: 0, icon_key: '8_1011_60_0', countable: 0, duration: 1, item_type: 4 },
+    810116000: { num: 810116000, name: 'MP Maestro Voucher', kind: 97, slot: 0, icon_key: '8_0027_00_0', countable: 0, duration: 1, item_type: 4 },
+    810117000: { num: 810117000, name: 'HP Maestro Voucher', kind: 97, slot: 0, icon_key: '8_0026_00_0', countable: 0, duration: 1, item_type: 4 },
     800111000: { num: 800111000, name: 'Character Seal Scroll', kind: 253, slot: 0, icon_key: '8_0011_10_0', countable: 1, duration: 1, item_type: 4 },
-    810163000: { num: 810163000, name: 'Menicias Official List', kind: 255, slot: 0, icon_key: '8_1016_30_0', countable: 0, duration: 1, item_type: 4 },
-    810594000: { num: 810594000, name: 'Gender Change', kind: 250, slot: 0, icon_key: '8_1059_40_0', countable: 1, duration: 1, item_type: 4 },
-    810323000: { num: 810323000, name: 'Clan Contribution Cert.', kind: 255, slot: 0, icon_key: '8_1032_30_0', countable: 1, duration: 1, item_type: 4 },
+    810163000: { num: 810163000, name: 'Menicias Official List', kind: 255, slot: 0, icon_key: '8_1016_00_0', countable: 0, duration: 1, item_type: 4 },
+    810594000: { num: 810594000, name: 'Gender Change', kind: 250, slot: 0, icon_key: '8_1052_00_0', countable: 1, duration: 1, item_type: 4 },
+    810323000: { num: 810323000, name: 'Clan Contribution Cert.', kind: 255, slot: 0, icon_key: '8_1030_10_0', countable: 1, duration: 1, item_type: 4 },
     // Custom +8 Weapons / Shields & +1 Accessories for Moradon 1-Coin NPC
     910181008: { num: 910181008, name: 'Scorching Staff (+8)', kind: 110, slot: 3, damage: 131, delay: 195, range: 10, weight: 35, duration: 14000, req_level: 70, req_intel: 160, req_cha: 112, fire_damage: 96, item_type: 4, icon_key: '1_8950_10_0' },
     910182008: { num: 910182008, name: 'Chaotic Staff (+8)', kind: 110, slot: 3, damage: 131, delay: 195, range: 10, weight: 35, duration: 14000, req_level: 70, req_intel: 160, req_cha: 112, lightning_damage: 96, item_type: 4, icon_key: '1_8950_40_0' },
@@ -617,21 +617,21 @@
     };
     // Class-specific level-1 equippable starter gear (guaranteed to equip at base stats)
     if (clsSub === 2) {
-      // Rogue: Dagger + Bow + Leather set + Arrows
+      // Rogue: Dagger + Bow + Arrows
       add(6, 110010000); // Dagger (+0)
-      add(14, 160010000); // Bow (+0)
+      add(14, 160100000); // Bow (+0)
       add(15, 391010000, 500); // Arrows x500
     } else if (clsSub === 3) {
       // Magician: Wood Staff
       add(6, 180010000);
     } else if (clsSub === 4) {
       // Priest: Mace + Shield
-      add(6, 130010000);
-      add(8, 170010000);
+      add(6, 140210151); // Maul (+1)
+      add(8, 170110000); // Small Shield (+0)
     } else {
-      // Warrior / Kurian: Two-handed or One-handed Sword
+      // Warrior / Kurian: One-handed Sword + Shield
       add(6, 120010000);
-      add(8, 170010000);
+      add(8, 170110000);
     }
     // Starter HP / MP potions & Upgrade Scroll in bag
     add(16, 389010000, 20); // Holy water (+0)
@@ -1425,10 +1425,80 @@
         const idx = inv.findIndex((r) => r.slot === Number(args.p_slot));
         if (idx < 0) return { data: { ok: false, reason: 'Item not found.' }, error: null };
         const row = inv[idx];
-        const it = getItem(row.item_num);
+        const num = Number(row.item_num);
+        const it = getItem(num);
         if (!it) return { data: { ok: false, reason: 'Invalid item.' }, error: null };
         computeCharStats(ch);
         const nm = String(it.name || '').toLowerCase();
+        const PREM_MAP = {
+          399295859: 'Switching Premium', 399281685: 'DC Premium', 399282686: 'EXP Premium',
+          399292764: 'WAR Premium', 800880000: 'Platinum Premium', 800080000: 'Gold Premium', 900771000: 'Bronze Premium',
+        };
+        const COS_SLOT = {
+          800181000: [42, 'cos_kask', { maxhp: 100, ac: 20 }],
+          800180000: [43, 'cos_armor', { maxhp: 200, ac: 35 }],
+          800182000: [43, 'cos_armor', { maxhp: 200, ac: 35 }],
+          800183000: [43, 'cos_armor', { maxhp: 200, ac: 35 }],
+          810164000: [47, 'cos_wing', { maxhp: 300, ac: 50 }],
+          810165000: [47, 'cos_wing', { maxhp: 300, ac: 50 }],
+          810166000: [47, 'cos_wing', { maxhp: 300, ac: 50 }],
+          900386000: [48, 'cos_peri', {}],
+          900387000: [48, 'cos_peri', {}],
+          800450000: [48, 'cos_peri', {}],
+          814663000: [49, 'cos_tattoo', { attack: 20, ac: 30 }],
+          800184000: [50, 'cos_pathos', { attack: 15, ac: 15 }],
+        };
+        const SCROLL_BUFF = {
+          800078000: ['hp2000', '2000 Health+ Scroll', { maxhp: 2000 }],
+          800076000: ['ac350', 'Scroll of Armor 350', { ac: 350 }],
+          800010000: ['ac300', 'Scroll of Armor 300', { ac: 300 }],
+          800014000: ['ap20', 'Attack Damage+ 20%', { attack: 40 }],
+          800015000: ['swift', 'Speed+ Potion', { hiz: 150 }],
+          800005000: ['dex', 'DEX+ Scroll', { dex: 15 }],
+        };
+        if (PREM_MAP[num]) {
+          ch.premium = { ad: PREM_MAP[num], bitis: new Date(Date.now() + 30 * 86400000).toISOString() };
+          inv.splice(idx, 1);
+          saveStore();
+          return { data: { ok: true, kalan: 0, ad: it.name, mesaj: `${PREM_MAP[num]} activated (30 days)!`, yenile: true }, error: null };
+        }
+        if (num === 800440000) {
+          const bagSlot = [52, 53, 78].find((s) => !inv.some((r) => r.slot === s));
+          if (bagSlot == null) return { data: { ok: false, reason: 'All 3 Magic Bag slots are already active.' }, error: null };
+          inv.splice(idx, 1);
+          inv.push({ slot: bagSlot, item_num: num, count: 1, durability: 1, sure_sn: 30 * 86400, bitis: new Date(Date.now() + 30 * 86400000).toISOString(), kiralik: false, kilit_hash: null });
+          saveStore();
+          return { data: { ok: true, kalan: 0, ad: it.name, mesaj: 'Magic Bag activated (+12 slots)!', yenile: true }, error: null };
+        }
+        if (COS_SLOT[num]) {
+          const [tSlot, bKey, bStats] = COS_SLOT[num];
+          const oldIdx = inv.findIndex((r) => r.slot === tSlot);
+          if (oldIdx >= 0) {
+            const free = findFreeBagSlot(inv, 0);
+            if (free == null) return { data: { ok: false, reason: 'Inventory is full.' }, error: null };
+            inv[oldIdx].slot = free;
+          }
+          const moved = inv.splice(idx, 1)[0];
+          moved.slot = tSlot;
+          moved.bitis = new Date(Date.now() + 30 * 86400000).toISOString();
+          inv.push(moved);
+          ch.buffs = { ...(ch.buffs || {}), [bKey]: { ad: it.name, id: num, ...bStats, bitis: moved.bitis } };
+          computeCharStats(ch);
+          saveStore();
+          return { data: { ok: true, kalan: 0, ad: it.name, mesaj: `${it.name} equipped & activated!`, yenile: true, hp: ch.hp, mp: ch.mp, max_hp: ch.max_hp, max_mp: ch.max_mp }, error: null };
+        }
+        if (SCROLL_BUFF[num]) {
+          const [bKey, bAd, bStats] = SCROLL_BUFF[num];
+          const bitis = new Date(Date.now() + 1800 * 1000).toISOString();
+          ch.buffs = { ...(ch.buffs || {}), [bKey]: { ad: bAd, id: num, ...bStats, bitis } };
+          const rem = (row.durability > 1 ? row.durability : row.count) - 1;
+          let kalan = 0;
+          if (row.durability > 1) { row.durability = rem; kalan = row.count; }
+          else { row.count = Math.max(0, (row.count || 1) - 1); kalan = row.count; if (kalan <= 0) inv.splice(idx, 1); }
+          computeCharStats(ch);
+          saveStore();
+          return { data: { ok: true, kalan, hak: row.durability, ad: it.name, buff: { key: bKey, ad: bAd, sure: 1800 }, hp: ch.hp, mp: ch.mp, max_hp: ch.max_hp, max_mp: ch.max_mp }, error: null };
+        }
         if (it.effect1 >= 490000) {
           const isMp = /spirit|intelligence|sagacity|wisdom|soul|\bmp\b|mana/.test(nm);
           const amt = Math.max(45, (it.effect2 || 0) > 1000 ? 720 : (it.effect2 || 0) > 100 ? it.effect2 : 180);

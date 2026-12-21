@@ -324,6 +324,12 @@ export async function initInventory({ sb, character, hud, onStats, onEquip, onUs
     } finally { bekleyen.delete(slot); }
   }
   addEventListener('ko-cash', (e) => { if (e.detail != null) character.cash = e.detail; stats(); });   // karakter penceresindeki Cash
+  const PUS_KIRDIR = new Set([
+    399295859, 399281685, 399282686, 399292764, 800880000, 800080000, 900771000,
+    800440000, 800442000, 800180000, 800181000, 800182000, 800183000, 800184000,
+    810164000, 810165000, 810166000, 814663000, 900386000, 900387000, 800450000,
+    800078000, 800076000, 800010000, 800014000, 800015000, 800005000,
+  ]);
   const GENIE_ESYA = new Set([700091000, 700092000, 700093000, 700094000, 700095000, 700191000, 900560000, 810305000, 810306000, 810378000, 900772000, 810227000, 810935000, 900819000]);
   async function kullan(slot) {
     const e = items.get(slot); if (!e || bekleyen.has(slot)) return false;
@@ -332,17 +338,22 @@ export async function initInventory({ sb, character, hud, onStats, onEquip, onUs
     if (MS_ESYA.has(Number(e.row.item_num))) { dispatchEvent(new CustomEvent('ko-monster-stone', { detail: { slot, num: Number(e.row.item_num) } })); return true; }
     if (PAZAR_GOZ.has(Number(e.row.item_num))) { dispatchEvent(new CustomEvent('ko-pazar-goz', { detail: { num: Number(e.row.item_num) } })); return true; }
     if (CASH_SERTIFIKA.has(Number(e.row.item_num))) { await cashSertifika(slot); return true; }
-    if (onPet?.esyaMi?.(e.it)) { await onPet.kullan(slot, e.it); return true; }   // Familiar Summon (kısayol çubuğundan)   // KO: totem/parşömen → dönüşüm listesi
+    if (!PUS_KIRDIR.has(Number(e.row.item_num)) && onPet?.esyaMi?.(e.it)) { await onPet.kullan(slot, e.it); return true; }   // Familiar Summon (kısayol çubuğundan)
     bekleyen.add(slot); sessiz = performance.now() + 2500;
     try {
       const { data, error } = await sb.rpc('esya_kullan', { p_char: character.id, p_slot: slot });
       if (error) { hud.notice?.(error.message, 'hata'); return false; }
       if (!data?.ok) { hud.notice?.(data?.reason || 'You cannot use the item.', 'hata'); return false; }
-      if (data.kalan > 0) { e.row.count = data.kalan; if (data.hak != null) e.row.durability = data.hak; } else items.delete(slot);
-      if (data.hak != null) hud.info?.(`${data.ad}: ${data.hak} uses left.`, 'soluk');
-      render();
+      if (data.mesaj) hud.info?.(data.mesaj, 'seviye');
+      if (data.buff) dispatchEvent(new CustomEvent('ko-etki', { detail: { id: Number(e.row.item_num), ad: data.buff.ad, sure: data.buff.sure, tip: 'buff', anahtar: 'buff:' + data.buff.key } }));
+      if (data.yenile) { await load(); await stats(); }
+      else {
+        if (data.kalan > 0) { e.row.count = data.kalan; if (data.hak != null) e.row.durability = data.hak; } else items.delete(slot);
+        if (data.hak != null) hud.info?.(`${data.ad}: ${data.hak} uses left.`, 'soluk');
+        render();
+      }
       onUse?.(data, e.it);
-      dispatchEvent(new CustomEvent('ko-esya-kullanildi', { detail: { num: Number(e.row.item_num) } }));   // (5.11) kısayol çubuğu: tüm sayfalarda aynı eşyanın beklemesi
+      dispatchEvent(new CustomEvent('ko-esya-kullanildi', { detail: { num: Number(e.row.item_num) } }));
       return true;
     } finally { bekleyen.delete(slot); }
   }
@@ -361,6 +372,7 @@ export async function initInventory({ sb, character, hud, onStats, onEquip, onUs
     // Familiar Summon: sağ tık kısayol çubuğuna yerleştirir (zaten oradaysa çağırır)
     // (31.10) Familiar Summon: sağ tık yalnız kısayol çubuğuna koyar — sağ tıkla çağırmaz; yalnız kısayoldan kullanılır
     if (Number(e.row.item_num) === 389191000) { const K = onPet?.kisayol?.(); if (K?.esyaVar?.(389191000)) hud.info?.(`${e.it.strName} is already on the shortcut bar.`, 'soluk'); else K?.esyaEkle?.(389191000, e.it.strName); return; }
+    if (PUS_KIRDIR.has(Number(e.row.item_num))) return void kullan(from);
     if (onPet?.esyaMi?.(e.it)) return onPet.kullan(from, e.it);   // KO pet: yumurta, pet (çağır/gönder), yem, paketler, görünüm parşömenleri, Oreads kuponu
     // can / mana iksirleri, güçlendirme parşömenleri (Scroll of Armor / Attack / HP Up, Spell of Lion's Strength…) ve dönüşüm
     // parşömenleri sağ tıkla kullanılmaz: kısayol çubuğuna yerleşir (oradan tuşla / tıkla kullanılır)
