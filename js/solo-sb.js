@@ -53,7 +53,7 @@
       for (const l of ch._bcListeners || []) {
         if (l.event && l.event !== '*' && l.event !== event) continue;
         queueMicrotask(() => {
-          try { l.cb({ event, type: 'broadcast', payload }); } catch {}
+          try { l.cb({ event, type: 'broadcast', payload }); } catch { }
         });
       }
     }
@@ -72,9 +72,9 @@
       getActivePlayer: () => {
         const s = loadStore();
         let activeId = null;
-        try { activeId = Number(g.sessionStorage?.getItem('ko_char_id') || new URLSearchParams(g.location?.search || '').get('karakter')) || null; } catch {}
+        try { activeId = Number(g.sessionStorage?.getItem('ko_char_id') || new URLSearchParams(g.location?.search || '').get('karakter')) || null; } catch { }
         if (!activeId) {
-          try { activeId = Number(JSON.parse(lsGet(SAVED_LOGIN_KEY) || '{}').lastCharId) || null; } catch {}
+          try { activeId = Number(JSON.parse(lsGet(SAVED_LOGIN_KEY) || '{}').lastCharId) || null; } catch { }
         }
         return (activeId && s.characters.find((c) => Number(c.id) === activeId)) || s.characters[0] || null;
       },
@@ -187,26 +187,28 @@
     399282686: { num: 399282686, name: 'EXP Premium', kind: 255, slot: 0, icon_key: '3_9928_20_0', countable: 0, duration: 1, item_type: 4 },
     399292764: { num: 399292764, name: 'WAR Premium', kind: 255, slot: 0, icon_key: '3_9929_20_0', countable: 0, duration: 1, item_type: 4 },
     399295859: { num: 399295859, name: 'Switching Premium', kind: 255, slot: 0, icon_key: '3_9929_60_0', countable: 0, duration: 1, item_type: 4 },
-    800080000: { num: 800080000, name: 'Gold Premium', kind: 255, slot: 0, icon_key: '8_0008_60_0', countable: 0, duration: 1, item_type: 4 },
-    800880000: { num: 800880000, name: 'Platinum Premium', kind: 255, slot: 0, icon_key: '8_0008_70_0', countable: 0, duration: 1, item_type: 4 },
-    900771000: { num: 900771000, name: 'Bronze Premium', kind: 255, slot: 0, icon_key: '3_9928_40_0', countable: 0, duration: 1, item_type: 4 },
-    810378000: { num: 810378000, name: 'Spirit of Genie (10ea)', kind: 255, slot: 0, icon_key: '8_1022_60_0', countable: 1, duration: 10, item_type: 5 },
-    810227000: { num: 810227000, name: 'Genie Hammer', kind: 255, slot: 0, icon_key: '8_1022_60_0', countable: 1, duration: 30, item_type: 5 },
+    800080000: { num: 800080000, name: 'Gold Premium', kind: 255, slot: 0, icon_key: '3_9921_00_0', countable: 0, duration: 1, item_type: 4 },
+    800880000: { num: 800880000, name: 'Platinum Premium', kind: 255, slot: 0, icon_key: '3_9928_60_0', countable: 0, duration: 1, item_type: 4 },
+    900771000: { num: 900771000, name: 'Bronze Premium', kind: 255, slot: 0, icon_key: '3_9920_00_0', countable: 0, duration: 1, item_type: 4 },
+    810378000: { num: 810378000, name: 'Spirit of Genie (10ea)', kind: 255, slot: 0, icon_key: '8_1022_60_0', countable: 0, duration: 10, item_type: 5 },
+    810227000: { num: 810227000, name: 'Genie Hammer', kind: 255, slot: 0, icon_key: '8_1022_60_0', countable: 0, duration: 30, item_type: 5 },
+    900071000: { num: 900071000, name: 'Premium Potion HP (5000)', kind: 255, slot: 0, icon_key: '3_8907_00_0', countable: 0, duration: 5000, effect1: 490000, effect2: 720, item_type: 4 },
+    900072000: { num: 900072000, name: 'Premium Potion MP (5000)', kind: 255, slot: 0, icon_key: '3_8913_00_0', countable: 0, duration: 5000, effect1: 490000, effect2: 1920, item_type: 4 },
     379258000: { num: 379258000, name: 'Tears of Karivdis', kind: 98, slot: 0, icon_key: '3_7925_80_0', countable: 1, duration: 1, item_type: 5 },
     800442000: { num: 800442000, name: 'VIP Vault Key [30days]', kind: 255, slot: 0, icon_key: '8_0044_20_0', countable: 0, duration: 1, item_type: 4 },
     800440000: { num: 800440000, name: 'Voucher for Magic Bag', kind: 172, slot: 0, icon_key: '8_0044_00_0', countable: 0, duration: 1, item_type: 4 },
     900386000: { num: 900386000, name: 'Oreads Voucher (30D)', kind: 170, slot: 0, icon_key: '9_0038_60_0', countable: 0, duration: 1, item_type: 4 },
-    900387000: { num: 900387000, name: 'Dryad Voucher (30D)', kind: 170, slot: 0, icon_key: '9_0038_60_0', countable: 0, duration: 1, item_type: 4 },
+    900387000: { num: 900387000, name: 'Dryad Voucher (30D)', kind: 170, slot: 0, icon_key: '9_0038_50_0', countable: 0, duration: 1, item_type: 4 },
     800450000: { num: 800450000, name: 'Automatic Pet Looting', kind: 170, slot: 0, icon_key: '8_0045_00_0', countable: 0, duration: 1, item_type: 4 },
-    810164000: { num: 810164000, name: 'Dragons Wing', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4 },
-    810165000: { num: 810165000, name: 'Hero Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4 },
-    810166000: { num: 810166000, name: 'Alencia Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4 },
+    810164000: { num: 810164000, name: 'Dragons Wing', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, model_res: 81016400 },
+    810165000: { num: 810165000, name: 'Hero Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, model_res: 81016500 },
+    810166000: { num: 810166000, name: 'Alencia Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, model_res: 81016600 },
     814663000: { num: 814663000, name: 'War Tattoo Voucher [30D]', kind: 171, slot: 0, icon_key: '8_0013_00_0', countable: 0, duration: 1, item_type: 4 },
-    800180000: { num: 800180000, name: 'Valkyrie Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
-    800181000: { num: 800181000, name: 'Valkyrie Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
-    800182000: { num: 800182000, name: 'Gryphon Armor Certificate', kind: 171, slot: 0, icon_key: '8_0019_00_0', countable: 0, duration: 1, item_type: 4 },
-    800183000: { num: 800183000, name: 'Bahamut Armor Certificate', kind: 171, slot: 0, icon_key: '8_0020_00_0', countable: 0, duration: 1, item_type: 4 },
-    800184000: { num: 800184000, name: 'Dual Pathos Glove', kind: 171, slot: 0, icon_key: '8_0011_00_0', countable: 0, duration: 1, item_type: 4 },
+    800180000: { num: 800180000, name: 'Valkyrie Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 80018000 },
+    800181000: { num: 800181000, name: 'Valkyrie Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50800106 },
+    800182000: { num: 800182000, name: 'Gryphon Armor Certificate', kind: 171, slot: 0, icon_key: '8_0019_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50847100 },
+    800183000: { num: 800183000, name: 'Bahamut Armor Certificate', kind: 171, slot: 0, icon_key: '8_0020_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50800100 },
+    800184000: { num: 800184000, name: 'Dual Pathos Glove', kind: 171, slot: 0, icon_key: '8_0011_00_0', countable: 0, duration: 1, item_type: 4, model_res: 90048100 },
     800076000: { num: 800076000, name: 'Scroll of Armor 350', kind: 250, slot: 0, icon_key: '8_0007_60_0', countable: 1, duration: 30, item_type: 5 },
     800078000: { num: 800078000, name: '2000 Health+ Scroll', kind: 250, slot: 0, icon_key: '8_0007_80_0', countable: 1, duration: 30, item_type: 5 },
     810116000: { num: 810116000, name: 'MP Maestro Voucher', kind: 97, slot: 0, icon_key: '8_0027_00_0', countable: 0, duration: 1, item_type: 4 },
@@ -268,7 +270,7 @@
     try {
       const tx = db.transaction(IDB_STORE, 'readwrite');
       tx.objectStore(IDB_STORE).put(val, key);
-    } catch {}
+    } catch { }
   }
 
   // Restore backup from IndexedDB if localStorage was cleared
@@ -284,7 +286,7 @@
             storeCache = null;
           }
         };
-      } catch {}
+      } catch { }
     });
   }
 
@@ -347,7 +349,7 @@
       const json = JSON.stringify(storeCache);
       lsSet(STORAGE_KEY, json);
       idbWrite(STORAGE_KEY, json);
-    } catch {}
+    } catch { }
   }
 
   const authListeners = new Set();
@@ -373,7 +375,7 @@
 
   function notifyAuth(event, session) {
     for (const cb of authListeners) {
-      try { cb(event, session); } catch {}
+      try { cb(event, session); } catch { }
     }
   }
 
@@ -390,7 +392,7 @@
           }
         }
         queueMicrotask(() => {
-          try { l.cb({ eventType, table, schema: 'public', new: newRow || {}, old: oldRow || {} }); } catch {}
+          try { l.cb({ eventType, table, schema: 'public', new: newRow || {}, old: oldRow || {} }); } catch { }
         });
       }
     }
@@ -567,6 +569,7 @@
     ch.hp = Math.min(maxHp, Math.max(0, ch.dead ? 0 : (ch.hp ?? maxHp)));
     ch.mp = Math.min(maxMp, Math.max(0, ch.mp ?? maxMp));
 
+    const premAktif = ch.premium && (!ch.premium.bitis || new Date(ch.premium.bitis).getTime() > Date.now());
     return {
       level: lv,
       exp: Number(ch.exp) || 0,
@@ -580,6 +583,7 @@
       tl: Number(ch.tl) || 0,
       np: Number(ch.ulus_puani) || 0,
       np_ay: Number(ch.ay_np) || 0,
+      premium: premAktif ? ch.premium.ad : null,
       str: Number(ch.str) || 50,
       sta: Number(ch.sta) || 50,
       dex: Number(ch.dex) || 50,
@@ -714,9 +718,12 @@
     mobInst.hp = 0;
     const regenMs = Math.max(6000, ((DATA.db.spawners.find((s) => s.id === mobInst.spawner_id)?.regen_sec) || 15) * 1000);
     mobInst.dead_until = new Date(Date.now() + regenMs).toISOString();
-    const xpGain = Math.max(10, Math.round((mon.exp || 20) * 2));
+    const premAd = ch.premium && (!ch.premium.bitis || new Date(ch.premium.bitis).getTime() > Date.now()) ? String(ch.premium.ad || '') : '';
+    const expMult = /exp|switching|platinum/i.test(premAd) ? 2.5 : premAd ? 1.5 : 1;
+    const xpGain = Math.max(10, Math.round((mon.exp || 20) * 2 * expMult));
     const levelup = grantExpAndLevelUp(ch, xpGain);
     const box = rollMonsterLoot(ch, mobInst, mon);
+    if (/dc|switching|gold/i.test(premAd) && box?.gold) box.gold = Math.round(box.gold * 1.8);
 
     // Schedule respawn
     setTimeout(() => {
@@ -1763,41 +1770,95 @@
         if (ch) { ch.gm_aktif = !!args.p_acik; saveStore(); }
         return { data: { ok: true, gm: !!ch?.gm_aktif }, error: null };
       }
+      case 'genie_tik': {
+        const ch = findChar(args.p_char);
+        if (!ch) return { data: { ok: false }, error: null };
+        if (ch.genie_sure == null) ch.genie_sure = 7200;
+        if (args.p_calisiyor) ch.genie_sure = Math.max(0, Number(ch.genie_sure) - 30);
+        saveStore();
+        return { data: { ok: true, kalan: ch.genie_sure }, error: null };
+      }
+      case 'genie_spirit': {
+        const ch = findChar(args.p_char);
+        if (!ch) return { data: { ok: false, reason: 'Character not found.' }, error: null };
+        const inv = getCharInv(ch.id);
+        const idx = inv.findIndex((r) => r.slot === Number(args.p_slot));
+        if (idx < 0) return { data: { ok: false, reason: 'Spirit of Genie not found.' }, error: null };
+        const row = inv[idx];
+        row.durability = Math.max(0, (Number(row.durability) || 10) - 1);
+        const hak = row.durability;
+        if (hak <= 0) inv.splice(idx, 1);
+        ch.genie_sure = 7200;
+        saveStore();
+        return { data: { ok: true, kalan: ch.genie_sure, hak }, error: null };
+      }
+      case 'genie_hammer': {
+        const ch = findChar(args.p_char);
+        if (!ch) return { data: { ok: false, reason: 'Character not found.' }, error: null };
+        const inv = getCharInv(ch.id);
+        const idx = inv.findIndex((r) => r.slot === Number(args.p_slot));
+        if (idx < 0) return { data: { ok: false, reason: 'Genie Hammer not found.' }, error: null };
+        const row = inv[idx];
+        let adet = 0;
+        for (const r of inv) {
+          if (r.slot <= 13) {
+            const it = getItem(r.item_num);
+            if (it && (it.duration || 0) > 1 && r.durability < it.duration) {
+              r.durability = it.duration;
+              adet++;
+            }
+          }
+        }
+        row.durability = Math.max(0, (Number(row.durability) || 30) - 1);
+        const hak = row.durability;
+        if (hak <= 0) inv.splice(idx, 1);
+        saveStore();
+        return { data: { ok: true, adet, hak }, error: null };
+      }
+      case 'genie_kupon': {
+        const ch = findChar(args.p_char);
+        if (!ch) return { data: { ok: false, reason: 'Character not found.' }, error: null };
+        const inv = getCharInv(ch.id);
+        const idx = inv.findIndex((r) => r.slot === Number(args.p_slot));
+        if (idx < 0) return { data: { ok: false, reason: 'Voucher not found.' }, error: null };
+        inv.splice(idx, 1);
+        const free = findFreeBagSlot(inv, 0);
+        if (free != null) inv.push({ slot: free, item_num: 810378000, count: 1, durability: 10, sure_sn: null, bitis: null, kiralik: false, kilit_hash: null });
+        saveStore();
+        return { data: { ok: true }, error: null };
+      }
       // ---- NPC Shop / Warehouse / Repair / Anvil / Warp ----
       case 'shop_list': {
         const npcId = Number(args.p_npc);
         if (npcId === 900099) {
           const GEAR8 = [
-            // Warrior FP (+8), Chitin (+8), Shell (+8)
+            // Warrior: FP (+8), Chitin (+8), Shell (+8) + Weapons
             204001008, 204002008, 204003008, 204004008, 204005008,
             205001008, 205002008, 205003008, 205004008, 205005008,
             206001008, 206002008, 206003008, 206004008, 206005008,
-            // Rogue FP (+8), Chitin (+8), Shell (+8)
+            156210008, 146210008, 149101228,
+            // Rogue: FP (+8), Chitin (+8), Shell (+8) + Weapons
             244001008, 244002008, 244003008, 244004008, 244005008,
             245001008, 245002008, 245003008, 245004008, 245005008,
             246001008, 246002008, 246003008, 246004008, 246005008,
-            // Mage Paper (+9), Crimson (+9), Complete Shell (+8)
+            111210008, 119101208,
+            // Mage: Paper (+9), Crimson (+9), Complete (+8) + Staffs (+8)
             261001009, 261002009, 261003009, 261004009, 261005009,
             265001009, 265002009, 265003009, 265004009, 265005009,
             266001008, 266002008, 266003008, 266004008, 266005008,
-            // Priest Paper (+9), FP (+8), Chitin (+8), Shell (+8)
+            180110008, 189101308, 910181008, 180110288, 910182008,
+            189301278, 910183008, 910184008, 189201268, 910185008, 181110008,
+            // Priest: Paper (+9), FP (+8), Chitin (+8), Shell (+8) + Shields (+8)
             281001009, 281002009, 281003009, 281004009, 281005009,
             284001008, 284002008, 284003008, 284004008, 284005008,
             285001008, 285002008, 285003008, 285004008, 285005008,
             286001008, 286002008, 286003008, 286004008, 286005008,
-            // Weapons (+8)
-            111210008, 119101208, 156210008, 146210008, 149101228,
-            180110008, 189101308, 910181008, 180110288, 910182008,
-            189301278, 910183008, 910184008, 189201268, 910185008, 181110008,
-            // Shields (+8)
             910171008, 910172008,
             // Accessories (+1)
             330110301, 330150321, 933001001, 310410241, 310310401,
             310310431, 310310421, 931002001, 931001001, 310410261,
             310610271, 310510291, 320310411, 320110311, 320610341,
             320510351, 320510381, 320510331, 340610371, 340410391, 340410451,
-            // Potions & Scrolls
-            389010000, 389016000, 379021000, 379016000, 391010000,
           ].filter((n) => !!getItem(n));
           return { data: GEAR8.map((num, sira) => ({ num, price: 1, sira })), error: null };
         }
@@ -2316,8 +2377,8 @@
           [9, 810227000, 'Genie Hammer', 2, 99, 1, 'Repairs your armor and weapons automatically.'],
           [10, 810116000, 'MP Maestro Voucher', 2, 249, 1, 'Unlimited MP potion usage.'],
           [11, 810117000, 'HP Maestro Voucher', 2, 249, 1, 'Unlimited HP potion usage.'],
-          [12, 389010000, 'Holy Water (HP)', 2, 5, 50, 'Restores HP.'],
-          [13, 389016000, 'Potion of Spirit (MP)', 2, 5, 50, 'Restores MP.'],
+          [12, 900071000, 'Premium Potion HP (5000)', 2, 199, 1, 'Restores HP (5000 uses).'],
+          [13, 900072000, 'Premium Potion MP (5000)', 2, 199, 1, 'Restores MP (5000 uses).'],
           // Scrolls (3)
           [14, 800078000, '2000 Health+ Scroll', 3, 249, 1, 'Increases Max HP by 2000.'],
           [15, 800076000, 'Scroll of Armor 350', 3, 249, 1, 'Increases Defense by 350.'],
@@ -2497,7 +2558,7 @@
             const key = String(meta?.id || 'local');
             presence[key] = [meta];
             for (const l of ch._prListeners) {
-              if (l.event === 'sync') queueMicrotask(() => { try { l.cb(); } catch {} });
+              if (l.event === 'sync') queueMicrotask(() => { try { l.cb(); } catch { } });
             }
             return Promise.resolve('ok');
           },
@@ -2522,7 +2583,7 @@
               for (const other of channelListeners) {
                 if (other === ch || other.name !== name) continue;
                 for (const l of other._bcListeners || []) {
-                  if (l.event === '*' || l.event === ev) queueMicrotask(() => { try { l.cb({ event: ev, type: 'broadcast', payload: pl }); } catch {} });
+                  if (l.event === '*' || l.event === ev) queueMicrotask(() => { try { l.cb({ event: ev, type: 'broadcast', payload: pl }); } catch { } });
                 }
               }
               // Handle zone AI reactions
@@ -2543,11 +2604,11 @@
               ensureData().then(() => {
                 const b = ensureBotEngine();
                 b?.onZoneSubscribed(resolveZoneId(zm[1]));
-              }).catch(() => {});
+              }).catch(() => { });
             }
             if (name === 'oyun:genel') {
               for (const l of ch._prListeners) {
-                if (l.event === 'sync') queueMicrotask(() => { try { l.cb(); } catch {} });
+                if (l.event === 'sync') queueMicrotask(() => { try { l.cb(); } catch { } });
               }
             }
             return ch;

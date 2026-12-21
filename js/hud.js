@@ -1031,11 +1031,22 @@ function toggle(L, on) {
   L.el.hidden = !open;
   if (open) { const z = (toggle.z = (toggle.z || 20) + 1); L.el.style.zIndex = (ayni || L === KO.achieve) ? 4200 + z : z; }   // Karakter Bilgisi grubu her zaman kısayol (skill) çubuğunun (z 4100) önünde
   // KO: envanter ekranın sağından, Karakter Bilgisi (ve aynı yerdeki Klan / Başarım / Arkadaş / Unvan sekmeleri) solundan kayarak gelir; taşınamaz
-  if (open && (L === KO.inv || L === KO.skill)) yanAcildi(L.el, 'sag', () => toggle(L, false), L === KO.inv ? 'inv' : 'skill');   // (31.10) envanter ile beceri (K) aynı anda açık kalmaz: biri açılınca diğeri ve sağdaki başka pencereler (Notice…) kapanır
-  else if (open && ayni) yanAcildi(L.el, 'sol', () => toggle(L, false), 'karakter');
-  if (open && L === KO.inv) { yanaYasla(L, 'sag'); if (KO.skill && !KO.skill.el.hidden) yanaYasla(KO.skill, 'sag', true, L); }
-  else if (open && L === KO.skill) yanaYasla(L, 'sag', false, KO.inv && !KO.inv.el.hidden && !KO.inv._kapaniyor ? KO.inv : null);
-  else if (open && ayni) yanaYasla(L, 'sol', kayanAcik());
+  if (open && L === KO.inv) yanAcildi(L.el, 'sag', () => toggle(L, false), 'inv');
+  else if (open && (L === KO.skill || ayni)) yanAcildi(L.el, 'orta', () => toggle(L, false), L === KO.skill ? 'skill' : 'karakter');
+  if (open && L === KO.inv) { yanaYasla(L, 'sag'); }
+  else if (open && (L === KO.skill || ayni)) {
+    const el = L.el;
+    delete el.dataset.sabit;
+    el.style.transition = 'none';
+    el.style.translate = '0 0';
+    el.style.right = el.style.bottom = 'auto';
+    const hz = (parseFloat(getComputedStyle(document.getElementById('kohud') || document.body).zoom) || 1);
+    const W = innerWidth / hz, H = innerHeight / hz;
+    const w = parseFloat(el.style.width) || el.offsetWidth || 360;
+    const h = parseFloat(el.style.height) || el.offsetHeight || 420;
+    el.style.left = Math.max(8, Math.round((W - w) / 2)) + 'px';
+    el.style.top = Math.max(8, Math.round((H - h) / 2)) + 'px';
+  }
   return true;
 }
 let sonSolKapanis = 0;

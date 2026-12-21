@@ -66,7 +66,30 @@ export async function startLoot({ sb, character, world, state, player, hud, came
     sc.on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'loot_boxes' }, sandikRt).subscribe();
   }
   // süresi dolanlar
-  setInterval(() => { for (const [id, b] of boxes) if (new Date(b.row.expires_at).getTime() < Date.now()) remove(id); }, 3000);
+  setInterval(() => {
+    for (const [id, b] of boxes) if (new Date(b.row.expires_at).getTime() < Date.now()) remove(id);
+  }, 3000);
+
+  // Otoloot: Oreads/Dryad/Pet Looting veya Genie aktifken yakındaki kendi/parti sandıklarını otomatik topla
+  const OTO_NUMS = new Set([900386000, 900387000, 800450000]);
+  let otoBusy = false;
+  setInterval(async () => {
+    if (otoBusy || !boxes.size) return;
+    const invApi = inv?.();
+    const hasLootItem = [...(invApi?.items || [])].some(([, x]) => OTO_NUMS.has(Number(x?.row?.item_num)));
+    if (!hasLootItem && !state.genie?.acik) return;
+    otoBusy = true;
+    try {
+      for (const [id, b] of boxes) {
+        if (kilitli(b.row)) continue;
+        if (Math.hypot(b.obj.position.x - player.position.x, b.obj.position.z - player.position.z) > 22) continue;
+        if (b.row.gold > 0) await take(-1, false, id);
+        for (let i = 0; i < (b.row.items || []).length; i++) {
+          if (b.row.items[i]) await take(i, false, id);
+        }
+      }
+    } finally { otoBusy = false; }
+  }, 850);
 
   // ---- KO drop penceresi (re_droppeditem, 2 sütun × 3 satır)
   let win = null, openId = null, tip = null, surukle = null, surukBitti = false;
