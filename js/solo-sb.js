@@ -909,8 +909,7 @@
         break;
       }
       case 'gms':
-        // In Solo mode, all player characters have GM tools (/tp, /cash, etc.) enabled!
-        source = store.characters.map((c) => ({ char_id: c.id }));
+        source = store.characters.filter((c) => !!c.gm_aktif).map((c) => ({ char_id: c.id }));
         break;
       case 'ranking': {
         const be = ensureBotEngine();
@@ -1203,6 +1202,7 @@
           skill_points: { serbest: 0, 5: 0, 6: 0, 7: 0, 8: 0 },
           gm_damage: 0,
           gm_olumsuz: false,
+          gm_aktif: false,
         };
         store.characters.push(ch);
         giveStarterGear(id, nation, clsSub);
@@ -1642,9 +1642,30 @@
         return { data: { ok: true, name: rem?.name || 'Item' }, error: null };
       }
 
+      case 'gm_durum_ayarla': {
+        const ch = findChar(args.p_char);
+        if (ch) { ch.gm_aktif = !!args.p_acik; saveStore(); }
+        return { data: { ok: true, gm: !!ch?.gm_aktif }, error: null };
+      }
       // ---- NPC Shop / Warehouse / Repair / Anvil / Warp ----
       case 'shop_list': {
-        return { data: DATA.shopByNpc.get(Number(args.p_npc)) || [], error: null };
+        const npcId = Number(args.p_npc);
+        if (npcId === 900099) {
+          const GEAR8 = [
+            // Warrior Chitin Shell (+8) + Weapons
+            206001008, 206002008, 206003008, 206004008, 206005008, 156210008, 146210008,
+            // Rogue Chitin Shell (+8) + Weapons
+            246001008, 246002008, 246003008, 246004008, 246005008, 111210008, 111110008, 168410008,
+            // Mage Complete (+8) + Staff
+            266001008, 266002008, 266003008, 266004008, 266005008, 181110008,
+            // Priest Chitin Shell (+8) + Weapons
+            286001008, 286002008, 286003008, 286004008, 286005008, 146210008,
+            // Potions & Scrolls
+            389010000, 389016000, 379021000, 379016000, 391010000,
+          ].filter((n) => !!getItem(n));
+          return { data: GEAR8.map((num, sira) => ({ num, price: 1, sira })), error: null };
+        }
+        return { data: DATA.shopByNpc.get(npcId) || [], error: null };
       }
       case 'shop_buy': {
         const ch = findChar(args.p_char);
@@ -1652,7 +1673,7 @@
         const num = Number(args.p_item), cnt = Math.max(1, Number(args.p_count) || 1);
         const it = getItem(num);
         if (!it) return { data: { ok: false, reason: 'Item not found.' }, error: null };
-        const price = (it.buy_price || 100) * cnt;
+        const price = (Number(args.p_npc) === 900099 ? 1 : (it.buy_price || 100)) * cnt;
         if ((ch.gold || 0) < price) return { data: { ok: false, reason: 'Not enough Noah.' }, error: null };
         const inv = getCharInv(ch.id);
         const slotTarget = findFreeBagSlot(inv, (it.countable || 0) > 0 ? num : 0);
@@ -2136,12 +2157,57 @@
         }
         return { data: { ok: true, metin: txt, at: row.created_at }, error: null };
       }
+      case 'pus_liste': {
+        const KATS = [
+          { id: 1, ad: 'Premium' },
+          { id: 2, ad: 'Genie & Pot' },
+          { id: 3, ad: 'Scrolls' },
+          { id: 4, ad: 'Upgrade' },
+        ];
+        const HAM = [
+          [1, 399281685, 'DC Premium', 100, 1, 'Increases item drop rate & Noah.'],
+          [2, 800080000, 'Gold Premium', 100, 1, 'Increases 30% EXP & drop rate.'],
+          [3, 810378000, 'Spirit of Genie (10ea)', 50, 1, 'Auto hunting assistant (10 uses).'],
+          [4, 810227000, 'Genie Hammer', 30, 1, 'Repairs your armor and weapons automatically.'],
+          [5, 800014000, 'Scroll of Attack', 25, 1, 'Increases Attack Power by 20%.'],
+          [6, 800010000, 'Scroll of Armor 300', 25, 1, 'Increases Defense by 300.'],
+          [7, 800009000, 'Scroll of Armor 150', 15, 1, 'Increases Defense by 150.'],
+          [8, 800015000, 'Speed-Up Potion', 15, 1, 'Increases movement speed (Swift).'],
+          [9, 700002000, 'Trinas Piece', 40, 1, 'Increases upgrade success rate.'],
+          [10, 379021000, 'Blessed Upgrade Scroll', 10, 1, 'High class item upgrade scroll.'],
+          [11, 389010000, 'Holy Water (HP)', 5, 50, 'Restores HP.'],
+          [12, 389016000, 'Potion of Spirit (MP)', 5, 50, 'Restores MP.'],
+        ];
+        const esyalar = HAM.filter(([, num]) => !!getItem(num)).map(([id, num, ad, fiyat, adet, aciklama]) => ({
+          id, k: id <= 2 ? 1 : id <= 4 || id >= 11 ? 2 : id <= 8 ? 3 : 4, num, ad, fiyat, adet, aciklama,
+        }));
+        return { data: { kategoriler: KATS, esyalar }, error: null };
+      }
+      case 'pus_al': {
+        const ch = findChar(args.p_char);
+        if (!ch) return { data: { ok: false, mesaj: 'Character not found.' }, error: null };
+        const resL = await execRpc('pus_liste', {});
+        const x = (resL.data?.esyalar || []).find((y) => Number(y.id) === Number(args.p_id));
+        if (!x) return { data: { ok: false, mesaj: 'Item not found in store.' }, error: null };
+        const adet = Math.max(1, Math.min(99, Number(args.p_adet) || 1));
+        const toplam = x.fiyat * adet;
+        if ((Number(ch.cash) || 0) < toplam) return { data: { ok: false, mesaj: 'Not enough Knight Cash.' }, error: null };
+        const inv = getCharInv(ch.id);
+        const it = getItem(x.num);
+        const slotTarget = findFreeBagSlot(inv, (it?.countable || 0) > 0 ? x.num : 0);
+        if (slotTarget == null) return { data: { ok: false, mesaj: 'Inventory is full.' }, error: null };
+        ch.cash = (Number(ch.cash) || 0) - toplam;
+        const verAdet = (x.adet || 1) * adet;
+        if (typeof slotTarget === 'object') slotTarget.count = (slotTarget.count || 1) + verAdet;
+        else inv.push({ slot: slotTarget, item_num: x.num, count: it?.countable > 0 ? verAdet : 1, durability: it?.duration || 1000, sure_sn: null, bitis: null, kiralik: false, kilit_hash: null });
+        saveStore();
+        return { data: { ok: true, ad: x.ad, adet: verAdet, harcanan: toplam, cash: ch.cash }, error: null };
+      }
       case 'npc_gorev_liste':
       case 'chaotic_liste':
       case 'chaotic_droplar':
       case 'uretim_liste':
       case 'kira_liste':
-      case 'pus_liste':
       case 'destek_cevaplar':
       case 'hedef_etkiler':
       case 'esya_varyant':

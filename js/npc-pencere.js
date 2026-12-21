@@ -259,6 +259,11 @@ export function initNpcUi({ npcs, state, player, camera, canvas, sb, character, 
     const oz = OZEL.get(Number(e.n.id));   // GM'in oluşturduğu özel NPC: görevi (tüccar/depocu/rahip/demirci) ve selamı
     const [tip, grup] = oz ? [oz.tip || 0, 0] : TIP?.[e.n.id] || [0, 0];
     const rol = (/^\[([^\]]+)\]/.exec(e.n.n)?.[1] || '').toLowerCase();
+    if (Number(e.n.id) === 900099) {
+      const T99 = () => (TIC ||= import('./ticaret.js').then((m) => m.initTicaret({ sb, character, hud, state, isGm, konum: () => player.position })));
+      T99().then((t) => t.ticaret({ id: 900099, ad: e.n.n })).catch(() => {});
+      return;
+    }
     const tuccar = grup > 0 || [21, 22, 78].includes(tip) || /merchant|sundries|potion|portion|accessory|scroll|peddler|trader|vendor|rental|armor|weapon/.test(rol) && !/grand|entrep/.test(rol);   // [Entrep Trader] Berret: yalnız görev listesi
     const depocu = tip === 31 || /inn/.test(rol), rahip = tip === 49 || /priest|healing/.test(rol) && !tuccar, demirci = tip === 77 || /blacksmith/.test(rol);
     let g = oz?.selam || greeting(e.n.n);

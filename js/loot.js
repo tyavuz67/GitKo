@@ -228,7 +228,7 @@ export async function startLoot({ sb, character, world, state, player, hud, came
         // KO GetItemRoutingUser: partide eşya sıradaki üyeye gider — "%s got %s" (Texts_us 3413)
         if (state.parti?.partide) { hud.info?.(`${data.alici_ad || character.name} got ${data.name}`, 'drop'); state.parti.yay?.('esya', { alici: Number(data.alici ?? character.id), ad: data.alici_ad || character.name, esya: data.name }); }
         else hud.info?.(`Picked up ${data.name}`, 'drop');
-        if (!baskasi) { inv()?.reload?.(); dispatchEvent(new CustomEvent('ko-ganimet', { detail: { it: itemCache.get(entry?.num), ad: data.name } })); }
+        if (!baskasi) { inv()?.reload?.(); dispatchEvent(new CustomEvent('ko-envanter-yenile')); dispatchEvent(new CustomEvent('ko-ganimet', { detail: { it: itemCache.get(entry?.num), ad: data.name } })); }
       }
       if (!b.row.gold && !b.row.items.some(Boolean)) remove(id);
     } catch (e) {

@@ -1,6 +1,6 @@
 // GitKo dosya önbelleği (launcher + tam çevrimdışı mod). HTML sayfaları, oyun dosyaları (assets/, js/, vendor/, zones/, k2d/, css)
 // ve launcher önbelleği Cache Storage üzerinden verilir; ilk ziyaret sonrası tamamen internetsiz (offline) oynanabilir.
-const CACHE = 'ko-dosyalar-v5';
+const CACHE = 'ko-dosyalar-v6';
 const DEPO = 'https://vnlevnlsyyqkofnplzdm.supabase.co/storage/v1/object/public/zones/';
 const KOK = new URL('.', self.location.href);
 const KOK_YOL = KOK.pathname;
@@ -32,7 +32,7 @@ self.addEventListener('fetch', (e) => {
       const c = await caches.open(CACHE);
       try {
         const res = await fetch(r);
-        if (res.ok && res.status === 200) e.waitUntil(c.put(anahtar, res.clone()).catch(() => {}));
+        if (res.ok && res.status === 200) e.waitUntil(c.put(anahtar, res.clone()).catch(() => { }));
         return res;
       } catch {
         return (await c.match(anahtar)) || (await c.match(new URL('index.html', KOK).href)) || Response.error();
@@ -59,7 +59,7 @@ self.addEventListener('fetch', (e) => {
         const h = new Headers(res.headers);
         h.set('x-ko-h', site ? ozet : String(Math.floor(Date.parse(res.headers.get('last-modified') || '') / 1000) || 0));
         const kopya = res.clone();
-        e.waitUntil(kopya.blob().then((b) => c.put(anahtar, new Response(b, { status: 200, headers: h }))).catch(() => {}));
+        e.waitUntil(kopya.blob().then((b) => c.put(anahtar, new Response(b, { status: 200, headers: h }))).catch(() => { }));
       }
       return res;
     } catch (err) {

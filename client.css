@@ -5696,7 +5696,19 @@ html.ko-tablet #kohud .ko-hotkey-ek {
 }
 #ko-mp-atak svg { width: 58px; height: 58px; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7)); }
 
-/* Sağdaki 2 Hedef düğmesi: Üst Mob (Z), Alt Oyuncu */
+/* Sağdaki 3 Düğme: Üst Town, Orta Mob (Z), Alt Oyuncu */
+#ko-mp-town {
+  left: 248px;
+  top: 24px;
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle at 38% 32%, #4a6e32, #223816 100%);
+  border: 2px solid #f0c96d;
+  color: #fff6d2;
+  font: 800 10px/1 Arial, sans-serif;
+  letter-spacing: 0.3px;
+  box-shadow: 0 0 0 1.5px rgba(20, 14, 8, 0.9), 0 4px 10px rgba(0, 0, 0, 0.6);
+}
 #ko-mp-hedef-mob {
   left: 242px;
   top: 76px;
@@ -5888,6 +5900,17 @@ html.ko-tablet #kohud .ko-hotkey-ek {
 }
 .ko-kutu-ac-sohbet { left: 8px; }
 .ko-kutu-ac-bilgi { right: 8px; }
+
+/* Tablet / Mobil modda 1. resimdeki kalabalığı kaldır (Genie & Saat/Takvim ancak 2. resimdeki düğmeden açılır) */
+html.ko-tablet:not(.ko-mobil-genie-acik) .ko-genie-sub { display: none !important; }
+html.ko-tablet:not(.ko-mobil-takvim-acik) .ko-ust-simge { display: none !important; }
+html.ko-tablet .ko-genie-sub,
+html.ko-tablet .ko-genie { zoom: var(--genie-scale, 1); }
+
+/* ARES(SOLO) - 1 üst sunucu şeridini küçült */
+html.ko-tablet #ust-dugmeler { width: 118px !important; right: 4px !important; }
+html.ko-tablet #ust-dugmeler button { height: 20px !important; font-size: 10px !important; }
+html.ko-tablet #ust-dugmeler .ud-ko [data-id="txt"] { font-size: 10px !important; }
 
 /* Mobil Button & UI Scale Ayar Paneli */
 #ko-buton-ayar {

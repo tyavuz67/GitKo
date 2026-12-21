@@ -37,6 +37,10 @@ export async function spawnNpcs({ zone, world, state, nameSprite, remoteBase, sh
     if (r?.ok) { rows = (await r.json()).npcs.map((n) => ({ pid: null, ...n })); editable = false; }
   }
   rows ||= [];
+  // Maradon Town: +8 Item NPC (tüm jobların +8 zırh/silahları 1 coin)
+  if (zone === 'moradon' && !rows.some((r) => Number(r.id) === 900099)) {
+    rows.push({ pid: null, id: 900099, m: 'npc_31400', n: '[+8 Gear Merchant] Arena', x: 778, z: 562, d: 45, s: 115, e: '+8 / 1 Coin', ec: '#ffd76a' });
+  }
   // klan görev arenaları (klanq_<boss>_<klan>): giriş noktasının yanında ışınlayıcı NPC (Moradon'a / ulus kalesine dönüş)
   const ARENA_GIRIS = { caitharos: [150, 150], isiloon: [62, 478], felankor: [106, 18] };
   const ag = /^klanq_/.test(zone) ? ARENA_GIRIS[zone.split('_')[1]] : null;

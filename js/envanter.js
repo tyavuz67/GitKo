@@ -438,6 +438,7 @@ export async function initInventory({ sb, character, hud, onStats, onEquip, onUs
   // çanta açılınca yuvaları eşle ve çiz
   let wasOpen = false;
   setInterval(() => { const o = hud.invOpen; if (!o) hideTip(); if (o && !wasOpen) { render(); stats(); } wasOpen = o; }, 300);
+  addEventListener('ko-envanter-yenile', () => { load().then(() => stats()); });
   addEventListener('keydown', () => { if (!hud.invOpen) hideTip(); }, true);
 
   await Promise.all([load(), stats()]);

@@ -1167,6 +1167,26 @@ $('mini-dot').addEventListener('click', (e) => {
         if (BOOT?.sb) {
           const { startTowers } = await import('./towers.js');
           state.towers = await startTowers({ zone: ZONE, world, state, player, sb: BOOT.sb, character: BOOT.character, nameSprite, remoteBase: params.get('npcassets') || REMOTE_ZONES, hud, onChange: () => state.gmWin?.refresh() }).catch((e) => { console.warn('kuleler', e); return null; });
+          state.gmAyarla = async (ac) => {
+            const cid = Number(BOOT?.character?.id);
+            state.ghost = !!ac;
+            if (ac && cid) GMS.add(cid); else if (cid) GMS.delete(cid);
+            try { await BOOT?.sb?.rpc('gm_durum_ayarla', { p_char: cid, p_acik: !!ac }); } catch {}
+            if (ac && !state.gmWin && BOOT?.sb) {
+              const { initGmWindow } = await import('./gm-pencere.js');
+              state.gmWin = initGmWindow({ state, player, sb: BOOT.sb, character: BOOT.character, zone: ZONE, zoneName: () => hud.zoneName || ZONE, hud, say: (t, cls) => addLine(null, t, 0, cls), towers: () => state.towers });
+            }
+            if (!ac) state.gmWin?.close?.();
+            ustDugmeler();
+            if (state.nameSp && BOOT?.character) {
+              const eski = state.nameSp;
+              state.nameSp = nameSprite(BOOT.character.name, AD_RENK.ben, { gm: state.ghost });
+              player.remove(eski); player.add(state.nameSp);
+              if (state.avatar) fitName(player, state.avatar.group, state.nameSp);
+            }
+            gmAura(player, state.ghost && gmFxAcik());
+            addLine(null, state.ghost ? 'GM modu aktif edildi.' : 'GM modu kapatıldı.', 0, state.ghost ? 'seviye' : 'soluk');
+          };
           if (state.ghost) {
             const { initGmWindow } = await import('./gm-pencere.js');
             state.gmWin = initGmWindow({ state, player, sb: BOOT.sb, character: BOOT.character, zone: ZONE, zoneName: () => hud.zoneName || ZONE, hud, say: (t, cls) => addLine(null, t, 0, cls), towers: () => state.towers });
@@ -1720,6 +1740,8 @@ hud.beforeExit = async () => { await state.net?.save(); state.net?.ayril?.(); if
 // sohbet komutları (/tp …)
 async function runCommand(line) {
   if (!BOOT?.sb || !BOOT.character) { addLine(null, 'Commands only work while you are logged in.', 0, 'hata'); return; }
+  const gmM = /^\/gm\s+(aktif|kapali|kapalı|ac|kapat)\s*$/i.exec(String(line || '').trim());
+  if (gmM) { await state.gmAyarla?.(/^(aktif|ac)$/i.test(gmM[1])); return; }
   if (state.koKomut && await state.koKomut.calistir(line)) return;   // KO komut listesi (Texts 8000–9511): /town, /greeting, /chatblock …
   if (state.kral && await state.kral.komut(line)) return;   // kraliyet komutları (/RoyalOrder, /Price, /EXPERIENCE_POINT, /DROP_RATE, /RAIN …) ve GM /kral
   // KO özel mesaj: /pm Ad mesaj (ya da /w Ad mesaj); posta: /mail

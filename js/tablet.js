@@ -7,15 +7,15 @@ const PAD_DEPO = 'ko-mobile-skill-pad-v14';
 // Koordinatlar #ko-mp-halka (320×250) içindedir.
 const YAY_KOORD = [
   // Dış yay (sol alt → üst orta): slot 1, 2, 3, 4
-  { x: 6,   y: 132 }, // 0 -> varsayılan slot 1
-  { x: 10,  y: 76  }, // 1 -> varsayılan slot 2
-  { x: 56,  y: 26  }, // 2 -> varsayılan slot 3
-  { x: 112, y: 2   }, // 3 -> varsayılan slot 4
+  { x: 6, y: 132 }, // 0 -> varsayılan slot 1
+  { x: 10, y: 76 }, // 1 -> varsayılan slot 2
+  { x: 56, y: 26 }, // 2 -> varsayılan slot 3
+  { x: 112, y: 2 }, // 3 -> varsayılan slot 4
   // İç yay (alt orta → sağ üst): slot 5, 6, 7, 8
-  { x: 66,  y: 158 }, // 4 -> varsayılan slot 5
-  { x: 68,  y: 100 }, // 5 -> varsayılan slot 6
-  { x: 110, y: 56  }, // 6 -> varsayılan slot 7
-  { x: 164, y: 42  }, // 7 -> varsayılan slot 8
+  { x: 66, y: 158 }, // 4 -> varsayılan slot 5
+  { x: 68, y: 100 }, // 5 -> varsayılan slot 6
+  { x: 110, y: 56 }, // 6 -> varsayılan slot 7
+  { x: 164, y: 42 }, // 7 -> varsayılan slot 8
 ];
 
 const SVG_SWORDS = `<svg viewBox="0 0 64 64" aria-hidden="true">
@@ -57,9 +57,11 @@ const SVG_EXIT = `<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg
 const SVG_LOCK = `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 const SVG_UNLOCK = `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.6"/></svg>`;
 const SVG_GEAR = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
+const SVG_GENIE = `<svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2z"/></svg>`;
+const SVG_CLOCK = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
 
 const padState = (() => {
-  const def = { locked: true, slotEsleme: [0, 1, 2, 3, 4, 5, 6, 7], pos: null, joyPos: null, padScale: 1, joyScale: 1, aracGizli: false };
+  const def = { locked: true, slotEsleme: [0, 1, 2, 3, 4, 5, 6, 7], pos: null, joyPos: null, padScale: 1, joyScale: 1, genieScale: 1, aracGizli: false, genieGorunur: false, takvimGorunur: false };
   try {
     const raw = JSON.parse(localStorage.getItem(PAD_DEPO) || 'null');
     if (Array.isArray(raw?.slotEsleme) && raw.slotEsleme.length === 8) {
@@ -68,14 +70,15 @@ const padState = (() => {
       const joyPos = raw.joyPos && Number.isFinite(raw.joyPos.left) && Number.isFinite(raw.joyPos.bottom) ? raw.joyPos : null;
       const padScale = Number.isFinite(raw.padScale) ? Math.max(0.55, Math.min(1.3, raw.padScale)) : 1;
       const joyScale = Number.isFinite(raw.joyScale) ? Math.max(0.6, Math.min(1.4, raw.joyScale)) : 1;
-      return { locked: raw.locked ?? true, slotEsleme: temiz, pos, joyPos, padScale, joyScale, aracGizli: Boolean(raw.aracGizli) };
+      const genieScale = Number.isFinite(raw.genieScale) ? Math.max(0.55, Math.min(1.3, raw.genieScale)) : 1;
+      return { locked: raw.locked ?? true, slotEsleme: temiz, pos, joyPos, padScale, joyScale, genieScale, aracGizli: Boolean(raw.aracGizli), genieGorunur: Boolean(raw.genieGorunur), takvimGorunur: Boolean(raw.takvimGorunur) };
     }
-  } catch {}
+  } catch { }
   return def;
 })();
 
 function padKaydet() {
-  try { localStorage.setItem(PAD_DEPO, JSON.stringify(padState)); } catch {}
+  try { localStorage.setItem(PAD_DEPO, JSON.stringify(padState)); } catch { }
 }
 
 let aktifState = null;
@@ -104,8 +107,8 @@ export function tamEkranDegis() {
   try {
     const d = document, e = d.documentElement;
     if (tamEkranda()) return (d.exitFullscreen || d.webkitExitFullscreen)?.call(d);
-    return (e.requestFullscreen || e.webkitRequestFullscreen)?.call(e, { navigationUI: 'hide' })?.catch?.(() => {});
-  } catch {}
+    return (e.requestFullscreen || e.webkitRequestFullscreen)?.call(e, { navigationUI: 'hide' })?.catch?.(() => { });
+  } catch { }
 }
 
 function sayfaDinleyiciKur() {
@@ -383,6 +386,7 @@ function mobilPadOlustur() {
     </div>
     <div id="ko-mp-halka">
       <button type="button" id="ko-mp-atak" aria-label="Saldır (R)">${SVG_SWORDS}</button>
+      <button type="button" id="ko-mp-town" aria-label="Town" title="Town">TOWN</button>
       <button type="button" id="ko-mp-hedef-mob" aria-label="Canavar Hedef (Z)">${SVG_MOB_TARGET}</button>
       <button type="button" id="ko-mp-hedef-oyuncu" aria-label="Oyuncu Hedef (Tab)">${SVG_PLAYER_TARGET}</button>
     </div>
@@ -397,7 +401,7 @@ function mobilPadOlustur() {
     e.preventDefault(); e.stopPropagation();
     const cs = getComputedStyle(pad);
     padDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, r: parseFloat(cs.right) || 10, b: parseFloat(cs.bottom) || 46 };
-    try { pad.setPointerCapture(e.pointerId); } catch {}
+    try { pad.setPointerCapture(e.pointerId); } catch { }
   });
   pad.addEventListener('pointermove', (e) => {
     if (!padDrag || e.pointerId !== padDrag.id) return;
@@ -456,6 +460,10 @@ function mobilPadOlustur() {
   };
 
   basiliBagla(pad.querySelector('#ko-mp-atak'), () => tusGonder('KeyR', 'r'));
+  basiliBagla(pad.querySelector('#ko-mp-town'), () => {
+    if (aktifHud?.onTown) aktifHud.onTown();
+    else aktifState?.koKomut?.calistir?.('/town');
+  });
   basiliBagla(pad.querySelector('#ko-mp-hedef-mob'), () => tusGonder('KeyZ', 'z'));
   basiliBagla(pad.querySelector('#ko-mp-hedef-oyuncu'), () => oyuncuHedefle());
 
@@ -602,7 +610,7 @@ function joystickOlustur() {
     if (pId !== null) return;
     e.preventDefault(); e.stopPropagation();
     pId = e.pointerId;
-    try { alan.setPointerCapture(pId); } catch {}
+    try { alan.setPointerCapture(pId); } catch { }
     if (!padState.locked) {
       dragMod = true;
       const cs = getComputedStyle(alan);
@@ -653,7 +661,7 @@ function uiScaleUygula(yuzde) {
     const a = JSON.parse(localStorage.getItem('ko-ayar') || '{}');
     a.ui = v;
     localStorage.setItem('ko-ayar', JSON.stringify(a));
-  } catch {}
+  } catch { }
   const kh = document.getElementById('kohud');
   if (kh) kh.style.zoom = v !== 100 ? String(v / 100) : '';
   window.dispatchEvent(new Event('resize'));
@@ -679,6 +687,14 @@ function butonAyarPanelAcKapa() {
     <div class="kba-satir">
       <div class="kba-ust"><span>Joystick Boyutu</span><b id="kba-joy-v">${Math.round(padState.joyScale * 100)}%</b></div>
       <div class="kba-kont"><button type="button" data-k="joy-">-</button><input id="kba-joy-r" type="range" min="60" max="140" step="5" value="${Math.round(padState.joyScale * 100)}"><button type="button" data-k="joy+">+</button></div>
+    </div>
+    <div class="kba-satir">
+      <div class="kba-ust"><span>Genie Boyutu</span><b id="kba-gn-v">${Math.round(padState.genieScale * 100)}%</b></div>
+      <div class="kba-kont"><button type="button" data-k="gn-">-</button><input id="kba-gn-r" type="range" min="55" max="130" step="5" value="${Math.round(padState.genieScale * 100)}"><button type="button" data-k="gn+">+</button></div>
+    </div>
+    <div class="kba-satir">
+      <div class="kba-ust"><span>Ekran Yakınlaştır / Uzaklaştır</span><b id="kba-cam-v">${Math.round(aktifState?.camDist || 10.8)}m</b></div>
+      <div class="kba-kont"><button type="button" data-k="cam-">-</button><input id="kba-cam-r" type="range" min="4" max="24" step="1" value="${Math.round(aktifState?.camDist || 10.8)}"><button type="button" data-k="cam+">+</button></div>
     </div>
     <div class="kba-satir kba-uiscale">
       <div class="kba-ust"><span>UI Scale</span><b id="kba-ui-v">${(ui0 / 100).toFixed(1)} / 1.0</b></div>
@@ -708,6 +724,19 @@ function butonAyarPanelAcKapa() {
     pan.querySelector('#kba-joy-r').value = String(Math.round(padState.joyScale * 100));
     pan.querySelector('#kba-joy-v').textContent = `${Math.round(padState.joyScale * 100)}%`;
   };
+  const guncelleGenie = (y) => {
+    padState.genieScale = Math.max(0.55, Math.min(1.3, y / 100));
+    padKaydet();
+    document.documentElement.style.setProperty('--genie-scale', String(padState.genieScale));
+    pan.querySelector('#kba-gn-r').value = String(Math.round(padState.genieScale * 100));
+    pan.querySelector('#kba-gn-v').textContent = `${Math.round(padState.genieScale * 100)}%`;
+  };
+  const guncelleCam = (d) => {
+    const v = Math.max(4, Math.min(24, Number(d) || 10.8));
+    if (aktifState) aktifState.camDist = v;
+    pan.querySelector('#kba-cam-r').value = String(Math.round(v));
+    pan.querySelector('#kba-cam-v').textContent = `${Math.round(v)}m`;
+  };
   const guncelleUi = (y) => {
     const v = uiScaleUygula(y);
     pan.querySelector('#kba-ui-r').value = String(v);
@@ -717,6 +746,8 @@ function butonAyarPanelAcKapa() {
   pan.querySelector('#kba-kapat').addEventListener('click', () => { pan.hidden = true; });
   pan.querySelector('#kba-pad-r').addEventListener('input', (e) => guncellePad(Number(e.target.value)));
   pan.querySelector('#kba-joy-r').addEventListener('input', (e) => guncelleJoy(Number(e.target.value)));
+  pan.querySelector('#kba-gn-r').addEventListener('input', (e) => guncelleGenie(Number(e.target.value)));
+  pan.querySelector('#kba-cam-r').addEventListener('input', (e) => guncelleCam(Number(e.target.value)));
   pan.querySelector('#kba-ui-r').addEventListener('input', (e) => guncelleUi(Number(e.target.value)));
   pan.addEventListener('click', (e) => {
     const k = e.target.closest('button')?.dataset.k;
@@ -724,6 +755,10 @@ function butonAyarPanelAcKapa() {
     if (k === 'pad+') guncellePad(Math.round(padState.padScale * 100) + 5);
     if (k === 'joy-') guncelleJoy(Math.round(padState.joyScale * 100) - 5);
     if (k === 'joy+') guncelleJoy(Math.round(padState.joyScale * 100) + 5);
+    if (k === 'gn-') guncelleGenie(Math.round(padState.genieScale * 100) - 5);
+    if (k === 'gn+') guncelleGenie(Math.round(padState.genieScale * 100) + 5);
+    if (k === 'cam-') guncelleCam((aktifState?.camDist || 10.8) - 2);
+    if (k === 'cam+') guncelleCam((aktifState?.camDist || 10.8) + 2);
     if (k === 'ui-') guncelleUi(uiScaleOku() - 10);
     if (k === 'ui+') guncelleUi(uiScaleOku() + 10);
   });
@@ -755,6 +790,8 @@ function aracCubuguOlustur() {
     <button type="button" id="ko-arac-gizle" data-a="toggle" title="Araç çubuğunu gizle / göster">${padState.aracGizli ? '◀' : '▶'}</button>
     <div class="ko-arac-ic">
       <button type="button" data-a="btnayar" title="Button & UI Ayarı">${SVG_GEAR}</button>
+      <button type="button" data-a="genie" title="Genie Aç / Gizle">${SVG_GENIE}</button>
+      <button type="button" data-a="takvim" title="Saatler & Etkinlik Takvimi">${SVG_CLOCK}</button>
       <button type="button" data-a="cam" title="Kamera sıfırla / uzaklık">${SVG_CAM}</button>
       <button type="button" data-a="sit" title="Otur / Kalk (C)">${SVG_SIT}</button>
       <button type="button" data-a="run" title="Koş / Yürü (T)">${SVG_RUN}</button>
@@ -769,6 +806,15 @@ function aracCubuguOlustur() {
     if (!a) return;
     if (a === 'btnayar') {
       butonAyarPanelAcKapa();
+    } else if (a === 'genie') {
+      padState.genieGorunur = !padState.genieGorunur;
+      padKaydet();
+      document.documentElement.classList.toggle('ko-mobil-genie-acik', padState.genieGorunur);
+    } else if (a === 'takvim') {
+      padState.takvimGorunur = !padState.takvimGorunur;
+      padKaydet();
+      document.documentElement.classList.toggle('ko-mobil-takvim-acik', padState.takvimGorunur);
+      if (padState.takvimGorunur) aktifState?.takvim?.ac?.(); else aktifState?.takvim?.kapat?.();
     } else if (a === 'toggle') {
       padState.aracGizli = !padState.aracGizli;
       padKaydet();
@@ -829,8 +875,11 @@ export function tabletUygula({ state, hud, remotes, character, acik = tabletAcik
   if (character) aktifChar = character;
 
   sayfaDinleyiciKur();
-  try { localStorage.setItem(ANAHTAR, acik ? '1' : '0'); } catch {}
+  try { localStorage.setItem(ANAHTAR, acik ? '1' : '0'); } catch { }
   document.documentElement.classList.toggle('ko-tablet', Boolean(acik));
+  document.documentElement.classList.toggle('ko-mobil-genie-acik', Boolean(acik && padState.genieGorunur));
+  document.documentElement.classList.toggle('ko-mobil-takvim-acik', Boolean(acik && padState.takvimGorunur));
+  document.documentElement.style.setProperty('--genie-scale', String(padState.genieScale));
   if (!acik) document.documentElement.classList.remove('ko-tablet-ui-gizli');
 
   if (donguId) { clearInterval(donguId); donguId = null; }
