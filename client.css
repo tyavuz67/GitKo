@@ -6022,3 +6022,19 @@ html.ko-tablet-ui-gizli #ko-tablet-arac button:not([data-a="ui"]):not([data-a="e
   .ko-joy-dis { width: 76px; height: 76px; }
   .ko-joy-topuz { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
 }
+
+/* MYKO / KO Koyu Taş & Altın Tema Dokunuşu */
+#ko-mobile-pad .ko-mp-ust {
+  background: linear-gradient(180deg, rgba(28, 22, 14, 0.86), rgba(12, 9, 6, 0.9));
+  border: 1px solid rgba(201, 162, 74, 0.55);
+  border-radius: 999px;
+  padding: 2px 4px;
+}
+#pus-pencere .pus-ic {
+  background: linear-gradient(180deg, #1b1610 0%, #100d09 100%) !important;
+  border: 1px solid #6b5228;
+}
+#pus-pencere .pus-kutu {
+  background: linear-gradient(180deg, rgba(36, 28, 18, 0.92), rgba(18, 14, 10, 0.95)) !important;
+  border-color: #705528 !important;
+}

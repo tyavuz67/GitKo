@@ -181,9 +181,35 @@
     return dataPromise;
   }
 
+  const PUS_EXTRA = {
+    399281685: { num: 399281685, name: 'DC Premium', kind: 255, slot: 0, icon_key: '3_9928_10_0', countable: 0, duration: 1, item_type: 4 },
+    399282686: { num: 399282686, name: 'EXP Premium', kind: 255, slot: 0, icon_key: '3_9928_20_0', countable: 0, duration: 1, item_type: 4 },
+    399292764: { num: 399292764, name: 'WAR Premium', kind: 255, slot: 0, icon_key: '3_9929_20_0', countable: 0, duration: 1, item_type: 4 },
+    399295859: { num: 399295859, name: 'Switching Premium', kind: 255, slot: 0, icon_key: '3_9929_60_0', countable: 0, duration: 1, item_type: 4 },
+    800080000: { num: 800080000, name: 'Gold Premium', kind: 255, slot: 0, icon_key: '8_0008_00_0', countable: 0, duration: 1, item_type: 4 },
+    800880000: { num: 800880000, name: 'Platinum Premium', kind: 255, slot: 0, icon_key: '8_0088_00_0', countable: 0, duration: 1, item_type: 4 },
+    900771000: { num: 900771000, name: 'Bronze Premium', kind: 255, slot: 0, icon_key: '9_0077_10_0', countable: 0, duration: 1, item_type: 4 },
+    810378000: { num: 810378000, name: 'Spirit of Genie (10ea)', kind: 255, slot: 0, icon_key: '8_1022_70_0', countable: 1, duration: 10, item_type: 5 },
+    810227000: { num: 810227000, name: 'Genie Hammer', kind: 255, slot: 0, icon_key: '8_1022_70_0', countable: 1, duration: 30, item_type: 5 },
+    379258000: { num: 379258000, name: 'Tears of Karivdis', kind: 98, slot: 0, icon_key: '3_7925_80_0', countable: 1, duration: 1, item_type: 5 },
+    800442000: { num: 800442000, name: 'VIP Vault Key [30days]', kind: 255, slot: 0, icon_key: '8_0044_20_0', countable: 0, duration: 1, item_type: 4 },
+    800440000: { num: 800440000, name: 'Voucher for Magic Bag', kind: 172, slot: 0, icon_key: '8_0044_00_0', countable: 0, duration: 1, item_type: 4 },
+    900386000: { num: 900386000, name: 'Oreads Voucher (30 days)', kind: 170, slot: 0, icon_key: '9_0038_60_0', countable: 0, duration: 1, item_type: 4 },
+    800450000: { num: 800450000, name: 'Voucher for Automatic Pet Looting', kind: 170, slot: 0, icon_key: '8_0045_00_0', countable: 0, duration: 1, item_type: 4 },
+    810164000: { num: 810164000, name: 'Dragons Wing', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4 },
+    814663000: { num: 814663000, name: 'War Tattoo Voucher [30Days]', kind: 171, slot: 0, icon_key: '8_1466_30_0', countable: 0, duration: 1, item_type: 4 },
+    800180000: { num: 800180000, name: 'Valkyrie Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
+    800076000: { num: 800076000, name: 'Scroll of Armor 350', kind: 250, slot: 0, icon_key: '8_0007_60_0', countable: 1, duration: 30, item_type: 5 },
+    800078000: { num: 800078000, name: '2000 Health+ Scroll', kind: 250, slot: 0, icon_key: '8_0007_80_0', countable: 1, duration: 30, item_type: 5 },
+    810116000: { num: 810116000, name: 'MP Maestro Voucher', kind: 97, slot: 0, icon_key: '8_1011_60_0', countable: 0, duration: 1, item_type: 4 },
+    800111000: { num: 800111000, name: 'Character Seal Scroll', kind: 253, slot: 0, icon_key: '8_0011_10_0', countable: 1, duration: 1, item_type: 4 },
+    810163000: { num: 810163000, name: 'Menicias Official List (30Days)', kind: 255, slot: 0, icon_key: '8_1016_30_0', countable: 0, duration: 1, item_type: 4 },
+    810594000: { num: 810594000, name: 'Gender Change', kind: 250, slot: 0, icon_key: '8_1059_40_0', countable: 1, duration: 1, item_type: 4 },
+    810323000: { num: 810323000, name: 'Clan Contribution Certificate', kind: 255, slot: 0, icon_key: '8_1032_30_0', countable: 1, duration: 1, item_type: 4 },
+  };
   function getItem(num) {
     if (!DATA || !num) return null;
-    const raw = DATA.itemsRaw[String(num)];
+    const raw = DATA.itemsRaw[String(num)] || PUS_EXTRA[Number(num)];
     return raw ? hydrateItem(raw) : null;
   }
 
@@ -1188,7 +1214,7 @@
           mp: 180,
           max_mp: 180,
           gold: 100000,
-          cash: 5000,
+          cash: 100000,
           tl: 0,
           ulus_puani: 0,
           ay_np: 0,
@@ -2162,24 +2188,56 @@
           { id: 1, ad: 'Premium' },
           { id: 2, ad: 'Genie & Pot' },
           { id: 3, ad: 'Scrolls' },
-          { id: 4, ad: 'Upgrade' },
+          { id: 4, ad: 'Cospre & Wing' },
+          { id: 5, ad: 'Upgrade' },
+          { id: 6, ad: 'Special' },
         ];
         const HAM = [
-          [1, 399281685, 'DC Premium', 100, 1, 'Increases item drop rate & Noah.'],
-          [2, 800080000, 'Gold Premium', 100, 1, 'Increases 30% EXP & drop rate.'],
-          [3, 810378000, 'Spirit of Genie (10ea)', 50, 1, 'Auto hunting assistant (10 uses).'],
-          [4, 810227000, 'Genie Hammer', 30, 1, 'Repairs your armor and weapons automatically.'],
-          [5, 800014000, 'Scroll of Attack', 25, 1, 'Increases Attack Power by 20%.'],
-          [6, 800010000, 'Scroll of Armor 300', 25, 1, 'Increases Defense by 300.'],
-          [7, 800009000, 'Scroll of Armor 150', 15, 1, 'Increases Defense by 150.'],
-          [8, 800015000, 'Speed-Up Potion', 15, 1, 'Increases movement speed (Swift).'],
-          [9, 700002000, 'Trinas Piece', 40, 1, 'Increases upgrade success rate.'],
-          [10, 379021000, 'Blessed Upgrade Scroll', 10, 1, 'High class item upgrade scroll.'],
-          [11, 389010000, 'Holy Water (HP)', 5, 50, 'Restores HP.'],
-          [12, 389016000, 'Potion of Spirit (MP)', 5, 50, 'Restores MP.'],
+          // Premium (1)
+          [1, 399295859, 'Switching Premium', 1, 2150, 1, 'EXP + DC + WAR Premium in one.'],
+          [2, 399281685, 'DC Premium', 1, 1450, 1, 'Increases item drop rate & Noah.'],
+          [3, 399282686, 'EXP Premium', 1, 1450, 1, 'Increases EXP gain dramatically.'],
+          [4, 399292764, 'WAR Premium', 1, 1450, 1, 'Increases National Points & skill reset.'],
+          [5, 800880000, 'Platinum Premium', 1, 1200, 1, '400% EXP + Trina Gift.'],
+          [6, 800080000, 'Gold Premium', 1, 900, 1, '30% EXP booster & drop bonus.'],
+          [7, 900771000, 'Bronze Premium', 1, 450, 1, '20% EXP booster.'],
+          // Genie & Pot (2)
+          [8, 810378000, 'Spirit of Genie (10ea)', 2, 149, 1, 'Auto hunting assistant (10 uses).'],
+          [9, 810227000, 'Genie Hammer', 2, 99, 1, 'Repairs your armor and weapons automatically.'],
+          [10, 810116000, 'MP Maestro Voucher', 2, 249, 1, 'Unlimited MP potion usage.'],
+          [11, 389010000, 'Holy Water (HP)', 2, 5, 50, 'Restores HP.'],
+          [12, 389016000, 'Potion of Spirit (MP)', 2, 5, 50, 'Restores MP.'],
+          // Scrolls (3)
+          [13, 800078000, '2000 Health+ Scroll', 3, 249, 1, 'Increases Max HP by 2000.'],
+          [14, 800076000, 'Scroll of Armor 350', 3, 249, 1, 'Increases Defense by 350.'],
+          [15, 800010000, 'Scroll of Armor 300', 3, 199, 1, 'Increases Defense by 300.'],
+          [16, 800014000, 'Attack Damage+ Scroll', 3, 199, 1, 'Increases Attack Power by 20%.'],
+          [17, 800015000, 'Speed+ Potion', 3, 129, 1, 'Increases movement speed (Swift).'],
+          [18, 800005000, 'DEX+ Scroll (Stat)(L)', 3, 99, 1, 'Increases Dexterity stat.'],
+          [19, 800022000, 'Duration Item', 3, 149, 1, 'Extends skill buff duration.'],
+          // Cospre & Wing (4)
+          [20, 810164000, 'Dragons Wing', 4, 499, 1, 'Grants bonus HP, AC or EXP.'],
+          [21, 800180000, 'Valkyrie Armor Certificate', 4, 399, 1, 'Cospre armor (+HP / +AC).'],
+          [22, 814663000, 'War Tattoo Voucher [30D]', 4, 349, 1, 'Grants attack & defense bonus.'],
+          [23, 900386000, 'Oreads Voucher (30D)', 4, 399, 1, 'Auto-loot fairy (5m radius).'],
+          [24, 800450000, 'Automatic Pet Looting', 4, 249, 1, 'Pet auto looting voucher.'],
+          // Upgrade (5)
+          [25, 700002000, 'Trinas Piece', 5, 299, 1, 'Increases High Class upgrade rate.'],
+          [26, 379258000, 'Tears of Karivdis', 5, 299, 1, 'Increases Reverse upgrade rate.'],
+          [27, 379021000, 'Blessed Upgrade Scroll', 5, 20, 1, 'High class item upgrade scroll.'],
+          // Special (6)
+          [28, 800440000, 'Voucher for Magic Bag', 6, 199, 1, 'Adds 12 extra inventory slots.'],
+          [29, 800442000, 'VIP Vault Key [30days]', 6, 299, 1, 'Remote VIP warehouse access.'],
+          [30, 800360000, 'Nation Transfer', 6, 999, 1, 'Change your nation (Karus/El Morad).'],
+          [31, 800032000, 'Name Change Scroll', 6, 499, 1, 'Change your character name.'],
+          [32, 810594000, 'Gender Change', 6, 499, 1, 'Change character appearance/gender.'],
+          [33, 810163000, 'Menicias Official List', 6, 199, 1, 'Search merchant stalls anywhere.'],
+          [34, 800111000, 'Character Seal Scroll', 6, 1499, 1, 'Seal character into ring.'],
+          [35, 810323000, 'Clan Contribution Cert.', 6, 299, 1, 'Clan NP contribution scroll.'],
+          [36, 800021000, 'Teleportation Item', 6, 99, 1, 'Teleportation scroll.'],
         ];
-        const esyalar = HAM.filter(([, num]) => !!getItem(num)).map(([id, num, ad, fiyat, adet, aciklama]) => ({
-          id, k: id <= 2 ? 1 : id <= 4 || id >= 11 ? 2 : id <= 8 ? 3 : 4, num, ad, fiyat, adet, aciklama,
+        const esyalar = HAM.filter(([, num]) => !!getItem(num)).map(([id, num, k, fiyat, adet, aciklama]) => ({
+          id, k, num, ad: getItem(num)?.name || String(num), fiyat, adet, aciklama,
         }));
         return { data: { kategoriler: KATS, esyalar }, error: null };
       }

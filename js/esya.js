@@ -99,13 +99,24 @@ export function noahHtml(n, size = 20) {
   return `<span class="noah-fiyat"><i class="noah-ikon" style="width:${size}px;height:${size}px"></i><b>${Number(n || 0).toLocaleString('tr-TR')}</b> Noah</span>`;
 }
 export function iconHtml(it, size = 34) {
-  let i = META?.ikonlar?.[it?.ikon], a = META?.atlas;
-  // ek atlas (ikonlar-ek.webp): sonradan eklenen ikonlar (Nereids, Nereids Voucher…)
-  if (!(i >= 0) && META?.ek?.ikonlar?.[it?.ikon] >= 0) { i = META.ek.ikonlar[it.ikon]; a = META.ek; }
-  // deadsoft 2369 atlası (ikonlar-ds.webp): v2038'de olmayan ikonlar
-  if (!(i >= 0) && META?.ds?.ikonlar?.[it?.ikon] >= 0) { i = META.ds.ikonlar[it.ikon]; a = META.ds; }
-  // orijinal KO atlası (ikonlar-orj.webp): yeni orijinal eşyaların ikonları
-  if (!(i >= 0) && META?.orj?.ikonlar?.[it?.ikon] >= 0) { i = META.orj.ikonlar[it.ikon]; a = META.orj; }
+  let k = it?.ikon;
+  const bul = (key) => {
+    if (!key) return null;
+    if (META?.ikonlar?.[key] >= 0) return [META.ikonlar[key], META.atlas];
+    if (META?.ek?.ikonlar?.[key] >= 0) return [META.ek.ikonlar[key], META.ek];
+    if (META?.ds?.ikonlar?.[key] >= 0) return [META.ds.ikonlar[key], META.ds];
+    if (META?.orj?.ikonlar?.[key] >= 0) return [META.orj.ikonlar[key], META.orj];
+    return null;
+  };
+  let hit = bul(k) || bul(it?.yaklasik);
+  if (!hit && it?.Num) {
+    const s = String(it.Num).padStart(9, '0');
+    const k1 = `${s[0]}_${s.slice(1, 5)}_${s.slice(5, 7)}_${s[7]}`;
+    const k2 = `${s[0]}_${s.slice(1, 5)}_${s[5]}0_0`;
+    const k3 = `${s[0]}_${s.slice(1, 5)}_00_0`;
+    hit = bul(k1) || bul(k2) || bul(k3);
+  }
+  const i = hit ? hit[0] : -1, a = hit ? hit[1] : null;
   if (!(i >= 0)) return `<span class="ko-yuva" style="width:${size}px;height:${size}px"><span class="ko-yuva-bos">${esc((KIND[it?.Kind] || '?').slice(0, 1))}</span></span>`;
   // KO ikon dokusu 64x64, resim sol üstteki 45x45 bölgede → o bölge yuvanın iç alanını tam doldursun.
   // (4.11) ölçüler yüzde: yuva CSS ile hangi boyuta getirilirse getirilsin (100%, 32px…) ikon kenarlara birebir oturur;
