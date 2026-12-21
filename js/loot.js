@@ -106,13 +106,7 @@ export async function startLoot({ sb, character, world, state, player, hud, came
     addEventListener('pointerup', (e) => {
       const d = surukle; surukle = null; if (!d) return;
       d.el.style.opacity = '';
-      if (!d.ghost) {
-        if (openId === d.id && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8) {
-          surukBitti = true; setTimeout(() => { surukBitti = false; }, 120);
-          take(d.i);
-        }
-        return;
-      }
+      if (!d.ghost) return;
       d.ghost.remove(); surukBitti = true; setTimeout(() => { surukBitti = false; }, 0);
       if (openId !== d.id) return;
       const hit = document.elementFromPoint(e.clientX, e.clientY);
@@ -198,10 +192,11 @@ export async function startLoot({ sb, character, world, state, player, hud, came
     if (kutu == null) return; hideTip();
     const id = kutu, b = boxes.get(id); if (!b) return;
     if (giris && b.row.items[i] !== giris) { i = b.row.items.indexOf(giris); if (i < 0) return; }
-    const key = id + ':' + (i === -1 ? 'g' : b.row.items[i]?.num + ':' + i); if (pending.has(key)) return; pending.add(key);
     const before = { gold: b.row.gold, items: b.row.items.slice() };
     const entry = i === -1 ? null : b.row.items[i];
+    if (i === -1 && !(b.row.gold > 0)) return;
     if (i !== -1 && !entry) return;
+    const key = id + ':' + (i === -1 ? 'g' : entry?.num + ':' + i); if (pending.has(key)) return; pending.add(key);
     if (i === -1) b.row.gold = 0; else b.row.items = b.row.items.map((x, k) => (k === i ? null : x));
     render();
     b.srv ||= before.items.slice();
@@ -222,7 +217,11 @@ export async function startLoot({ sb, character, world, state, player, hud, came
         // (3.11) KO: partide Noah üyelere seviyeyle orantılı bölünür → yalnız kendi payı yazılır, diğer üyelere bildirim
         const once = Number(state.combat?.stats?.gold);
         const pay = data.gold != null ? Number(data.gold) : (Number.isFinite(once) && data.total_gold != null ? Math.max(0, Number(data.total_gold) - once) : 0);
-        hud.info?.(`Picked up ${pay} Coins.`, 'drop'); state.combat?.applyStats?.({ gold: data.total_gold }); inv()?.stats?.(); dispatchEvent(new CustomEvent('ko-ganimet', { detail: { para: pay } }));
+        if (pay > 0) {
+          hud.info?.(`Picked up ${pay} Coins.`, 'drop');
+          dispatchEvent(new CustomEvent('ko-ganimet', { detail: { para: pay } }));
+        }
+        state.combat?.applyStats?.({ gold: data.total_gold }); inv()?.stats?.();
         if (state.parti?.partide) state.parti.yay?.('noah', {});
       } else {
         const baskasi = data.alici != null && Number(data.alici) !== Number(character.id);

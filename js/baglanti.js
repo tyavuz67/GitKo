@@ -17,12 +17,12 @@ export function initBaglanti({ sb, state, hud = null, pvp = false, onKopma = () 
     <circle class="bg-n" cx="12" cy="20" r="1.6" /><g class="bg-x"><path d="M15 3l7 7M22 3l-7 7" /></g></svg><b class="bg-fps">FPS: --</b>`;
   el.title = 'Connection';
   document.body.append(el);
-  // işlem bilgileri kutusunun hemen üstüne yerleşir (kutu ölçeklenebilir / taşınabilir → her saniye yeniden hesaplanır)
+  // Sağ üstte sakin alan (sunucu/mini harita şeridinin solunda, sohbet/bilgi kutularından ve mobil tuşlardan uzak)
   const yerlestir = () => {
-    const kutu = document.querySelector('.ko-info:not([hidden]), .ko-info-re:not([hidden]), #bilgi-mesajlar');
-    const r = kutu?.getBoundingClientRect();
-    if (r && r.width > 0) { el.style.left = 'auto'; el.style.right = Math.max(4, Math.round(innerWidth - r.right + 4)) + 'px'; el.style.top = Math.round(r.top - 24) + 'px'; el.style.bottom = 'auto'; }   // kutunun sağ üst köşesi (ekranın sağı)
-    else { el.style.right = '8px'; el.style.bottom = '250px'; el.style.left = 'auto'; el.style.top = 'auto'; }
+    el.style.left = 'auto';
+    el.style.bottom = 'auto';
+    el.style.top = 'max(8px, env(safe-area-inset-top))';
+    el.style.right = 'max(185px, calc(185px + env(safe-area-inset-right)))';
   };
 
   // ---- FPS

@@ -1610,10 +1610,14 @@
         const pnum = Number(args.p_num);
         if (pnum === -1) {
           const amt = Number(box.gold) || 0;
+          if (amt <= 0) {
+            if (!box.items.some(Boolean)) { lootBoxes.delete(box.id); emitPgChange('loot_boxes', 'DELETE', null, box); }
+            return { data: { ok: false, reason: 'Coins already taken.' }, error: null };
+          }
           box.gold = 0;
           ch.gold = (Number(ch.gold) || 0) + amt;
           saveStore();
-          if (!box.gold && !box.items.length) { lootBoxes.delete(box.id); emitPgChange('loot_boxes', 'DELETE', null, box); }
+          if (!box.gold && !box.items.some(Boolean)) { lootBoxes.delete(box.id); emitPgChange('loot_boxes', 'DELETE', null, box); }
           return { data: { ok: true, gold: amt, total_gold: ch.gold }, error: null };
         }
         const idx = box.items.findIndex((x) => x && Number(x.num) === pnum);
