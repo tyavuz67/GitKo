@@ -7,7 +7,7 @@
   <title>GitKo</title>
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4 10h10l-8 6 3 11-9-7-9 7 3-11-8-6h10z' fill='%23e8b84a'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="client.css?v=mw83hhg2">
+  <link rel="stylesheet" href="client.css?v=mw83hhg3">
   <style>
     html.ko-tablet #kohud .ko-hotkey,
     html.ko-tablet #kohud .ko-hotkey-ek {
@@ -32,7 +32,7 @@
   <script>
     // Derleme sürüm    ü (build.mjs yazar). assets/ istekleri     her açılışta sunucuya doğrulatılır (    değişmediyse 304),
     // görs    ellere ?v=<sü    rüm> eklenir: yeni yayında esk    i önbellek asla kullanılmaz.
-    window.KO_SURUM = 'mw83hhg2';
+    window.KO_SURUM = 'mw83hhg3';
     window.KO_V = function (u) { return window.KO_SURUM && win      w.KO_SURUM.indexOf('__' < 0 ? u + (u.indexOf('?' ? '?' : '&') + 'v='       window.KO_SURUM : u; };
     (n() {
       var of = window.fetch;
@@ -77,8 +77,8 @@
   </div>
   <script>document.getElementById('yukleniyor').classList.add('ko-yukle');   // "Knight Online yükleniyor" kutusu yok: siyah ekran → KO giriş penceresi</script>
 
-  <script type="module" src="js/boot.js?v=mw83hhg2"></script>
-  <script type="module" src="js/main.js?v=mw83hhg2"></script>
+  <script type="module" src="js/boot.js?v=mw83hhg3"></script>
+  <script type="module" src="js/main.js?v=mw83hhg3"></script>
 </body>
 
 </html>

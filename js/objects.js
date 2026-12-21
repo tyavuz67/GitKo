@@ -71,7 +71,7 @@ export async function loadObjects(base, renderer, onProgress = () => {}) {
     const texMeta = gm.tex >= 0 ? meta.textures[gm.tex] : null;
     const f = gm.flags;
     const color = new THREE.Color().setRGB(Math.min(1, gm.diffuse[0]), Math.min(1, gm.diffuse[1]), Math.min(1, gm.diffuse[2]), THREE.SRGBColorSpace);
-    const params = { map, color, side: f & RF.DOUBLE ? THREE.DoubleSide : THREE.FrontSide, fog: !(f & RF.NOFOG) };
+    const params = { map, color, side: THREE.DoubleSide, fog: !(f & RF.NOFOG) };
     if (f & RF.ALPHA) {
       // KO CN3SPart / N3AlphaPrimitiveManager: alfa karışımlı parça da Z yazar (yalnız RF_NOTZWRITE yazmaz); şeffaf texeller atılır (ALPHATEST).
       // Önceden hepsi depthWrite kapalıydı → InstancedMesh örnekleri arası sıralama yapılamadığından uzak kubbe / ağaç yakındakinin önüne çiziliyordu (Moradon "yırtılma").

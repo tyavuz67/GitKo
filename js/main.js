@@ -563,7 +563,7 @@ canvas.addEventListener('touchmove', (e) => {
     touchState.x = t.clientX; touchState.y = t.clientY;
     touchState.moved += Math.abs(dx) + Math.abs(dy);
     if (touchState.moved > 5) {
-      state.camYaw -= dx * 0.007 * Math.max(0.2, (Number(window.koSecenek?.fareHiz) || 5) / 5);
+      state.camYaw += dx * 0.007 * Math.max(0.2, (Number(window.koSecenek?.fareHiz) || 5) / 5);
       state.camPitch = THREE.MathUtils.clamp(state.camPitch + dy * 0.005, 0.05, 1.4);
     }
   }

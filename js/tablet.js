@@ -849,15 +849,64 @@ function aracCubuguOlustur() {
   return bar;
 }
 
+function altBarOlustur() {
+  let bar = document.getElementById('ko-myko-altbar');
+  if (bar) return bar;
+  bar = document.createElement('div');
+  bar.id = 'ko-myko-altbar';
+  bar.innerHTML = `
+    <div class="mbar-grup">
+      <button type="button" data-m="u">Character</button>
+      <button type="button" data-m="m">Map</button>
+      <button type="button" data-m="k">Skills</button>
+      <button type="button" data-m="c">Sit</button>
+    </div>
+    <div class="mbar-orta">GitKo</div>
+    <div class="mbar-grup">
+      <button type="button" data-m="town">Town</button>
+      <button type="button" data-m="pus">P.U.S</button>
+      <button type="button" data-m="i">Inventory</button>
+      <button type="button" data-m="p">Party</button>
+      <button type="button" data-m="exit">Exit</button>
+    </div>
+  `;
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-m]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const m = b.dataset.m;
+    if (m === 'u') tusGonder('KeyU', 'u');
+    else if (m === 'm') tusGonder('KeyM', 'm');
+    else if (m === 'k') tusGonder('KeyK', 'k');
+    else if (m === 'c') tusGonder('KeyC', 'c');
+    else if (m === 'i') tusGonder('KeyI', 'i');
+    else if (m === 'p') tusGonder('KeyP', 'p');
+    else if (m === 'pus') window.dispatchEvent(new CustomEvent('ko-pus-ac'));
+    else if (m === 'town') {
+      const inp = document.getElementById('sohbet-giris');
+      if (inp) {
+        inp.value = '/town';
+        inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', bubbles: true }));
+      }
+    } else if (m === 'exit') {
+      tabletUygula({ state: aktifState || undefined, hud: aktifHud || undefined, acik: false });
+    }
+  });
+  document.body.append(bar);
+  return bar;
+}
+
 function arayuzleriGuncelle(acik, iceride) {
   const goster = Boolean(acik && iceride);
   const pad = mobilPadOlustur();
   const joy = joystickOlustur();
   const arac = aracCubuguOlustur();
+  const altBar = altBarOlustur();
 
   pad.style.display = goster ? 'flex' : 'none';
   joy.style.display = goster ? 'flex' : 'none';
   arac.style.display = goster ? 'flex' : 'none';
+  altBar.style.display = goster ? 'flex' : 'none';
 
   if (goster) {
     slotlariSenkronla();

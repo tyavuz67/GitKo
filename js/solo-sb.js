@@ -182,6 +182,7 @@
   }
 
   const PUS_EXTRA = {
+    // PUS Premiums & Scrolls & Cospre & Special
     399281685: { num: 399281685, name: 'DC Premium', kind: 255, slot: 0, icon_key: '3_9928_10_0', countable: 0, duration: 1, item_type: 4 },
     399282686: { num: 399282686, name: 'EXP Premium', kind: 255, slot: 0, icon_key: '3_9928_20_0', countable: 0, duration: 1, item_type: 4 },
     399292764: { num: 399292764, name: 'WAR Premium', kind: 255, slot: 0, icon_key: '3_9929_20_0', countable: 0, duration: 1, item_type: 4 },
@@ -194,18 +195,37 @@
     379258000: { num: 379258000, name: 'Tears of Karivdis', kind: 98, slot: 0, icon_key: '3_7925_80_0', countable: 1, duration: 1, item_type: 5 },
     800442000: { num: 800442000, name: 'VIP Vault Key [30days]', kind: 255, slot: 0, icon_key: '8_0044_20_0', countable: 0, duration: 1, item_type: 4 },
     800440000: { num: 800440000, name: 'Voucher for Magic Bag', kind: 172, slot: 0, icon_key: '8_0044_00_0', countable: 0, duration: 1, item_type: 4 },
-    900386000: { num: 900386000, name: 'Oreads Voucher (30 days)', kind: 170, slot: 0, icon_key: '9_0038_60_0', countable: 0, duration: 1, item_type: 4 },
-    800450000: { num: 800450000, name: 'Voucher for Automatic Pet Looting', kind: 170, slot: 0, icon_key: '8_0045_00_0', countable: 0, duration: 1, item_type: 4 },
+    900386000: { num: 900386000, name: 'Oreads Voucher (30D)', kind: 170, slot: 0, icon_key: '9_0038_60_0', countable: 0, duration: 1, item_type: 4 },
+    900387000: { num: 900387000, name: 'Dryad Voucher (30D)', kind: 170, slot: 0, icon_key: '9_0038_60_0', countable: 0, duration: 1, item_type: 4 },
+    800450000: { num: 800450000, name: 'Automatic Pet Looting', kind: 170, slot: 0, icon_key: '8_0045_00_0', countable: 0, duration: 1, item_type: 4 },
     810164000: { num: 810164000, name: 'Dragons Wing', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4 },
-    814663000: { num: 814663000, name: 'War Tattoo Voucher [30Days]', kind: 171, slot: 0, icon_key: '8_1466_30_0', countable: 0, duration: 1, item_type: 4 },
+    810165000: { num: 810165000, name: 'Hero Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4 },
+    810166000: { num: 810166000, name: 'Alencia Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4 },
+    814663000: { num: 814663000, name: 'War Tattoo Voucher [30D]', kind: 171, slot: 0, icon_key: '8_1466_30_0', countable: 0, duration: 1, item_type: 4 },
     800180000: { num: 800180000, name: 'Valkyrie Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
+    800181000: { num: 800181000, name: 'Valkyrie Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
+    800182000: { num: 800182000, name: 'Gryphon Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
+    800183000: { num: 800183000, name: 'Bahamut Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4 },
+    800184000: { num: 800184000, name: 'Dual Pathos Glove', kind: 171, slot: 0, icon_key: '8_0011_00_0', countable: 0, duration: 1, item_type: 4 },
     800076000: { num: 800076000, name: 'Scroll of Armor 350', kind: 250, slot: 0, icon_key: '8_0007_60_0', countable: 1, duration: 30, item_type: 5 },
     800078000: { num: 800078000, name: '2000 Health+ Scroll', kind: 250, slot: 0, icon_key: '8_0007_80_0', countable: 1, duration: 30, item_type: 5 },
     810116000: { num: 810116000, name: 'MP Maestro Voucher', kind: 97, slot: 0, icon_key: '8_1011_60_0', countable: 0, duration: 1, item_type: 4 },
+    810117000: { num: 810117000, name: 'HP Maestro Voucher', kind: 97, slot: 0, icon_key: '8_1011_60_0', countable: 0, duration: 1, item_type: 4 },
     800111000: { num: 800111000, name: 'Character Seal Scroll', kind: 253, slot: 0, icon_key: '8_0011_10_0', countable: 1, duration: 1, item_type: 4 },
-    810163000: { num: 810163000, name: 'Menicias Official List (30Days)', kind: 255, slot: 0, icon_key: '8_1016_30_0', countable: 0, duration: 1, item_type: 4 },
+    810163000: { num: 810163000, name: 'Menicias Official List', kind: 255, slot: 0, icon_key: '8_1016_30_0', countable: 0, duration: 1, item_type: 4 },
     810594000: { num: 810594000, name: 'Gender Change', kind: 250, slot: 0, icon_key: '8_1059_40_0', countable: 1, duration: 1, item_type: 4 },
-    810323000: { num: 810323000, name: 'Clan Contribution Certificate', kind: 255, slot: 0, icon_key: '8_1032_30_0', countable: 1, duration: 1, item_type: 4 },
+    810323000: { num: 810323000, name: 'Clan Contribution Cert.', kind: 255, slot: 0, icon_key: '8_1032_30_0', countable: 1, duration: 1, item_type: 4 },
+    // Custom +8 Weapons / Shields & +1 Accessories for Moradon 1-Coin NPC
+    910181008: { num: 910181008, name: 'Scorching Staff (+8)', kind: 110, slot: 3, damage: 131, delay: 195, range: 10, weight: 35, duration: 14000, req_level: 70, req_intel: 160, req_cha: 112, fire_damage: 96, item_type: 4, icon_key: '1_8950_10_0' },
+    910182008: { num: 910182008, name: 'Chaotic Staff (+8)', kind: 110, slot: 3, damage: 131, delay: 195, range: 10, weight: 35, duration: 14000, req_level: 70, req_intel: 160, req_cha: 112, lightning_damage: 96, item_type: 4, icon_key: '1_8950_40_0' },
+    910183008: { num: 910183008, name: 'Elysium (+8)', kind: 110, slot: 3, damage: 126, delay: 195, range: 10, weight: 35, duration: 14000, req_level: 70, req_intel: 160, req_cha: 112, fire_damage: 88, item_type: 4, icon_key: '1_8910_20_0' },
+    910184008: { num: 910184008, name: 'Garp (+8)', kind: 110, slot: 3, damage: 126, delay: 195, range: 10, weight: 35, duration: 14000, req_level: 70, req_intel: 160, req_cha: 112, lightning_damage: 88, item_type: 4, icon_key: '1_8930_20_0' },
+    910185008: { num: 910185008, name: 'Oasis Staff (+8)', kind: 110, slot: 3, damage: 131, delay: 195, range: 10, weight: 35, duration: 14000, req_level: 70, req_intel: 160, req_cha: 112, ice_damage: 96, item_type: 4, icon_key: '1_8920_20_0' },
+    910171008: { num: 910171008, name: 'Scorpion Shield (+8)', kind: 60, slot: 2, delay: 100, range: 20, weight: 65, duration: 14000, ac: 195, req_level: 65, req_str: 90, fire_r: 30, cold_r: 30, lightning_r: 30, poison_r: 30, item_type: 4, icon_key: '1_7910_20_0' },
+    910172008: { num: 910172008, name: 'Dread Shield (+8)', kind: 60, slot: 2, delay: 100, range: 20, weight: 70, duration: 16000, ac: 235, req_level: 70, req_str: 90, fire_r: 35, cold_r: 35, lightning_r: 35, magic_r: 20, item_type: 4, icon_key: '1_7920_20_0' },
+    933001001: { num: 933001001, name: "Hero's Valor(+1)", kind: 93, slot: 12, delay: 100, range: 10, duration: 1, ac: 25, req_level: 1, item_type: 4, str_b: 12, sta_b: 10, max_hp_b: 120, fire_r: 18, cold_r: 18, lightning_r: 18, icon_key: '3_3011_20_0' },
+    931001001: { num: 931001001, name: "Minotaur's Earring(+1)", kind: 91, slot: 10, delay: 100, range: 10, duration: 1, ac: 18, req_level: 1, item_type: 4, str_b: 12, max_hp_b: 150, fire_r: 15, lightning_r: 15, icon_key: '3_1031_00_0' },
+    931002001: { num: 931002001, name: 'Priest Earring(+1)', kind: 91, slot: 10, delay: 100, range: 10, duration: 1, ac: 18, req_level: 1, item_type: 4, sta_b: 10, intel_b: 10, max_hp_b: 120, fire_r: 15, cold_r: 15, lightning_r: 15, icon_key: '3_1031_00_0' },
   };
   function getItem(num) {
     if (!DATA || !num) return null;
@@ -1678,14 +1698,34 @@
         const npcId = Number(args.p_npc);
         if (npcId === 900099) {
           const GEAR8 = [
-            // Warrior Chitin Shell (+8) + Weapons
-            206001008, 206002008, 206003008, 206004008, 206005008, 156210008, 146210008,
-            // Rogue Chitin Shell (+8) + Weapons
-            246001008, 246002008, 246003008, 246004008, 246005008, 111210008, 111110008, 168410008,
-            // Mage Complete (+8) + Staff
-            266001008, 266002008, 266003008, 266004008, 266005008, 181110008,
-            // Priest Chitin Shell (+8) + Weapons
-            286001008, 286002008, 286003008, 286004008, 286005008, 146210008,
+            // Warrior FP (+8), Chitin (+8), Shell (+8)
+            204001008, 204002008, 204003008, 204004008, 204005008,
+            205001008, 205002008, 205003008, 205004008, 205005008,
+            206001008, 206002008, 206003008, 206004008, 206005008,
+            // Rogue FP (+8), Chitin (+8), Shell (+8)
+            244001008, 244002008, 244003008, 244004008, 244005008,
+            245001008, 245002008, 245003008, 245004008, 245005008,
+            246001008, 246002008, 246003008, 246004008, 246005008,
+            // Mage Paper (+9), Crimson (+9), Complete Shell (+8)
+            261001009, 261002009, 261003009, 261004009, 261005009,
+            265001009, 265002009, 265003009, 265004009, 265005009,
+            266001008, 266002008, 266003008, 266004008, 266005008,
+            // Priest Paper (+9), FP (+8), Chitin (+8), Shell (+8)
+            281001009, 281002009, 281003009, 281004009, 281005009,
+            284001008, 284002008, 284003008, 284004008, 284005008,
+            285001008, 285002008, 285003008, 285004008, 285005008,
+            286001008, 286002008, 286003008, 286004008, 286005008,
+            // Weapons (+8)
+            111210008, 119101208, 156210008, 146210008, 149101228,
+            180110008, 189101308, 910181008, 180110288, 910182008,
+            189301278, 910183008, 910184008, 189201268, 910185008, 181110008,
+            // Shields (+8)
+            910171008, 910172008,
+            // Accessories (+1)
+            330110301, 330150321, 933001001, 310410241, 310310401,
+            310310431, 310310421, 931002001, 931001001, 310410261,
+            310610271, 310510291, 320310411, 320110311, 320610341,
+            320510351, 320510381, 320510331, 340610371, 340410391, 340410451,
             // Potions & Scrolls
             389010000, 389016000, 379021000, 379016000, 391010000,
           ].filter((n) => !!getItem(n));
@@ -2205,39 +2245,48 @@
           [8, 810378000, 'Spirit of Genie (10ea)', 2, 149, 1, 'Auto hunting assistant (10 uses).'],
           [9, 810227000, 'Genie Hammer', 2, 99, 1, 'Repairs your armor and weapons automatically.'],
           [10, 810116000, 'MP Maestro Voucher', 2, 249, 1, 'Unlimited MP potion usage.'],
-          [11, 389010000, 'Holy Water (HP)', 2, 5, 50, 'Restores HP.'],
-          [12, 389016000, 'Potion of Spirit (MP)', 2, 5, 50, 'Restores MP.'],
+          [11, 810117000, 'HP Maestro Voucher', 2, 249, 1, 'Unlimited HP potion usage.'],
+          [12, 389010000, 'Holy Water (HP)', 2, 5, 50, 'Restores HP.'],
+          [13, 389016000, 'Potion of Spirit (MP)', 2, 5, 50, 'Restores MP.'],
           // Scrolls (3)
-          [13, 800078000, '2000 Health+ Scroll', 3, 249, 1, 'Increases Max HP by 2000.'],
-          [14, 800076000, 'Scroll of Armor 350', 3, 249, 1, 'Increases Defense by 350.'],
-          [15, 800010000, 'Scroll of Armor 300', 3, 199, 1, 'Increases Defense by 300.'],
-          [16, 800014000, 'Attack Damage+ Scroll', 3, 199, 1, 'Increases Attack Power by 20%.'],
-          [17, 800015000, 'Speed+ Potion', 3, 129, 1, 'Increases movement speed (Swift).'],
-          [18, 800005000, 'DEX+ Scroll (Stat)(L)', 3, 99, 1, 'Increases Dexterity stat.'],
-          [19, 800022000, 'Duration Item', 3, 149, 1, 'Extends skill buff duration.'],
+          [14, 800078000, '2000 Health+ Scroll', 3, 249, 1, 'Increases Max HP by 2000.'],
+          [15, 800076000, 'Scroll of Armor 350', 3, 249, 1, 'Increases Defense by 350.'],
+          [16, 800010000, 'Scroll of Armor 300', 3, 199, 1, 'Increases Defense by 300.'],
+          [17, 800014000, 'Attack Damage+ Scroll', 3, 199, 1, 'Increases Attack Power by 20%.'],
+          [18, 800015000, 'Speed+ Potion', 3, 129, 1, 'Increases movement speed (Swift).'],
+          [19, 800005000, 'DEX+ Scroll (Stat)(L)', 3, 99, 1, 'Increases Dexterity stat.'],
+          [20, 800022000, 'Duration Item', 3, 149, 1, 'Extends skill buff duration.'],
           // Cospre & Wing (4)
-          [20, 810164000, 'Dragons Wing', 4, 499, 1, 'Grants bonus HP, AC or EXP.'],
           [21, 800180000, 'Valkyrie Armor Certificate', 4, 399, 1, 'Cospre armor (+HP / +AC).'],
-          [22, 814663000, 'War Tattoo Voucher [30D]', 4, 349, 1, 'Grants attack & defense bonus.'],
-          [23, 900386000, 'Oreads Voucher (30D)', 4, 399, 1, 'Auto-loot fairy (5m radius).'],
-          [24, 800450000, 'Automatic Pet Looting', 4, 249, 1, 'Pet auto looting voucher.'],
+          [22, 800181000, 'Valkyrie Helmet Certificate', 4, 299, 1, 'Cospre helmet (+HP / +AC).'],
+          [23, 800182000, 'Gryphon Armor Certificate', 4, 399, 1, 'Gryphon armor (+HP / +AC).'],
+          [24, 800183000, 'Bahamut Armor Certificate', 4, 399, 1, 'Bahamut armor (+HP / +AC).'],
+          [25, 800184000, 'Dual Pathos Glove', 4, 299, 1, 'Attack / Defense Pathos gloves.'],
+          [26, 810164000, 'Dragons Wing', 4, 499, 1, 'Grants bonus HP, AC or EXP.'],
+          [27, 810165000, 'Hero Wing [30Days]', 4, 499, 1, 'Hero Wing (+HP / +AC / +EXP).'],
+          [28, 810166000, 'Alencia Wing [30Days]', 4, 499, 1, 'Alencia Wing (+HP / +AC).'],
+          [29, 814663000, 'War Tattoo Voucher [30D]', 4, 349, 1, 'Grants attack & defense bonus.'],
+          [30, 900386000, 'Oreads Voucher (30D)', 4, 399, 1, 'Auto-loot fairy (5m radius).'],
+          [31, 900387000, 'Dryad Voucher (30D)', 4, 399, 1, 'Auto-loot fairy (+Noah & Drop).'],
+          [32, 800450000, 'Automatic Pet Looting', 4, 249, 1, 'Pet auto looting voucher.'],
           // Upgrade (5)
-          [25, 700002000, 'Trinas Piece', 5, 299, 1, 'Increases High Class upgrade rate.'],
-          [26, 379258000, 'Tears of Karivdis', 5, 299, 1, 'Increases Reverse upgrade rate.'],
-          [27, 379021000, 'Blessed Upgrade Scroll', 5, 20, 1, 'High class item upgrade scroll.'],
+          [33, 700002000, 'Trinas Piece', 5, 299, 1, 'Increases High Class upgrade rate.'],
+          [34, 379258000, 'Tears of Karivdis', 5, 299, 1, 'Increases Reverse upgrade rate.'],
+          [35, 379021000, 'Blessed Upgrade Scroll', 5, 20, 1, 'High class item upgrade scroll.'],
+          [36, 379016000, 'Blessed Elemental Scroll', 5, 20, 1, 'Elemental upgrade scroll.'],
           // Special (6)
-          [28, 800440000, 'Voucher for Magic Bag', 6, 199, 1, 'Adds 12 extra inventory slots.'],
-          [29, 800442000, 'VIP Vault Key [30days]', 6, 299, 1, 'Remote VIP warehouse access.'],
-          [30, 800360000, 'Nation Transfer', 6, 999, 1, 'Change your nation (Karus/El Morad).'],
-          [31, 800032000, 'Name Change Scroll', 6, 499, 1, 'Change your character name.'],
-          [32, 810594000, 'Gender Change', 6, 499, 1, 'Change character appearance/gender.'],
-          [33, 810163000, 'Menicias Official List', 6, 199, 1, 'Search merchant stalls anywhere.'],
-          [34, 800111000, 'Character Seal Scroll', 6, 1499, 1, 'Seal character into ring.'],
-          [35, 810323000, 'Clan Contribution Cert.', 6, 299, 1, 'Clan NP contribution scroll.'],
-          [36, 800021000, 'Teleportation Item', 6, 99, 1, 'Teleportation scroll.'],
+          [37, 800440000, 'Voucher for Magic Bag', 6, 199, 1, 'Adds 12 extra inventory slots.'],
+          [38, 800442000, 'VIP Vault Key [30days]', 6, 299, 1, 'Remote VIP warehouse access.'],
+          [39, 800360000, 'Nation Transfer', 6, 999, 1, 'Change your nation (Karus/El Morad).'],
+          [40, 800032000, 'Name Change Scroll', 6, 499, 1, 'Change your character name.'],
+          [41, 810594000, 'Gender Change', 6, 499, 1, 'Change character appearance/gender.'],
+          [42, 810163000, 'Menicias Official List', 6, 199, 1, 'Search merchant stalls anywhere.'],
+          [43, 800111000, 'Character Seal Scroll', 6, 1499, 1, 'Seal character into ring.'],
+          [44, 810323000, 'Clan Contribution Cert.', 6, 299, 1, 'Clan NP contribution scroll.'],
+          [45, 800021000, 'Teleportation Item', 6, 99, 1, 'Teleportation scroll.'],
         ];
-        const esyalar = HAM.filter(([, num]) => !!getItem(num)).map(([id, num, k, fiyat, adet, aciklama]) => ({
-          id, k, num, ad: getItem(num)?.name || String(num), fiyat, adet, aciklama,
+        const esyalar = HAM.filter(([, num]) => !!getItem(num)).map(([id, num, ad, k, fiyat, adet, aciklama]) => ({
+          id, k, num, ad: getItem(num)?.name || ad || String(num), fiyat, adet, aciklama,
         }));
         return { data: { kategoriler: KATS, esyalar }, error: null };
       }
