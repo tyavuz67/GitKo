@@ -136,22 +136,8 @@ function hbYerlestir(yatay) {
 }
 addEventListener('resize', () => { hbYon = null; });
 function hudCiz() {
-  sonDurum ||= globalThis.koSonDurum || null;   // modül ilk durum olayından sonra yüklendiyse çubuk yine görünür
-  if (!hb) { if (s.hpAcik === false || !sonDurum) return; hudKur(); }
-  hb.hidden = s.hpAcik === false || !sonDurum;
-  const yatay = s.hpYon === 'h';
-  hb.classList.toggle('khc-yatay', yatay); hb.classList.toggle('khc-acik', s.hpKilit === false);
-  if (!sonDurum) return;
-  const S = sonDurum, hp = Math.max(0, Math.min(1, (S.hp || 0) / (S.max_hp || 1))), mp = Math.max(0, Math.min(1, (S.mp || 0) / (S.max_mp || 1)));
-  hpGecik = hp >= hpGecik ? hp : Math.max(hp, hpGecik - 0.02);
-  hb.title = s.hpIpucu === false ? '' : `HP ${Number(S.hp || 0).toLocaleString('en-US')} / ${Number(S.max_hp || 0).toLocaleString('en-US')}\nMP ${Number(S.mp || 0).toLocaleString('en-US')} / ${Number(S.max_mp || 0).toLocaleString('en-US')}`;
-  const L = HL;
-  if (!L || HLK !== (s.hpOrijinal ? 're_uisubhpbar_original' : 're_uisubhpbar_2020')) { hudKatman(!!s.hpOrijinal).then((x) => { if (x) { hbYon = null; hudCiz(); } }); if (!L) return; }
-  L.show('group_ver', !yatay); L.show('group_hor', yatay);
-  const yk = (yatay ? 'h' : 'v') + (s.hpKilit === false ? 'a' : '');
-  if (hbYon !== yk && !hb.hidden) { hbYon = yk; hbYerlestir(yatay); }
-  const y = yatay ? 'hor' : 'ver';
-  L.progress(`pro_${y}Hp`, hp); L.progress(`pro_${y}Hpad`, hpGecik); L.progress(`pro_${y}Mp`, mp);
+  if (hb) { hb.remove(); hb = null; }
+  return;
 }
 addEventListener('ko-durum', (e) => { sonDurum = e.detail; hudCiz(); });
 setInterval(hudCiz, 250);

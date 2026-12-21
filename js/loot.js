@@ -10,7 +10,7 @@ const CHEST = 'npc_30302';   // KO "Treasure Chest" görünümü
 
 export async function startLoot({ sb, character, world, state, player, hud, camera, canvas, inv }) {
   const zone = character.zone || 'moradon';
-  await loadMeta().catch(() => {});
+  await loadMeta().catch(() => { });
   const boxes = new Map();   // id → {row, obj}
   const group = new THREE.Group(); group.name = 'sandiklar'; world.add(group);
   const itemCache = new Map();
@@ -19,7 +19,7 @@ export async function startLoot({ sb, character, world, state, player, hud, came
     const g = new THREE.Group();
     const hit = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.9, 0.8), new THREE.MeshBasicMaterial({ visible: false }));
     hit.position.y = 0.45; g.add(hit); g.userData.hit = hit;
-    if (hasNpc(CHEST)) createNpc(CHEST).then((m) => { if (m) { m.group.scale.setScalar(0.55); g.add(m.group); g.userData.model = m; } }).catch(() => {});
+    if (hasNpc(CHEST)) createNpc(CHEST).then((m) => { if (m) { m.group.scale.setScalar(0.55); g.add(m.group); g.userData.model = m; } }).catch(() => { });
     else {
       const b = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.6, 0.6), new THREE.MeshLambertMaterial({ color: 0x7a4a1c }));
       b.position.y = 0.3; g.add(b);
@@ -36,12 +36,14 @@ export async function startLoot({ sb, character, world, state, player, hud, came
     let x = at?.x ?? row.x, z = at?.z ?? row.z;
     // büyük yaratıklarda (Dragon Fossil, Dreadium…) sandık yerde kalan cesedin içinde kalıp görünmüyordu:
     // sandık cesedin kenarına, oyuncuya bakan yana konur (küçük moblarda yerinde)
-    { const n = row.mob_id != null ? (state.combat?.mobs?.get(row.mob_id) || state.combat?.mobs?.get(Number(row.mob_id))) : null;
+    {
+      const n = row.mob_id != null ? (state.combat?.mobs?.get(row.mob_id) || state.combat?.mobs?.get(Number(row.mob_id))) : null;
       let r = 0;
       if (n?.obj) { const b = new THREE.Box3().setFromObject(n.obj); if (isFinite(b.min.x)) r = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2; }
       else if (n?.t?.size) r = (n.t.size / 100) * 0.6;
       r = Math.min(6, r);
-      if (r > 0.7) { const dx = player.position.x - x, dz = player.position.z - z, L = Math.hypot(dx, dz) || 1; const k = Math.min(r + 0.4, Math.max(0, L - 1)); x += dx / L * k; z += dz / L * k; } }
+      if (r > 0.7) { const dx = player.position.x - x, dz = player.position.z - z, L = Math.hypot(dx, dz) || 1; const k = Math.min(r + 0.4, Math.max(0, L - 1)); x += dx / L * k; z += dz / L * k; }
+    }
     obj.position.set(x, state.heightAt(x, z), z); obj.rotation.y = Math.random() * 6.28;
     obj.userData.box = row.id; group.add(obj);
     // sandık düşme ışık efekti (30601) kapatıldı (istek)
@@ -58,9 +60,11 @@ export async function startLoot({ sb, character, world, state, player, hud, came
     const r = p.new; if (!r || r.zone !== zone) return;
     if (!boxes.has(r.id)) add(r); else { const bx = boxes.get(r.id); if (!pending.size) { bx.row = r; bx.srv = r.items.slice(); if (openId === r.id) render(); } }
   };
-  { const sc = sb.channel('sandik:' + zone);   // (4.11) yalnız bu bölge (sunucu filtresi); silmeler ayrı
+  {
+    const sc = sb.channel('sandik:' + zone);   // (4.11) yalnız bu bölge (sunucu filtresi); silmeler ayrı
     for (const ev of ['INSERT', 'UPDATE']) sc.on('postgres_changes', { event: ev, schema: 'public', table: 'loot_boxes', filter: `zone=eq.${zone}` }, sandikRt);
-    sc.on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'loot_boxes' }, sandikRt).subscribe(); }
+    sc.on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'loot_boxes' }, sandikRt).subscribe();
+  }
   // süresi dolanlar
   setInterval(() => { for (const [id, b] of boxes) if (new Date(b.row.expires_at).getTime() < Date.now()) remove(id); }, 3000);
 
@@ -113,7 +117,7 @@ export async function startLoot({ sb, character, world, state, player, hud, came
       if (openId !== d.id) return;
       const hit = document.elementFromPoint(e.clientX, e.clientY);
       if (hit?.closest?.('[data-id="area_samma"]')) {
-        let kilit = false; try { kilit = localStorage.getItem('ko-cop-kapali') === '1'; } catch {}
+        let kilit = false; try { kilit = localStorage.getItem('ko-cop-kapali') === '1'; } catch { }
         if (kilit) { hud.notice?.('You cannot destroy the item since the trashbin is closed.', 'hata'); return; }
         const b = boxes.get(d.id), x = b?.row.items[d.i]; if (!x) return;
         const it = itemCache.get(x.num), ad = it?.strName || x.name || 'Item';
@@ -197,6 +201,7 @@ export async function startLoot({ sb, character, world, state, player, hud, came
     const key = id + ':' + (i === -1 ? 'g' : b.row.items[i]?.num + ':' + i); if (pending.has(key)) return; pending.add(key);
     const before = { gold: b.row.gold, items: b.row.items.slice() };
     const entry = i === -1 ? null : b.row.items[i];
+    if (i !== -1 && !entry) return;
     if (i === -1) b.row.gold = 0; else b.row.items = b.row.items.map((x, k) => (k === i ? null : x));
     render();
     b.srv ||= before.items.slice();
@@ -207,7 +212,7 @@ export async function startLoot({ sb, character, world, state, player, hud, came
       const si = b.srv.indexOf(entry);
       return srvSil(await sb.rpc('loot_cop', { p_char: character.id, p_box: id, p_idx: si, p_x: player.position.x, p_z: player.position.z }));
     }) : Promise.resolve(sb.rpc('loot_take_num', { p_char: character.id, p_box: id, p_num: i === -1 ? -1 : Number(entry?.num), p_x: player.position.x, p_z: player.position.z })).then(srvSil);
-    if (cop) queue = job.catch(() => {});
+    if (cop) queue = job.catch(() => { });
     try {
       const { data, error } = await job;
       if (error) throw error;
@@ -215,7 +220,8 @@ export async function startLoot({ sb, character, world, state, player, hud, came
       if (cop) hud.info?.(`${itemCache.get(entry?.num)?.strName || data.name} has been destroyed.`, 'hata');
       else if (i === -1) {
         // (3.11) KO: partide Noah üyelere seviyeyle orantılı bölünür → yalnız kendi payı yazılır, diğer üyelere bildirim
-        const once = Number(state.combat?.stats?.gold), pay = Number.isFinite(once) && data.total_gold != null ? Math.max(0, Number(data.total_gold) - once) : Number(data.gold);
+        const once = Number(state.combat?.stats?.gold);
+        const pay = data.gold != null ? Number(data.gold) : (Number.isFinite(once) && data.total_gold != null ? Math.max(0, Number(data.total_gold) - once) : 0);
         hud.info?.(`Picked up ${pay} Coins.`, 'drop'); state.combat?.applyStats?.({ gold: data.total_gold }); inv()?.stats?.(); dispatchEvent(new CustomEvent('ko-ganimet', { detail: { para: pay } }));
         if (state.parti?.partide) state.parti.yay?.('noah', {});
       } else {

@@ -83,13 +83,20 @@ export async function createMonster(key) {
 
 // NPC modelleri (NPC_Looks.tbl → tools/convert/npcs.js): Storage'daki npc/modeller.json + npc_<pid>.bin
 let NPC = null, NPC_BASE = '';
+const DEPO_ZONES = 'https://vnlevnlsyyqkofnplzdm.supabase.co/storage/v1/object/public/zones';
 export async function loadNpcMeta(base) {
   NPC_BASE = base;
-  const r = await fetch(`${base}/modeller.json${tazele()}`, { cache: 'no-cache' }).catch(() => null);   // Storage 1 sa önbellekler; her girişte doğrula
+  let r = await fetch(`${base}/modeller.json${tazele()}`, { cache: 'no-cache' }).catch(() => null);   // Storage 1 sa önbellekler; her girişte doğrula
+  if (!r?.ok && !/^https?:/.test(base)) {
+    NPC_BASE = `${DEPO_ZONES}/npc`;
+    r = await fetch(`${NPC_BASE}/modeller.json${tazele()}`, { cache: 'no-cache' }).catch(() => null);
+  }
   NPC = r?.ok ? await r.json() : null;
   // deadsoft modelleri (Storage zones/npcds: NPC-MODEL-PAKETI ile yüklenir) eski Storage kaydının yerine geçer
-  const ds = await fetch(`${base}ds/modeller.json${tazele()}`, { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
-  if (ds?.models) { NPC ||= { version: 1, models: {} }; for (const [k, m] of Object.entries(ds.models)) NPC.models[k] = { ...m, _base: `${base}ds`, _ver: ds.stamp }; }
+  const dsBase = /^https?:/.test(base) ? `${base}ds` : `${DEPO_ZONES}/npcds`;
+  let ds = await fetch(`${base}ds/modeller.json${tazele()}`, { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  if (!ds && !/^https?:/.test(base)) ds = await fetch(`${dsBase}/modeller.json${tazele()}`, { cache: 'no-cache' }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+  if (ds?.models) { NPC ||= { version: 1, models: {} }; const dUrl = !/^https?:/.test(base) ? dsBase : `${base}ds`; for (const [k, m] of Object.entries(ds.models)) NPC.models[k] = { ...m, _base: dUrl, _ver: ds.stamp }; }
   // sitedeki düzeltilmiş modeller (assets/npcek: oyuncu görünümlü NPC'ler — upc_* animasyonları) Storage kaydının yerine geçer
   const e = await fetch(window.KO_V ? window.KO_V(`${NPC_EK}/modeller.json`) : `${NPC_EK}/modeller.json`).then((x) => (x.ok ? x.json() : null)).catch(() => null);
   if (e?.models) { NPC ||= { version: 1, models: {} }; for (const [k, m] of Object.entries(e.models)) NPC.models[k] = { ...m, _base: NPC_EK, _ver: e.stamp }; }

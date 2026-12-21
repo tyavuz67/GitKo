@@ -1616,7 +1616,7 @@
           if (!box.gold && !box.items.length) { lootBoxes.delete(box.id); emitPgChange('loot_boxes', 'DELETE', null, box); }
           return { data: { ok: true, gold: amt, total_gold: ch.gold }, error: null };
         }
-        const idx = box.items.findIndex((x) => Number(x.num) === pnum);
+        const idx = box.items.findIndex((x) => x && Number(x.num) === pnum);
         if (idx < 0) return { data: { ok: false, reason: 'Item already taken.' }, error: null };
         const entry = box.items[idx];
         const it = getItem(entry.num);

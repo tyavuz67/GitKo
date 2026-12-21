@@ -5764,16 +5764,39 @@ html.ko-tablet #kohud .ko-hotkey-ek {
 /* Sağ üst araç düğmeleri (resimdeki gibi küçük yuvarlak altın simgeler) */
 #ko-tablet-arac {
   position: fixed;
-  top: max(68px, env(safe-area-inset-top));
+  top: max(92px, env(safe-area-inset-top));
   right: max(12px, env(safe-area-inset-right));
   z-index: 2147482000;
-  display: grid;
-  grid-template-columns: repeat(3, 38px);
-  gap: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
   pointer-events: auto;
   touch-action: manipulation;
 }
-#ko-tablet-arac button {
+#ko-tablet-arac .ko-arac-ic {
+  display: grid;
+  grid-template-columns: repeat(3, 38px);
+  gap: 6px;
+}
+#ko-tablet-arac.kapali .ko-arac-ic {
+  display: none;
+}
+#ko-arac-gizle {
+  all: unset;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(18, 14, 9, 0.9);
+  border: 1.5px solid #d4af4f;
+  color: #f7e4b2;
+  font: 700 11px/1 Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+#ko-tablet-arac .ko-arac-ic button {
   all: unset;
   box-sizing: border-box;
   width: 38px;
@@ -5789,8 +5812,74 @@ html.ko-tablet #kohud .ko-hotkey-ek {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-#ko-tablet-arac button:active { transform: scale(0.9); background: #c4982c; color: #1a1206; }
+#ko-tablet-arac .ko-arac-ic button:active { transform: scale(0.9); background: #c4982c; color: #1a1206; }
 #ko-tablet-arac svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+/* Slot silme (×) rozeti (kilit açıkken) */
+.ko-mp-sil {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  z-index: 6;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #b91c1c;
+  border: 1px solid #ffd58a;
+  color: #fff;
+  font: 800 12px/1 Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Soldaki dikey Can/Mana barını tamamen kaldır */
+.ko-hud-cubuk { display: none !important; }
+
+/* Sohbet & Bilgi kutuları: Gizle/Aç ve Küçült/Büyüt */
+.ko-kutu-gizli { display: none !important; }
+.ko-chat-re.ko-kutu-kucuk { transform: scale(0.72); transform-origin: bottom left; }
+.ko-info-re.ko-kutu-kucuk { transform: scale(0.72); transform-origin: bottom right; }
+.ko-kutu-kontrol {
+  position: absolute;
+  top: -22px;
+  right: 4px;
+  z-index: 20;
+  display: flex;
+  gap: 4px;
+  pointer-events: auto;
+}
+.ko-kutu-kontrol button {
+  all: unset;
+  box-sizing: border-box;
+  width: 22px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: rgba(16, 14, 10, 0.88);
+  border: 1px solid #b8913f;
+  color: #f6e7bd;
+  font: 700 12px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.ko-kutu-kontrol button:active { background: #b8913f; color: #1a1206; }
+.ko-kutu-ac {
+  position: fixed;
+  bottom: 42px;
+  z-index: 4150;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(16, 14, 10, 0.88);
+  border: 1px solid #b8913f;
+  color: #f6e7bd;
+  font: 700 11px/1.2 Arial, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.ko-kutu-ac-sohbet { left: 8px; }
+.ko-kutu-ac-bilgi { right: 8px; }
 
 html.ko-tablet-ui-gizli #ko-mobile-pad,
 html.ko-tablet-ui-gizli #ko-joy-alan { display: none !important; }
@@ -5802,8 +5891,9 @@ html.ko-tablet-ui-gizli #ko-tablet-arac button:not([data-a="ui"]):not([data-a="e
   #ko-joy-alan { width: 112px; height: 112px; left: max(10px, env(safe-area-inset-left)); bottom: max(42px, env(safe-area-inset-bottom)); }
   .ko-joy-dis { width: 100px; height: 100px; }
   .ko-joy-topuz { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
-  #ko-tablet-arac { grid-template-columns: repeat(3, 34px); gap: 5px; top: max(56px, env(safe-area-inset-top)); }
-  #ko-tablet-arac button { width: 34px; height: 34px; }
+  #ko-tablet-arac { top: max(76px, env(safe-area-inset-top)); }
+  #ko-tablet-arac .ko-arac-ic { grid-template-columns: repeat(3, 34px); gap: 5px; }
+  #ko-tablet-arac .ko-arac-ic button { width: 34px; height: 34px; }
 }
 @media (max-width: 720px), (max-height: 430px) {
   #ko-mobile-pad { --pad-scale: 0.7; bottom: max(32px, env(safe-area-inset-bottom)); }

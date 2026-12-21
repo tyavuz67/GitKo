@@ -58,12 +58,13 @@ const SVG_LOCK = `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height=
 const SVG_UNLOCK = `<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.6"/></svg>`;
 
 const padState = (() => {
-  const def = { locked: true, slotEsleme: [0, 1, 2, 3, 4, 5, 6, 7] };
+  const def = { locked: true, slotEsleme: [0, 1, 2, 3, 4, 5, 6, 7], pos: null, aracGizli: false };
   try {
     const raw = JSON.parse(localStorage.getItem(PAD_DEPO) || 'null');
     if (Array.isArray(raw?.slotEsleme) && raw.slotEsleme.length === 8) {
       const temiz = raw.slotEsleme.map((n, i) => (Number.isInteger(n) && n >= 0 && n <= 9 ? n : i));
-      return { locked: raw.locked ?? true, slotEsleme: temiz };
+      const pos = raw.pos && Number.isFinite(raw.pos.right) && Number.isFinite(raw.pos.bottom) ? raw.pos : null;
+      return { locked: raw.locked ?? true, slotEsleme: temiz, pos, aracGizli: Boolean(raw.aracGizli) };
     }
   } catch {}
   return def;
@@ -310,14 +311,15 @@ function slotlariSenkronla(zorla = false) {
 
   const ikonBoyut = 40;
   padSlotBtn.forEach((slotUi, idx) => {
-    const { gercekIdx, b } = bilgiler[idx];
-    const tusEtiket = gercekIdx === 9 ? '0' : String(gercekIdx + 1);
+    const { b } = bilgiler[idx];
+    const tusEtiket = String(idx + 1);
     slotUi.btn.classList.toggle('dolu', b.tur !== 'bos');
     slotUi.btn.classList.toggle('kapali', b.kapali || b.bosEsya);
-    slotUi.btn.dataset.gercek = String(gercekIdx);
+    slotUi.btn.dataset.gercek = String(bilgiler[idx].gercekIdx);
     slotUi.numEl.textContent = b.tur === 'bos' ? tusEtiket : '';
     slotUi.adetEl.textContent = b.adet;
     slotUi.adetEl.style.display = b.adet ? 'block' : 'none';
+    if (slotUi.silEl) slotUi.silEl.style.display = !padState.locked && b.tur !== 'bos' ? 'grid' : 'none';
 
     slotUi.ikonWrap.innerHTML = '';
     slotUi.ikonWrap.style.cssText = '';
@@ -364,14 +366,18 @@ function mobilPadOlustur() {
   pad = document.createElement('div');
   pad.id = 'ko-mobile-pad';
   pad.style.display = 'none';
+  if (padState.pos) {
+    pad.style.right = `${Math.max(4, Math.min(innerWidth - 180, padState.pos.right))}px`;
+    pad.style.bottom = `${Math.max(4, Math.min(innerHeight - 160, padState.pos.bottom))}px`;
+  }
   pad.innerHTML = `
-    <div class="ko-mp-ust">
+    <div class="ko-mp-ust" title="Kilit açıkken sürükleyip taşıyabilirsiniz">
       <div class="ko-mp-sayfa">
         <button type="button" id="ko-mp-onceki" aria-label="Önceki sayfa">◀</button>
         <span id="ko-mp-sayfa-no">1</span>
         <button type="button" id="ko-mp-sonraki" aria-label="Sonraki sayfa">▶</button>
       </div>
-      <button type="button" id="ko-mp-kilit" title="Yuvaları kilitle / yer değiştir">${SVG_LOCK}</button>
+      <button type="button" id="ko-mp-kilit" title="Yuvaları kilitle / düzenle">${SVG_LOCK}</button>
     </div>
     <div id="ko-mp-halka">
       <button type="button" id="ko-mp-atak" aria-label="Saldır (R)">${SVG_SWORDS}</button>
@@ -380,6 +386,33 @@ function mobilPadOlustur() {
     </div>
   `;
   document.body.append(pad);
+
+  // Kilit açıkken tüm skill barı sağa/sola/yukarı/aşağı sürükleme
+  let padDrag = null;
+  pad.addEventListener('pointerdown', (e) => {
+    if (padState.locked) return;
+    if (e.target.closest('button')) return;
+    e.preventDefault(); e.stopPropagation();
+    const cs = getComputedStyle(pad);
+    padDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, r: parseFloat(cs.right) || 10, b: parseFloat(cs.bottom) || 46 };
+    try { pad.setPointerCapture(e.pointerId); } catch {}
+  });
+  pad.addEventListener('pointermove', (e) => {
+    if (!padDrag || e.pointerId !== padDrag.id) return;
+    const dx = e.clientX - padDrag.x, dy = e.clientY - padDrag.y;
+    const nr = Math.max(4, Math.min(innerWidth - 180, padDrag.r - dx));
+    const nb = Math.max(4, Math.min(innerHeight - 160, padDrag.b - dy));
+    pad.style.right = `${nr}px`;
+    pad.style.bottom = `${nb}px`;
+    padState.pos = { right: nr, bottom: nb };
+  });
+  const padBitir = (e) => {
+    if (!padDrag || e.pointerId !== padDrag.id) return;
+    padDrag = null;
+    padKaydet();
+  };
+  pad.addEventListener('pointerup', padBitir);
+  pad.addEventListener('pointercancel', padBitir);
 
   pad.querySelector('#ko-mp-onceki').addEventListener('pointerdown', (e) => {
     e.preventDefault(); e.stopPropagation();
@@ -441,20 +474,33 @@ function mobilPadOlustur() {
     adetEl.className = 'ko-mp-adet';
     const bekEl = document.createElement('i');
     bekEl.className = 'ko-mp-bekleme';
-    btn.append(ikonWrap, numEl, bekEl, adetEl);
+    const silEl = document.createElement('span');
+    silEl.className = 'ko-mp-sil';
+    silEl.textContent = '×';
+    silEl.title = 'Skilli çıkar';
+    silEl.style.display = 'none';
+    silEl.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const gercekIdx = padState.slotEsleme[idx];
+      window.dispatchEvent(new CustomEvent('ko-kisayol-kaldir', { detail: { pg: sayfa, i: gercekIdx + 1 } }));
+      setTimeout(() => { sonImza = ''; slotlariSenkronla(true); }, 30);
+    });
+    btn.append(ikonWrap, numEl, bekEl, adetEl, silEl);
 
+    let basPos = null;
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault(); e.stopPropagation();
       btn.classList.add('basili');
       if (!padState.locked) {
         surukIdx = idx;
+        basPos = { x: e.clientX, y: e.clientY };
         return;
       }
       slotTetikle(padState.slotEsleme[idx]);
     });
     const temizle = (e) => {
       btn.classList.remove('basili');
-      if (padState.locked || surukIdx === null) return;
+      if (padState.locked || surukIdx === null) { basPos = null; return; }
       const tEl = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.ko-mp-slot');
       const tIdx = tEl ? Number(tEl.dataset.idx) : null;
       if (tIdx !== null && tIdx !== surukIdx) {
@@ -463,14 +509,20 @@ function mobilPadOlustur() {
         padKaydet();
         sonImza = '';
         slotlariSenkronla(true);
+      } else if (tIdx === null && basPos && Math.hypot(e.clientX - basPos.x, e.clientY - basPos.y) > 36) {
+        // Dışarı sürükleyip bırakınca skilli yuvadan çıkar
+        const gercekIdx = padState.slotEsleme[surukIdx];
+        window.dispatchEvent(new CustomEvent('ko-kisayol-kaldir', { detail: { pg: sayfa, i: gercekIdx + 1 } }));
+        setTimeout(() => { sonImza = ''; slotlariSenkronla(true); }, 30);
       }
       surukIdx = null;
+      basPos = null;
     };
     btn.addEventListener('pointerup', temizle);
-    btn.addEventListener('pointercancel', () => { btn.classList.remove('basili'); surukIdx = null; });
+    btn.addEventListener('pointercancel', () => { btn.classList.remove('basili'); surukIdx = null; basPos = null; });
 
     halka.append(btn);
-    padSlotBtn.push({ btn, ikonWrap, adetEl, bekEl, numEl, idx });
+    padSlotBtn.push({ btn, ikonWrap, adetEl, bekEl, numEl, silEl, idx });
   });
 
   return pad;
@@ -550,19 +602,29 @@ function aracCubuguOlustur() {
   bar = document.createElement('div');
   bar.id = 'ko-tablet-arac';
   bar.style.display = 'none';
+  bar.classList.toggle('kapali', padState.aracGizli);
   bar.innerHTML = `
-    <button type="button" data-a="cam" title="Kamera sıfırla / uzaklık">${SVG_CAM}</button>
-    <button type="button" data-a="sit" title="Otur / Kalk (C)">${SVG_SIT}</button>
-    <button type="button" data-a="run" title="Koş / Yürü (T)">${SVG_RUN}</button>
-    <button type="button" data-a="ui" title="Arayüzü gizle / göster">${SVG_EYE}</button>
-    <button type="button" data-a="full" title="Tam ekran">${SVG_FULL}</button>
-    <button type="button" data-a="exit" title="Tablet modunu kapat">${SVG_EXIT}</button>
+    <button type="button" id="ko-arac-gizle" data-a="toggle" title="Araç çubuğunu gizle / göster">${padState.aracGizli ? '◀' : '▶'}</button>
+    <div class="ko-arac-ic">
+      <button type="button" data-a="cam" title="Kamera sıfırla / uzaklık">${SVG_CAM}</button>
+      <button type="button" data-a="sit" title="Otur / Kalk (C)">${SVG_SIT}</button>
+      <button type="button" data-a="run" title="Koş / Yürü (T)">${SVG_RUN}</button>
+      <button type="button" data-a="ui" title="Arayüzü gizle / göster">${SVG_EYE}</button>
+      <button type="button" data-a="full" title="Tam ekran">${SVG_FULL}</button>
+      <button type="button" data-a="exit" title="Tablet modunu kapat">${SVG_EXIT}</button>
+    </div>
   `;
   bar.addEventListener('pointerdown', (e) => e.stopPropagation());
   bar.addEventListener('click', (e) => {
     const a = e.target.closest('button')?.dataset.a;
     if (!a) return;
-    if (a === 'sit') {
+    if (a === 'toggle') {
+      padState.aracGizli = !padState.aracGizli;
+      padKaydet();
+      bar.classList.toggle('kapali', padState.aracGizli);
+      const t = bar.querySelector('#ko-arac-gizle');
+      if (t) t.textContent = padState.aracGizli ? '◀' : '▶';
+    } else if (a === 'sit') {
       if (aktifState?.dinlen?.toggle) aktifState.dinlen.toggle();
       else tusGonder('KeyC', 'c');
     } else if (a === 'run') {
@@ -598,7 +660,7 @@ function arayuzleriGuncelle(acik, iceride) {
 
   pad.style.display = goster ? 'flex' : 'none';
   joy.style.display = goster ? 'flex' : 'none';
-  arac.style.display = goster ? 'grid' : 'none';
+  arac.style.display = goster ? 'flex' : 'none';
 
   if (goster) {
     slotlariSenkronla();
