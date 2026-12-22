@@ -968,7 +968,7 @@ function invPreview(dt) {
     const c = BOOT.character;
     createCharacter(c.race, { face: c.face ?? 0, hair: c.hair ?? 0, sacRenk: c.sac_renk ?? null }).then((api) => {
       if (!api) return; api.fxOk = false; api.group.scale.z = -1; holder.add(api.group); inv.api = api;
-      state.gearReady?.then(() => state.donanim?.applyGear(api, c.race, state.gear || []));
+      state.gearReady?.then(() => state.donanim?.applyGear(api, c.race, state.gear || [])).then(() => { inv.fit = false; });
     }).catch(() => { });
     let dx = null;
     cv.addEventListener('pointerdown', (e) => { e.stopPropagation(); dx = e.clientX; cv.setPointerCapture(e.pointerId); });
@@ -1443,7 +1443,7 @@ $('mini-dot').addEventListener('click', (e) => {
             await state.gearReady; const D = state.donanim; if (!D) return;
             state.sonEq = eq; state.gear = D.gearCodes(kaskFiltre(eq)); const race = BOOT.character.race;
             state.weaponEl = (state.gear.find((g) => g[0] === 6) || [])[2] || 0;
-            Promise.resolve(D.applyGear(state.avatar, race, state.gear)).then(() => donusumGiydir(state.avatar, state.gear)); if (inv?.api) D.applyGear(inv.api, race, state.gear);
+            Promise.resolve(D.applyGear(state.avatar, race, state.gear)).then(() => donusumGiydir(state.avatar, state.gear)); if (inv?.api) Promise.resolve(D.applyGear(inv.api, race, state.gear)).then(() => { inv.fit = false; });
             state.net?.setGear?.(state.gear);
           }
         }))

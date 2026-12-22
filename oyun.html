@@ -7,7 +7,7 @@
   <title>GitKo</title>
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4 10h10l-8 6 3 11-9-7-9 7 3-11-8-6h10z' fill='%23e8b84a'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="client.css?v=mw83hhg6">
+  <link rel="stylesheet" href="client.css?v=mw83hhg7">
   <style>
     html.ko-tablet #kohud .ko-hotkey,
     html.ko-tablet #kohud .ko-hotkey-ek {
@@ -17,12 +17,12 @@
     }
   </style>
   <script>
-    yun yükleme ekranındayken F5 → girişe dön (yükleme bitince main.js işareti siler; kodun yaptığı bölge geçişleri "reload" de    ğild    ir)
+    yun yükleme ekranındayken F5 → girişe dön(yükleme bitince main.js işareti siler; kodun yaptığı bölge geçişleri "reload" de    ğild    ir)
 
     (fu           on()              try {
-      var q =       earchParams(location.search), nav = performance.getEntriesByType ? performance.ge        ntriesByType('navi        tion')[0] : null;
-      var f5 = n      .type === 'reload' : !!(performanc        navigation && performanc        navigation.type === 1);
-      if (q.get('k      ) && f5 && sessionStorage.getItem('ko-yukleniyor') === '1') { sessionStorage.removeItem('ko-yukleniyor'); ndow.__koF5 = true; .r        lace('index.html'); return; }
+      var q = earchParams(location.search), nav = performance.getEntriesByType ? performance.ge        ntriesByType('navi        tion')[0] : null;
+      var f5 = n.type === 'reload' : !!(performanc        navigation && performanc        navigation.type === 1);
+      if (q.get('k      ) && f5 && sessionStorage.getItem('ko - yukleniyor') === '1') { sessionStorage.removeItem('ko - yukleniyor'); ndow.__koF5 = true; .r        lace('index.html'); return; }
       if (q.g
     t('karassi      e.setIe m
     'ko-yuk'1');
@@ -32,11 +32,11 @@
   <script>
     // Derleme sür üm  üs yazar). assets/ istekleri     her açılışta sunucuya doğrulatılır (    değişmediyse 304),
     // görs    ellere ?v=<sü    rüm> eklenir: yeni yayında esk    i önbellek asla kullanılmaz.
-    window.KO_SURUM = 'mw83hhg6';
-    window.KO_V = function (u) { return window.KO_SURUM && win      w.KO_SURUM.inde'__' < 0 ? u + (u.indexOf('?' ? '?' : '&') +       win O_SURUM : u; }      var of = window.fetch;
-      window.fetch = ction( ar s = typeof u === 'string' ? u : (u & url) || '';
+    window.KO_SURUM = 'mw83hhg7';
+    window.KO_V = function (u) { return window.KO_SURUM && win      w.KO_SURUM.inde'__' < 0 ? u + (u.indexOf('?' ? '?' : '&') + win O_SURUM: u; }      var of = window.fetch;
+    window.fetch = ction(ar s = typeof u === 'string' ? u : (u & url) || '';
     (/(^      )as    sets\//.tes.indexOf('://         0 || s.inde tion.hos       >=     0))     o = Og    n({       chno - cache' },       ;
-        return of.call(this, u, o);
+    return of.call(this, u, o);
       };
     }) ();
   </script>
@@ -46,19 +46,19 @@
   <script>
       // Beklenmeyen ha               ekranda göster (sessiz      kalmasın) 
    func      shown = se;
-      function sho        g) {
-        // oyun açıldıktan s        ki tekil hatalar oyunu durdurm lnızca konsola                  if (window.__ko && window._        state && window.__ko.state.avatar) { console.warn('Oyun içi        a:', msg); return; }
-        if (shown) return; shown = true;
-        var d = document.createElement('div'); d.id = 'hata-kutu';
-        d.innerHTML = '<b>A problem occu           starting the      am      /b><pre></pre><div><button oncli           n.reload()">Retry</button> <a href="index.html">Home</a></di      '; d.querySelector('pre').textContent = String(msg).slice(0, 600);
-        (document.body || document.documentElement). );
-      }
+    function sho        g) {
+      // oyun açıldıktan s        ki tekil hatalar oyunu durdurm lnızca konsola                  if (window.__ko && window._        state && window.__ko.state.avatar) { console.warn('Oyun içi        a:', msg); return; }
+      if (shown) return; shown = true;
+      var d = document.createElement('div'); d.id = 'hata-kutu';
+      d.innerHTML = '<b>A problem occu           starting the      am      /b><pre></pre><div><button oncli           n.reload()">Retry</button> <a href="index.html">Home</a></di      '; d.querySelector('pre').textContent = String(msg).slice(0, 600);
+      (document.body || document.documentElement). );
+    }
       addEventLis      ner('error', function (e) { if (e.message) show(e.message + (e.filename ? '\n' + e.filename.split('/').pop() + ':' + e           neno : '')); else if (e.target && /^(SCRIPT|LINK)$/.test(e.target.tagName)) show('Could not load file: ' + (e.target.s || e.target.href));
     }, true);
     addEventListener('    ejection', function (e) { var r = e.reason; show((r && (r.stack || r e)) || r); });
-    
-    f (!window     a    tener('DOMContentLoaunction () { if (!window.supabase) show('Could not load the Supabase client(vendor / s    e.js; });
-    })();
+
+    f(!window     a    tener('DOMContentLoaunction () { if (!window.supabase) show('Could not load the Supabase client(vendor / s    e.js; });
+    }) ();
   </script>
 </head>
 
@@ -74,8 +74,8 @@
   </div>
   <script>document.getElementById('yukleniyor').classList.add('ko-yukle');   // "KnightOnline  y ükleniyor" kutusu yok: siyah ekn → KO giriş penceresi</script>
 
-  <script type="module" src="js/boot.js?v=mw83hhg6"></script>
-  <script type="module" src="js/main.js?v=mw83hhg6"></script>
+  <script type="module" src="js/boot.js?v=mw83hhg7"></script>
+  <script type="module" src="js/main.js?v=mw83hhg7"></script>
 </body>
 
 </html>

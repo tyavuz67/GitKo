@@ -197,20 +197,20 @@
     379258000: { num: 379258000, name: 'Tears of Karivdis', kind: 98, slot: 0, icon_key: '3_7925_80_0', countable: 1, duration: 1, item_type: 5 },
     800442000: { num: 800442000, name: 'VIP Vault Key [30days]', kind: 255, slot: 0, icon_key: '8_0044_20_0', countable: 0, duration: 1, item_type: 4 },
     800440000: { num: 800440000, name: 'Voucher for Magic Bag', kind: 172, slot: 0, icon_key: '8_0044_00_0', countable: 0, duration: 1, item_type: 4 },
-    900386000: { num: 900386000, name: 'Oreads Voucher (30D)', kind: 170, slot: 0, icon_key: '9_0038_60_0', countable: 0, duration: 1, item_type: 4 },
-    900387000: { num: 900387000, name: 'Dryad Voucher (30D)', kind: 170, slot: 0, icon_key: '9_0038_50_0', countable: 0, duration: 1, item_type: 4 },
-    800450000: { num: 800450000, name: 'Automatic Pet Looting', kind: 170, slot: 0, icon_key: '8_0045_00_0', countable: 0, duration: 1, item_type: 4 },
-    810164000: { num: 810164000, name: 'Dragons Wing', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, model_res: 81016400 },
-    810165000: { num: 810165000, name: 'Hero Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, model_res: 81016500 },
-    810166000: { num: 810166000, name: 'Alencia Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, model_res: 81016600 },
+    900386000: { num: 900386000, name: 'Oreads Voucher (30D)', kind: 170, slot: 0, icon_key: '9_0038_60_0', countable: 0, duration: 1, item_type: 4, org_num: 900386000 },
+    900387000: { num: 900387000, name: 'Dryad Voucher (30D)', kind: 170, slot: 0, icon_key: '9_0038_50_0', countable: 0, duration: 1, item_type: 4, org_num: 900387000 },
+    800450000: { num: 800450000, name: 'Automatic Pet Looting', kind: 170, slot: 0, icon_key: '8_0045_00_0', countable: 0, duration: 1, item_type: 4, org_num: 800450000 },
+    810164000: { num: 810164000, name: 'Dragons Wing', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, org_num: 810164000, model_res: 81016400 },
+    810165000: { num: 810165000, name: 'Hero Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, org_num: 810165000, model_res: 81016500 },
+    810166000: { num: 810166000, name: 'Alencia Wing [30Days]', kind: 171, slot: 0, icon_key: '8_1016_40_0', countable: 0, duration: 1, item_type: 4, org_num: 810166000, model_res: 81016600 },
     814663000: { num: 814663000, name: 'War Tattoo Voucher [30D]', kind: 171, slot: 0, icon_key: '8_0013_00_0', countable: 0, duration: 1, item_type: 4 },
-    800180000: { num: 800180000, name: 'Valkyrie Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 80018000, max_hp_b: 200, ac: 35 },
-    800181000: { num: 800181000, name: 'Valkyrie Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50800106, max_hp_b: 100, ac: 20 },
-    800182000: { num: 800182000, name: 'Gryphon Armor Certificate', kind: 171, slot: 0, icon_key: '8_0019_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50847100, max_hp_b: 200, ac: 35 },
-    800183000: { num: 800183000, name: 'Bahamut Armor Certificate', kind: 171, slot: 0, icon_key: '8_0020_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50800100, max_hp_b: 200, ac: 35 },
-    800184000: { num: 800184000, name: 'Dual Pathos Glove', kind: 171, slot: 0, icon_key: '8_0011_00_0', countable: 0, duration: 1, item_type: 4, model_res: 90048100, damage: 25, ac: 30 },
-    800185000: { num: 800185000, name: 'Minerva Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 80018000, max_hp_b: 200, ac: 35 },
-    800186000: { num: 800186000, name: 'Minerva Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, model_res: 50800106, max_hp_b: 100, ac: 20 },
+    800180000: { num: 800180000, name: 'Valkyrie Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, org_num: 800180000, model_res: 50800100, max_hp_b: 200, ac: 35 },
+    800181000: { num: 800181000, name: 'Valkyrie Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, org_num: 800181000, model_res: 50800106, max_hp_b: 100, ac: 20 },
+    800182000: { num: 800182000, name: 'Gryphon Armor Certificate', kind: 171, slot: 0, icon_key: '8_0019_00_0', countable: 0, duration: 1, item_type: 4, org_num: 800182000, model_res: 50847100, max_hp_b: 200, ac: 35 },
+    800183000: { num: 800183000, name: 'Bahamut Armor Certificate', kind: 171, slot: 0, icon_key: '8_0020_00_0', countable: 0, duration: 1, item_type: 4, org_num: 800183000, model_res: 50800100, max_hp_b: 200, ac: 35 },
+    800184000: { num: 800184000, name: 'Dual Pathos Glove', kind: 171, slot: 0, icon_key: '8_0011_00_0', countable: 0, duration: 1, item_type: 4, org_num: 800184000, model_res: 90048100, damage: 25, ac: 30 },
+    800185000: { num: 800185000, name: 'Minerva Armor Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, org_num: 800185000, model_res: 50800100, max_hp_b: 200, ac: 35 },
+    800186000: { num: 800186000, name: 'Minerva Helmet Certificate', kind: 171, slot: 0, icon_key: '8_0018_00_0', countable: 0, duration: 1, item_type: 4, org_num: 800186000, model_res: 50800106, max_hp_b: 100, ac: 20 },
     // Starter Pack, Tattoos, Emblems, KC Certs, Enchants & Specials
     900900000: { num: 900900000, name: 'Starter Package', kind: 255, slot: 0, icon_key: '3_7910_00_0', countable: 0, duration: 1, item_type: 4 },
     900901000: { num: 900901000, name: 'Voucher of Genie (15 Days)', kind: 255, slot: 0, icon_key: '8_1022_60_0', countable: 0, duration: 1, item_type: 4 },
@@ -825,11 +825,17 @@
 
   function findFreeBagSlot(inv, countableNum = 0) {
     if (countableNum) {
-      const existing = inv.find((r) => r.slot >= 14 && r.slot <= 41 && r.item_num === countableNum && (r.count || 1) < 9999);
+      const existing = inv.find((r) => ((r.slot >= 14 && r.slot <= 41) || (r.slot >= 54 && r.slot <= 90 && r.slot !== 78)) && r.item_num === countableNum && (r.count || 1) < 9999);
       if (existing) return existing;
     }
     const used = new Set(inv.map((r) => r.slot));
     for (let s = 14; s <= 41; s++) if (!used.has(s)) return s;
+    const bagSlots = [[52, 54, 65], [53, 66, 77], [78, 79, 90]];
+    for (const [bagKey, a, b] of bagSlots) {
+      if (inv.some((r) => r.slot === bagKey)) {
+        for (let s = a; s <= b; s++) if (!used.has(s)) return s;
+      }
+    }
     return null;
   }
 
